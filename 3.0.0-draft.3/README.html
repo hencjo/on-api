@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../3.0.0-draft.3/contents.html">Contents</a><a href="../api/">API reference</a></nav>
+<h1 id="on-api-300-draft3">ON-API 3.0.0-draft.3</h1>
+<p>ON-API lets a <strong>service provider (SP)</strong> find out what a
+<strong>communication operator (CO)</strong> can deliver at an access.
+The SP can then order a service and follow it from activation to
+termination. The SP also works on faults with the CO and can <a href="SP-GUIDE.html#sell-through-the-co-portal">sell products through
+the CO portal</a>.</p>
+<p>This is an unreleased Tele2 proposal. The <a href="dist/openapi.json">OpenAPI 3.1 document</a> is the normative HTTP
+contract.</p>
+<p><a href="SP-GUIDE.html">SP implementation guide</a> · <a href="CO-GUIDE.html">CO implementation guide</a> · <a href="contents.html">Specification contents</a></p>
+<h2 id="deliberate-design-choices">Deliberate design choices</h2>
+<h3 id="the-sp-is-always-the-api-client">The SP is always the API
+client</h3>
+<p>The SP sends requests to the CO and reads the results. When the CO
+opens a ticket or starts a release, the SP learns of it from a stream.
+<a href="spec_sp/web_portal.html#browser-post">Portal checkout</a> is a
+separate interaction with the customer&#39;s browser.</p>
+<h3 id="synchronise-state-not-events">Synchronise state, not events</h3>
+<p>Each <a href="common/streams.html">stream</a> lets the SP build a
+local copy and resume after an interruption. The CO can compact earlier
+revisions. An SP can therefore see a completed order without first
+seeing it in progress.</p>
+<h3 id="orders-express-intent-subscriptions-record-delivery">Orders
+express intent. Subscriptions record delivery.</h3>
+<p>An accepted <a href="spec/orders.html">order</a> for 1 March says
+when the SP wants service to start. If activation succeeds on 3 March,
+the <a href="spec/subscriptions.html">subscription</a> records 3 March
+as the actual start. A scheduled termination likewise leaves the
+subscription live until delivery ends.</p>
+<h3 id="services-distinguish-wholesale-prices-and-terms">Services
+distinguish wholesale prices and terms</h3>
+<p>The CO can offer the same speed with different monthly fees or price
+guarantees by publishing distinct <a href="spec/services.html#access-specific-prices">services</a>. For a
+given SP, each service carries the same terms on every access that lists
+it. The access tells the SP which offers it can choose. The service
+tells it what each costs.</p>
+<p>A price change alone needs only a catalogue update.</p>
+<h3 id="why-each-access-lists-its-own-services">Why each access lists
+its own services</h3>
+<p>We considered shared service sets. If 100,000 accesses offered the
+same services, the CO could add a new speed by updating one set instead
+of publishing 100,000 access updates.</p>
+<p>But an offer could then become available at an address without an
+update to that access. Each SP would have to handle accesses that arrive
+before their set and reconcile the two streams after a rebuild. An SP
+that indexes offers by address might still need to update 100,000
+entries. Giving each revised set a new ID would require updating every
+access again.</p>
+<p>We chose simpler synchronisation for every SP. Each access lists its
+service IDs and their availability. The CO can still share lists
+internally and compress responses.</p>
+<h3 id="no-bundled-services-one-takeover-one-service-type">No bundled
+services. One takeover, one service type.</h3>
+<p>A broadband takeover leaves TV connected. An access can have one live
+subscription each for broadband, Internet Protocol television (IPTV) and
+telephony, across all SPs. Switching two services takes two orders and
+may mean two handover dates. <a href="spec/services.html#why-we-exclude-bundles">Why takeovers are not
+all-or-nothing</a></p>
+<h3 id="portal-checkout-comes-before-provisioning">Portal checkout comes
+before provisioning</h3>
+<p>A customer who selects an offer in the CO portal completes checkout
+while still online. The CO signs the selected offer and hands the
+browser to the SP&#39;s checkout. The SP identifies the customer, meets its
+legal obligations and gets agreement before requesting activation. The
+result is always an ordinary SP order.</p>
+<p>The customer&#39;s personal data stays with the SP or its checkout
+provider. Even when the CO hosts checkout for the SP, it keeps customer
+records separate from wholesale provisioning.</p>
+<p><a href="spec_sp/web_portal.html#why-checkout-comes-first">Why
+checkout comes first</a></p>
+<h3 id="both-parties-can-calculate-the-same-wholesale-charges">Both
+parties can calculate the same wholesale charges</h3>
+<p>The SP and CO can independently <a href="common/charges.html">calculate charges</a> from the catalogue and
+subscription history alone. An upgrade starts a new price period. The CO
+charges the activation fee once per subscription.</p>
+<h3 id="test-individual-calls-and-trace-behaviour-over-time">Test
+individual calls and trace behaviour over time</h3>
+<p>Strong typing makes each call testable. Every field has a <a href="common/dataformats.html">named type and a presence rule</a>, so
+either party can check requests and responses against the <a href="dist/openapi.json">HTTP contract</a>. Follow the <a href="common/mutations.html">shared mutation rules</a> for writes and
+recovery. Across calls, the observed trace must fit the <a href="spec/orders.html#states">state model</a>. For example, an order
+can go from <code>RECEIVED</code> to <code>CANCELLED</code>, but never
+from <code>IN_PROGRESS</code> to <code>CANCELLED</code>.</p>
+<h2 id="how-it-works">How it works</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="SP-GUIDE.html#place-and-follow-an-order">Activate a
+service</a></td>
+<td>Find the access → Check the catalogue → Place the order → Follow
+delivery</td>
+</tr>
+<tr>
+<td><a href="SP-GUIDE.html#sell-through-the-co-portal">Sell through the
+CO portal</a></td>
+<td>Publish a product → Customer selects an offer → Complete checkout →
+Place an activation order</td>
+</tr>
+<tr>
+<td><a href="SP-GUIDE.html#handle-faults">Handle a fault</a></td>
+<td>Open a ticket → Investigate → Exchange updates → Close the
+ticket</td>
+</tr>
+</tbody>
+</table>
+<h2 id="base-url">Base URL</h2>
+<p>At onboarding, the SP and CO agree the CO&#39;s HTTPS base URL,
+capabilities, full specification version and authentication. The base
+URL uses <code>https://</code> (<a href="common/cryptography.html#transport">transport</a>). <strong>The
+base URL ends in the major version, without a trailing slash.</strong>
+The prefix before it is deployment-specific. The SP appends the
+documented route, including its initial slash, and keeps the prefix. The
+SP joins prefix and route with a single slash. For example,
+<code>https://co.example/onapi/3</code> plus <code>/orders</code> gives
+<code>https://co.example/onapi/3/orders</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Example</th>
+<th>GET returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top-level collection</td>
+<td><code>/orders</code></td>
+<td><a href="common/streams.html">Newline-delimited JSON (NDJSON)
+stream</a></td>
+</tr>
+<tr>
+<td>Provisioning on one access</td>
+<td><code>/accesses/{accessId}/provisioning</code></td>
+<td><a href="spec/accesses.html#orders-and-subscriptions-on-one-access">Pending
+orders and live subscriptions</a></td>
+</tr>
+<tr>
+<td>Individual resource</td>
+<td><code>/orders/{orderId}</code></td>
+<td>JSON object</td>
+</tr>
+</tbody>
+</table>
+<p>No route ends in a slash. An extra slash gives <a href="common/responses.html#404-not-found">404 PATH_NOT_FOUND</a>, not a
+redirect.</p>
+<h2 id="capabilities">Capabilities</h2>
+<p>Every CO must support <code>FEASIBILITY</code> and <a href="spec/capabilities.html">GET /capabilities</a>. The other
+capabilities are optional. Each branch requires its parent. The CO must
+report every capability available to the authenticated SP, including all
+dependencies.</p>
+<p><img role="img" aria-label="diagram" src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgY2xhc3M9ImZsb3djaGFydCIgc3R5bGU9Im1heC13aWR0aDogNTUycHg7IGJhY2tncm91bmQtY29sb3I6IHRyYW5zcGFyZW50OyIgdmlld0JveD0iNCA0IDU1MiAyNDAiIHJvbGU9ImdyYXBoaWNzLWRvY3VtZW50IGRvY3VtZW50IiBhcmlhLXJvbGVkZXNjcmlwdGlvbj0iZmxvd2NoYXJ0LXYyIj48c3R5bGU+I215LXN2Z3tmb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7Zm9udC1zaXplOjE2cHg7ZmlsbDojMzMzO31Aa2V5ZnJhbWVzIGVkZ2UtYW5pbWF0aW9uLWZyYW1le2Zyb217c3Ryb2tlLWRhc2hvZmZzZXQ6MDt9fUBrZXlmcmFtZXMgZGFzaHt0b3tzdHJva2UtZGFzaG9mZnNldDowO319I215LXN2ZyAuZWRnZS1hbmltYXRpb24tc2xvd3tzdHJva2UtZGFzaGFycmF5OjksNSFpbXBvcnRhbnQ7c3Ryb2tlLWRhc2hvZmZzZXQ6OTAwO2FuaW1hdGlvbjpkYXNoIDUwcyBsaW5lYXIgaW5maW5pdGU7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7fSNteS1zdmcgLmVkZ2UtYW5pbWF0aW9uLWZhc3R7c3Ryb2tlLWRhc2hhcnJheTo5LDUhaW1wb3J0YW50O3N0cm9rZS1kYXNob2Zmc2V0OjkwMDthbmltYXRpb246ZGFzaCAyMHMgbGluZWFyIGluZmluaXRlO3N0cm9rZS1saW5lY2FwOnJvdW5kO30jbXktc3ZnIC5lcnJvci1pY29ue2ZpbGw6IzU1MjIyMjt9I215LXN2ZyAuZXJyb3ItdGV4dHtmaWxsOiM1NTIyMjI7c3Ryb2tlOiM1NTIyMjI7fSNteS1zdmcgLmVkZ2UtdGhpY2tuZXNzLW5vcm1hbHtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy10aGlja3tzdHJva2Utd2lkdGg6My41cHg7fSNteS1zdmcgLmVkZ2UtcGF0dGVybi1zb2xpZHtzdHJva2UtZGFzaGFycmF5OjA7fSNteS1zdmcgLmVkZ2UtdGhpY2tuZXNzLWludmlzaWJsZXtzdHJva2Utd2lkdGg6MDtmaWxsOm5vbmU7fSNteS1zdmcgLmVkZ2UtcGF0dGVybi1kYXNoZWR7c3Ryb2tlLWRhc2hhcnJheTozO30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tZG90dGVke3N0cm9rZS1kYXNoYXJyYXk6Mjt9I215LXN2ZyAubWFya2Vye2ZpbGw6IzMzMzMzMztzdHJva2U6IzMzMzMzMzt9I215LXN2ZyAubWFya2VyLmNyb3Nze3N0cm9rZTojMzMzMzMzO30jbXktc3ZnIHN2Z3tmb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7Zm9udC1zaXplOjE2cHg7fSNteS1zdmcgcHttYXJnaW46MDt9I215LXN2ZyAubGFiZWx7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2NvbG9yOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXItbGFiZWwgdGV4dHtmaWxsOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXItbGFiZWwgc3Bhbntjb2xvcjojMzMzO30jbXktc3ZnIC5jbHVzdGVyLWxhYmVsIHNwYW4gcHtiYWNrZ3JvdW5kLWNvbG9yOnRyYW5zcGFyZW50O30jbXktc3ZnIC5sYWJlbCB0ZXh0LCNteS1zdmcgc3BhbntmaWxsOiMzMzM7Y29sb3I6IzMzMzt9I215LXN2ZyAubm9kZSByZWN0LCNteS1zdmcgLm5vZGUgY2lyY2xlLCNteS1zdmcgLm5vZGUgZWxsaXBzZSwjbXktc3ZnIC5ub2RlIHBvbHlnb24sI215LXN2ZyAubm9kZSBwYXRoe2ZpbGw6I0VDRUNGRjtzdHJva2U6IzkzNzBEQjtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5yb3VnaC1ub2RlIC5sYWJlbCB0ZXh0LCNteS1zdmcgLm5vZGUgLmxhYmVsIHRleHQsI215LXN2ZyAuaW1hZ2Utc2hhcGUgLmxhYmVsLCNteS1zdmcgLmljb24tc2hhcGUgLmxhYmVse3RleHQtYW5jaG9yOm1pZGRsZTt9I215LXN2ZyAubm9kZSAua2F0ZXggcGF0aHtmaWxsOiMwMDA7c3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAucm91Z2gtbm9kZSAubGFiZWwsI215LXN2ZyAubm9kZSAubGFiZWwsI215LXN2ZyAuaW1hZ2Utc2hhcGUgLmxhYmVsLCNteS1zdmcgLmljb24tc2hhcGUgLmxhYmVse3RleHQtYWxpZ246Y2VudGVyO30jbXktc3ZnIC5ub2RlLmNsaWNrYWJsZXtjdXJzb3I6cG9pbnRlcjt9I215LXN2ZyAucm9vdCAuYW5jaG9yIHBhdGh7ZmlsbDojMzMzMzMzIWltcG9ydGFudDtzdHJva2Utd2lkdGg6MDtzdHJva2U6IzMzMzMzMzt9I215LXN2ZyAuYXJyb3doZWFkUGF0aHtmaWxsOiMzMzMzMzM7fSNteS1zdmcgLmVkZ2VQYXRocyAucGF0aHtzdHJva2U6IzMzMzMzMztzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5mbG93Y2hhcnQtbGlua3tzdHJva2U6IzMzMzMzMztmaWxsOm5vbmU7fSNteS1zdmcgLmVkZ2VMYWJlbHtiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7dGV4dC1hbGlnbjpjZW50ZXI7fSNteS1zdmcgLmVkZ2VMYWJlbCBwe2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTt9I215LXN2ZyAuZWRnZUxhYmVsIHJlY3R7b3BhY2l0eTowLjU7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO2ZpbGw6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTt9I215LXN2ZyAubGFiZWxCa2d7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwgMjMyLCAyMzIsIDAuNSk7fSNteS1zdmcgLmNsdXN0ZXIgcmVjdHtmaWxsOiNmZmZmZGU7c3Ryb2tlOiNhYWFhMzM7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuY2x1c3RlciB0ZXh0e2ZpbGw6IzMzMzt9I215LXN2ZyAuY2x1c3RlciBzcGFue2NvbG9yOiMzMzM7fSNteS1zdmcgLm5vZGUgLmNvbGxhcHNlZC1pbmRpY2F0b3J7ZmlsbDojYWFhYTMzO3N0cm9rZTpub25lO29wYWNpdHk6MC42O30jbXktc3ZnIC5ub2RlIC5jb2xsYXBzZWQtc2VwYXJhdG9ye3N0cm9rZTojYWFhYTMzO3N0cm9rZS13aWR0aDowLjc1cHg7fSNteS1zdmcgZGl2Lm1lcm1haWRUb29sdGlwe3Bvc2l0aW9uOmFic29sdXRlO3RleHQtYWxpZ246Y2VudGVyO21heC13aWR0aDoyMDBweDtwYWRkaW5nOjJweDtmb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7Zm9udC1zaXplOjEycHg7YmFja2dyb3VuZDpoc2woODAsIDEwMCUsIDk2LjI3NDUwOTgwMzklKTtib3JkZXI6MXB4IHNvbGlkICNhYWFhMzM7Ym9yZGVyLXJhZGl1czoycHg7cG9pbnRlci1ldmVudHM6bm9uZTt6LWluZGV4OjEwMDt9I215LXN2ZyAuZmxvd2NoYXJ0VGl0bGVUZXh0e3RleHQtYW5jaG9yOm1pZGRsZTtmb250LXNpemU6MThweDtmaWxsOiMzMzM7fSNteS1zdmcgcmVjdC50ZXh0e2ZpbGw6bm9uZTtzdHJva2Utd2lkdGg6MDt9I215LXN2ZyAuaWNvbi1zaGFwZSwjbXktc3ZnIC5pbWFnZS1zaGFwZXtiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7dGV4dC1hbGlnbjpjZW50ZXI7fSNteS1zdmcgLmljb24tc2hhcGUgcCwjbXktc3ZnIC5pbWFnZS1zaGFwZSBwe2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTtwYWRkaW5nOjJweDt9I215LXN2ZyAuaWNvbi1zaGFwZSAubGFiZWwgcmVjdCwjbXktc3ZnIC5pbWFnZS1zaGFwZSAubGFiZWwgcmVjdHtvcGFjaXR5OjAuNTtiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7ZmlsbDpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO30jbXktc3ZnIC5sYWJlbC1pY29ue2Rpc3BsYXk6aW5saW5lLWJsb2NrO2hlaWdodDoxZW07b3ZlcmZsb3c6dmlzaWJsZTt2ZXJ0aWNhbC1hbGlnbjotMC4xMjVlbTt9I215LXN2ZyAubm9kZSAubGFiZWwtaWNvbiBwYXRoe2ZpbGw6Y3VycmVudENvbG9yO3N0cm9rZTpyZXZlcnQ7c3Ryb2tlLXdpZHRoOnJldmVydDt9I215LXN2ZyAubm9kZSAubmVvLW5vZGV7c3Ryb2tlOiM5MzcwREI7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSByZWN0LCNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0uY2x1c3RlciByZWN0LCNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSBwb2x5Z29ue3N0cm9rZTojOTM3MERCO2ZpbHRlcjpkcm9wLXNoYWRvdygxcHggMnB4IDJweCByZ2JhKDE4NSwgMTg1LCAxODUsIDEpKTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5zd2ltbGFuZS5jbHVzdGVyIHJlY3R7ZmlsdGVyOm5vbmU7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSBwYXRoe3N0cm9rZTojOTM3MERCO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSAub3V0ZXItcGF0aHtmaWx0ZXI6ZHJvcC1zaGFkb3coMXB4IDJweCAycHggcmdiYSgxODUsIDE4NSwgMTg1LCAxKSk7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSAubmVvLWxpbmUgcGF0aHtzdHJva2U6IzkzNzBEQjtmaWx0ZXI6bm9uZTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIGNpcmNsZXtzdHJva2U6IzkzNzBEQjtmaWx0ZXI6ZHJvcC1zaGFkb3coMXB4IDJweCAycHggcmdiYSgxODUsIDE4NSwgMTg1LCAxKSk7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSBjaXJjbGUgLnN0YXRlLXN0YXJ0e2ZpbGw6IzAwMDAwMDt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5pY29uLXNoYXBlIC5pY29ue2ZpbGw6IzkzNzBEQjtmaWx0ZXI6ZHJvcC1zaGFkb3coMXB4IDJweCAycHggcmdiYSgxODUsIDE4NSwgMTg1LCAxKSk7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0uaWNvbi1zaGFwZSAuaWNvbi1uZW8gcGF0aHtzdHJva2U6IzkzNzBEQjtmaWx0ZXI6ZHJvcC1zaGFkb3coMXB4IDJweCAycHggcmdiYSgxODUsIDE4NSwgMTg1LCAxKSk7fUBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspeyNteS1zdmcgLm5vZGUgLmxhYmVsLWNvbnRhaW5lciwjbXktc3ZnIHJlY3QuYWN0b3IsI215LXN2ZyAubGFiZWxCb3h7ZmlsbDpyZ2IoMjUsIDQ1LCA2NSkhaW1wb3J0YW50O3N0cm9rZTpyZ2IoMTI3LCAxNjksIDIwOSkhaW1wb3J0YW50O30jbXktc3ZnIC5ub2RlTGFiZWwsI215LXN2ZyAuZWRnZUxhYmVsLCNteS1zdmcgLmVkZ2VMYWJlbCBwe2NvbG9yOnJnYigyMjgsIDIzMCwgMjMzKSFpbXBvcnRhbnQ7fSNteS1zdmcgLmVkZ2VMYWJlbCwjbXktc3ZnIC5lZGdlTGFiZWwgcCwjbXktc3ZnIC5sYWJlbEJrZ3tiYWNrZ3JvdW5kOnJnYigxOSwgMjEsIDI0KSFpbXBvcnRhbnQ7fSNteS1zdmcgLmZsb3djaGFydC1saW5rLCNteS1zdmcgLmFjdG9yLWxpbmUsI215LXN2ZyAubWVzc2FnZUxpbmUwLCNteS1zdmcgLm1lc3NhZ2VMaW5lMSwjbXktc3ZnIC5sb29wTGluZXtzdHJva2U6cmdiKDE1NiwgMTkyLCAyMjYpIWltcG9ydGFudDt9I215LXN2ZyBtYXJrZXIgcGF0aHtmaWxsOnJnYigxNTYsIDE5MiwgMjI2KSFpbXBvcnRhbnQ7c3Ryb2tlOnJnYigxNTYsIDE5MiwgMjI2KSFpbXBvcnRhbnQ7fSNteS1zdmcgdGV4dCwjbXktc3ZnIHRzcGFue2ZpbGw6cmdiKDIyOCwgMjMwLCAyMzMpIWltcG9ydGFudDt9I215LXN2ZyByZWN0Lm5vdGV7ZmlsbDpyZ2IoNzQsIDYzLCAxOCkhaW1wb3J0YW50O3N0cm9rZTpyZ2IoMjExLCAxODQsIDEwMCkhaW1wb3J0YW50O319I215LXN2ZyA6cm9vdHstLW1lcm1haWQtZm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO308L3N0eWxlPjxnPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjUiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAgMCBMIDEwIDUgTCAwIDEwIHoiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludFN0YXJ0IiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI0LjUiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAgNSBMIDEwIDEwIEwgMTAgMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDExLjUgMTQiIHJlZlg9IjExLjUiIHJlZlk9IjciIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjEwLjUiIG1hcmtlckhlaWdodD0iMTQiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDAgTCAxMS41IDcgTCAwIDE0IHoiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDA7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludFN0YXJ0LW1hcmdpbiIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMS41IDE0IiByZWZYPSIxIiByZWZZPSI3IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMS41IiBtYXJrZXJIZWlnaHQ9IjE0IiBvcmllbnQ9ImF1dG8iPjxwb2x5Z29uIHBvaW50cz0iMCw3IDExLjUsMTQgMTEuNSwwIiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAwOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY2lyY2xlRW5kIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSIxMSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jaXJjbGVTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iLTEiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY2lyY2xlRW5kLW1hcmdpbiIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWT0iNSIgcmVmWD0iMTIuMjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjE0IiBtYXJrZXJIZWlnaHQ9IjE0IiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAwOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY2lyY2xlU3RhcnQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSItMiIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTQiIG1hcmtlckhlaWdodD0iMTQiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDA7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jcm9zc0VuZCIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMSAxMSIgcmVmWD0iMTIiIHJlZlk9IjUuMiIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgbCA5LDkgTSAxMCwxIGwgLTksOSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNyb3NzU3RhcnQiIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTEgMTEiIHJlZlg9Ii0xIiByZWZZPSI1LjIiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jcm9zc0VuZC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTUgMTUiIHJlZlg9IjE3LjciIHJlZlk9IjcuNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iMTIiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgTCAxNCwxNCBNIDEsMTQgTCAxNCwxIiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyLjU7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jcm9zc1N0YXJ0LW1hcmdpbiIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxNSAxNSIgcmVmWD0iLTMuNSIgcmVmWT0iNy41IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSIxMiIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBMIDE0LDE0IE0gMSwxNCBMIDE0LDEiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDIuNTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48ZyBjbGFzcz0icm9vdCI+PGcgY2xhc3M9ImNsdXN0ZXJzIi8+PGcgY2xhc3M9ImVkZ2VzIGVkZ2VQYXRocyI+PHBhdGggZD0iTTI0Nyw2MEwyNDcsNzIuOTI4OTMyMTg4MTM0NTJRMjQ3LDgwIDIzOS45Mjg5MzIxODgxMzQ1Miw4MEw5NS4wNzEwNjc4MTE4NjU0OCw4MFE4OCw4MCA4OCw4Ny4wNzEwNjc4MTE4NjU0OEw4OCwxMDAiIGlkPSJteS1zdmctTF9GX09fMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayIgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDAgMCAxOTMuNjcxNjYxMzc2OTUzMTIgMDsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7OyIgZGF0YS1lZGdlPSJ0cnVlIiBkYXRhLWV0PSJlZGdlIiBkYXRhLWlkPSJMX0ZfT18wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZNalEzTENKNUlqbzJNSDBzZXlKNElqb3lORGNzSW5raU9qZ3dmU3g3SW5naU9qZzRMQ0o1SWpvNE1IMHNleUo0SWpvNE9Dd2llU0k2TVRBd2ZWMD0iIGRhdGEtbG9vaz0ibmVvIi8+PHBhdGggZD0iTTI4MCw2MEwyODAsMTAwIiBpZD0ibXktc3ZnLUxfRl9UXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgNDAgMDsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7OyIgZGF0YS1lZGdlPSJ0cnVlIiBkYXRhLWV0PSJlZGdlIiBkYXRhLWlkPSJMX0ZfVF8wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZNamd3TENKNUlqbzJNSDBzZXlKNElqb3lPREFzSW5raU9qRXdNSDFkIiBkYXRhLWxvb2s9Im5lbyIvPjxwYXRoIGQ9Ik0zMTMsNjBMMzEzLDcyLjkyODkzMjE4ODEzNDUyUTMxMyw4MCAzMjAuMDcxMDY3ODExODY1NSw4MEw0NjQuOTI4OTMyMTg4MTM0NSw4MFE0NzIsODAgNDcyLDg3LjA3MTA2NzgxMTg2NTQ4TDQ3MiwxMDAiIGlkPSJteS1zdmctTF9GX0RfMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayIgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDAgMCAxOTMuNjcxNjkxODk0NTMxMjUgMDsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7OyIgZGF0YS1lZGdlPSJ0cnVlIiBkYXRhLWV0PSJlZGdlIiBkYXRhLWlkPSJMX0ZfRF8wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZNekV6TENKNUlqbzJNSDBzZXlKNElqb3pNVE1zSW5raU9qZ3dmU3g3SW5naU9qUTNNaXdpZVNJNk9EQjlMSHNpZUNJNk5EY3lMQ0o1SWpveE1EQjlYUT09IiBkYXRhLWxvb2s9Im5lbyIvPjxwYXRoIGQ9Ik04OCwxNDhMODgsMTg4IiBpZD0ibXktc3ZnLUxfT19QXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgNDAgMDsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7OyIgZGF0YS1lZGdlPSJ0cnVlIiBkYXRhLWV0PSJlZGdlIiBkYXRhLWlkPSJMX09fUF8wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZPRGdzSW5raU9qRTBPSDBzZXlKNElqbzRPQ3dpZVNJNk1UZzRmVjA9IiBkYXRhLWxvb2s9Im5lbyIvPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVscyIvPjxnIGNsYXNzPSJub2RlcyI+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtRi0wIiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgwLCAzNikiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTI0IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjQ4Ii8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0xMikiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjI0Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+RkVBU0lCSUxJVFk8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LU8tMSIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg4LCAxMjQpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiB4PSItNzYiIHk9Ii0yNCIgd2lkdGg9IjE1MiIgaGVpZ2h0PSI0OCIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLCAtMTIpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxMjBweDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxwPk9SREVSUzwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtVC0zIiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgwLCAxMjQpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiB4PSItNzYiIHk9Ii0yNCIgd2lkdGg9IjE1MiIgaGVpZ2h0PSI0OCIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLCAtMTIpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxMjBweDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxwPlRJQ0tFVFM8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LUQtNSIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3MiwgMTI0KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgeD0iLTc2IiB5PSItMjQiIHdpZHRoPSIxNTIiIGhlaWdodD0iNDgiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCwgLTEyKSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiB0YWJsZTsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAxMjBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB3aWR0aDogMTIwcHg7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48cD5ESENQX0xPT0tVUDwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtUC03IiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODgsIDIxMikiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTI0IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjQ4Ii8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0xMikiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjI0Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+UE9SVEFMX1NBTEVTPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PC9nPjwvZz48ZGVmcz48ZmlsdGVyIGlkPSJteS1zdmctZHJvcC1zaGFkb3ciIGhlaWdodD0iMTMwJSIgd2lkdGg9IjEzMCUiPjxmZURyb3BTaGFkb3cgZHg9IjQiIGR5PSI0IiBzdGREZXZpYXRpb249IjAiIGZsb29kLW9wYWNpdHk9IjAuMDYiIGZsb29kLWNvbG9yPSIjMDAwMDAwIi8+PC9maWx0ZXI+PC9kZWZzPjxkZWZzPjxmaWx0ZXIgaWQ9Im15LXN2Zy1kcm9wLXNoYWRvdy1zbWFsbCIgaGVpZ2h0PSIxNTAlIiB3aWR0aD0iMTUwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMiIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMCIgZmxvb2Qtb3BhY2l0eT0iMC4wNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiLz48L2ZpbHRlcj48L2RlZnM+PC9zdmc+" alt="diagram" /></p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>What it includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FEASIBILITY</code></td>
+<td><a href="spec/accesses.html">Accesses</a>, availability and the <a href="spec/services.html">wholesale service catalogue</a> with
+prices</td>
+</tr>
+<tr>
+<td><code>ORDERS</code></td>
+<td><a href="spec/orders.html">Orders</a>, <a href="spec/takeovers.html">takeovers</a> and <a href="spec/subscriptions.html">subscriptions</a> including delivery
+history and the provisioning snapshot</td>
+</tr>
+<tr>
+<td><code>PORTAL_SALES</code></td>
+<td><a href="spec/products.html">Products</a>, <a href="spec_sp/web_portal.html">checkout configuration and signed
+handover</a>, and <a href="spec/portal_keys.html">verification
+keys</a></td>
+</tr>
+<tr>
+<td><code>TICKETS</code></td>
+<td><a href="spec/tickets.html">Fault reporting, updates, comments and
+resolution</a></td>
+</tr>
+<tr>
+<td><code>DHCP_LOOKUP</code></td>
+<td><a href="spec/dhcplookup.html">Identify an access from DHCP relay
+identifiers</a></td>
+</tr>
+</tbody>
+</table>
+<p>The CO must implement each advertised capability in full, including
+its streams and every field. For example, an SP can report an access
+fault without ordering through ON-API. Support for portal sales requires
+orders because checkout leads to an ordinary activation order.</p>
+<p>Support for a capability does not mean a particular service is
+available or checkout is configured.</p>
+<p>An SP call to an endpoint of a capability the CO does not implement
+gets <a href="common/responses.html#404-not-found">404
+PATH_NOT_FOUND</a>. If the CO has not enabled it for that SP, the CO
+returns <a href="common/responses.html#403-forbidden">403 Forbidden</a>,
+or 404 <code>PATH_NOT_FOUND</code> if it hides disabled routes.</p>
+<p><a href="spec/portal_keys.html">GET /portal/keys</a> is public and
+shared across SPs. A CO that supports <code>PORTAL_SALES</code> for any
+SP serves it publicly. Any other CO returns 404
+<code>PATH_NOT_FOUND</code>.</p>
+<h2 id="implementation-freedom">Implementation freedom</h2>
+<p>The CO can use any implementation that meets the specified behaviour,
+including during concurrent requests, failures and recovery. A resource
+need not correspond to a stored record. State machines define permitted
+transitions and effects, not internal processing steps. This does not
+change what an SP can read, edit or cancel, or what history the CO must
+provide.</p>
+<p>Validation rules define which results take precedence. The CO can
+combine or run checks in parallel if it preserves access controls,
+confidentiality, error responses and effects. Required security checks
+and timing constraints still apply.</p>
+<h3 id="atomic-decisions">Atomic decisions</h3>
+<p>An <strong>atomic decision</strong> (also called “in one step”) takes
+effect at one point in time or not at all. The checks that determine the
+result must hold at that point. All affected resources, revisions, key
+bindings and obligations to publish change together. No consistent
+snapshot or competing decision can observe a partially applied change.
+This does not require one database transaction.</p>
+<p>The CO may publish asynchronously. Once the decision commits, a
+failure or restart must not lose any required update. <a href="common/streams.html#streams-are-independent">Streams</a> can
+advance independently, subject to their ordering, visibility and
+retention rules. For example, the subscription effect must be readable
+by ID before the CO publishes order success, even if the subscription
+stream has not caught up.</p>
+<h2 id="open-question-sharing-customer-information">Open question:
+sharing customer information</h2>
+<p>This draft does not yet define how an SP should pass customer
+information to a CO that needs it. Two cases remain open:</p>
+<ul>
+<li>billing details when the CO invoices the customer directly</li>
+<li>contact details when the CO needs to reach the customer about a
+fault</li>
+</ul>
+<p>Keep customer details out of provisioning orders, streams and signed
+portal offers.</p>
+<h2 id="versioning-and-conformance">Versioning and conformance</h2>
+<p>Use the full version, for this draft <code>3.0.0-draft.3</code>, in
+OpenAPI and integration agreements.</p>
+<p>Published versions are immutable. Every change, even a typo fix, gets
+a new <a href="https://semver.org/spec/v2.0.0.html">semantic
+version</a>. Each published draft gets a new pre-release identifier.</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correction or clarification that does not change required
+behaviour</td>
+<td>PATCH, for example <code>3.0.1</code></td>
+</tr>
+<tr>
+<td>Backwards-compatible addition or deprecation</td>
+<td>MINOR, for example <code>3.1.0</code></td>
+</tr>
+<tr>
+<td>Incompatible change, including removing a field or making a request
+field mandatory</td>
+<td>MAJOR, for example <code>4.0.0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Clients must ignore unknown response fields and tolerate unfamiliar
+enumeration values. Removal requires deprecation in at least one minor
+version and must wait until the next major version at the earliest.</p>
+<p>In the endpoint pages, <strong>must</strong> and <strong>must
+not</strong> mark requirements, <strong>may</strong> indicates an option
+and <strong>should</strong> indicates a recommendation.</p>
+</body>
+</html>

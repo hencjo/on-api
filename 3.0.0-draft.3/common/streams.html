@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Streams · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="streams">Streams</h1>
+<p>Each stream lets a service provider (SP) keep a local copy of one
+resource up to date. The SP reads from the start once, then follows
+changes from the last position it saved.</p>
+<p><a href="#request">Request</a> · <a href="#response">Response</a> ·
+<a href="#rules">Rules</a> · <a href="#conformance-cases">Conformance
+cases</a> · <a href="#lines">Line fields</a></p>
+<p>The <a href="../README.html#capabilities">capabilities</a> available
+to the SP determine which streams apply. Accesses and services are
+always included. Orders and subscriptions come together with
+<code>ORDERS</code>, products with <code>PORTAL_SALES</code> and tickets
+with <code>TICKETS</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Stream</th>
+<th>Path</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access</td>
+<td><a href="../spec/accesses.html#access-stream">GET
+/onapi/3/accesses</a></td>
+<td>Every access the SP can GET.</td>
+</tr>
+<tr>
+<td>Product</td>
+<td><a href="../spec/products.html#product-stream">GET
+/onapi/3/products</a></td>
+<td>The SP&#39;s retail listings for the CO portal.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td><a href="../spec/services.html#service-stream">GET
+/onapi/3/services</a></td>
+<td>The CO&#39;s service catalogue for the authenticated SP, including
+wholesale price changes.</td>
+</tr>
+<tr>
+<td>Order</td>
+<td><a href="../spec/orders.html#order-stream">GET
+/onapi/3/orders</a></td>
+<td>The SP&#39;s orders, including final ones.</td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td><a href="../spec/subscriptions.html#subscription-stream">GET
+/onapi/3/subscriptions</a></td>
+<td>Live and retained ENDED subscriptions, with tombstones on
+purge.</td>
+</tr>
+<tr>
+<td>Ticket</td>
+<td><a href="../spec/tickets.html#ticket-stream">GET
+/onapi/3/tickets</a></td>
+<td>The SP&#39;s tickets, including closed ones.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Streams guarantee current state, not a complete
+history.</strong> Each visible <a href="#logical-keys">logical key</a>
+has one current value. The stream also contains retained tombstones.
+Earlier values are optional, but a new read must never include a value
+from before the key&#39;s most recent removal. The SP reads successive pages
+until a page ends with <a href="#uptodate"><code>upToDate: true</code></a>.</p>
+<h2 id="streams-are-independent">Streams are independent</h2>
+<p>An <a href="../README.html#atomic-decisions">atomic decision</a> does
+not imply simultaneous delivery. Each stream publishes on its own, so
+items in different streams can arrive in any order. Every affected
+resource publishes its own update. For example, <a href="../spec/accesses.html#removed-accesses">removing an access</a>
+produces an access tombstone, ENDED subscriptions and the new states of
+the affected orders, each in its own stream.</p>
+<p>The communication operator (CO) publishes an order as
+<code>DONE_SUCCESS</code> only after the result is visible to a GET of
+the individual subscription. That GET returns the resulting state or a
+later one, including <code>404 Not Found</code> (reason
+<code>ONAPI_RESOURCE_NOT_FOUND</code>) after subscription purge. The SP
+can use that GET without waiting for the subscription stream.</p>
+<h2 id="request">Request</h2>
+<p>A top-level collection GET such as <code>GET /orders</code> serves
+<code>application/x-ndjson</code>. Use the <a href="../README.html#base-url">canonical path</a> without a trailing
+slash.</p>
+<p>Streams accept <code>after</code>, <code>limit</code> and
+<code>wait</code>, each at most once. The CO rejects unknown or repeated
+parameters with <code>400 Bad Request</code>, reason
+<code>VALIDATION_ERROR</code>, even when the repeated values are
+identical.</p>
+<p>After URL decoding, <code>limit</code> and <code>wait</code> must
+contain one or more ASCII digits. The CO reads them in base ten. For
+example, <code>limit=007</code> means seven. The CO rejects signs,
+whitespace, fractions, exponents and values outside the range with
+<code>400 VALIDATION_ERROR</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>after</code></td>
+<td><a href="dataformats.html#streamposition">StreamPosition</a></td>
+<td>Return items after the last position the SP committed. Omitted:
+start at the beginning.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td><a href="dataformats.html#streamlimit">StreamLimit</a></td>
+<td>Maximum items the SP accepts per page. The CO may return fewer. If
+omitted, the CO chooses the page size.</td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td><a href="dataformats.html#streamwait">StreamWait</a></td>
+<td>Seconds the CO may hold the request when there is nothing after the
+position (long polling). Omitted: 0, answer at once.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="response">Response</h2>
+<p>Poll without conditions. A <a href="caching.html#evaluating-conditions">conditional</a> 304 is not a
+page; it advances neither the position nor the recovery deadline. An
+unconditional successful stream GET returns <code>200 OK</code> with
+<code>Cache-Control: no-store</code> and one page of
+<strong>newline-delimited JSON</strong> (NDJSON). Every line has a <a href="#position">position</a>. An <strong>item line</strong> contains
+exactly <code>position</code>, <a href="#etag">etag</a> and <a href="#value">value</a>, or exactly <code>position</code> and <a href="#removed">removed</a> for a tombstone. The last line is the
+<strong>end line</strong>: exactly <code>position</code> and <a href="#uptodate"><code>upToDate</code></a>.</p>
+<p>In the <a href="../dist/openapi.json">OpenAPI contract</a>, the
+<code>application/x-ndjson</code> response schema describes the whole
+page as a string. Use <code>x-onapi-item-schema</code> to validate each
+line as a JSON object, including the end line.</p>
+<p>With a limit of one, the first page ends before the removal:</p>
+<!-- onapi:streamAccess partial -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/accesses?after=c-00&amp;limit=1&#39;">
+
+<pre class="http"><code>GET /onapi/3/accesses?after=c-00&amp;limit=1 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 841
+
+{&quot;position&quot;:&quot;c-01&quot;,&quot;etag&quot;:&quot;a1&quot;,&quot;value&quot;:{&quot;accessId&quot;:&quot;8732c2f065e2490babce820e94b1011a&quot;,&quot;legacyAccessId&quot;:&quot;KGXF49861&quot;,&quot;streetName&quot;:&quot;Testvägen&quot;,&quot;streetNumber&quot;:&quot;100&quot;,&quot;streetLittera&quot;:&quot;&quot;,&quot;postalCode&quot;:&quot;10000&quot;,&quot;city&quot;:&quot;Ankeborg&quot;,&quot;premisesType&quot;:&quot;MDU_APARTMENT&quot;,&quot;mduApartmentNumber&quot;:&quot;1001&quot;,&quot;mduDistinguisher&quot;:&quot;12121212&quot;,&quot;outlet&quot;:&quot;A-11-14&quot;,&quot;population&quot;:&quot;Hemsöhem&quot;,&quot;services&quot;:[{&quot;serviceId&quot;:&quot;BB-1000-100&quot;},{&quot;serviceId&quot;:&quot;BB-1000-1000&quot;},{&quot;serviceId&quot;:&quot;BB-100-100&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;AVAILABLE&quot;,&quot;availableFrom&quot;:&quot;2027-03-01T00:00:00+01:00&quot;}},{&quot;serviceId&quot;:&quot;BB-10-10&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;AVAILABLE&quot;,&quot;withdrawalAt&quot;:&quot;2028-01-01T00:00:00+01:00&quot;}},{&quot;serviceId&quot;:&quot;IPTV&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;UNAVAILABLE&quot;}},{&quot;serviceId&quot;:&quot;VOIP&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;PLANNED&quot;,&quot;expectedAvailableAt&quot;:&quot;2027-03-01T00:00:00+01:00&quot;}}]}}
+{&quot;position&quot;:&quot;c-01&quot;,&quot;upToDate&quot;:false}</code></pre>
+<!-- /onapi -->
+
+<p>From the same position, a larger limit lets the SP catch up in one
+page:</p>
+<!-- onapi:streamAccess page -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/accesses?after=c-00&amp;limit=100&amp;wait=20&#39;">
+
+<pre class="http"><code>GET /onapi/3/accesses?after=c-00&amp;limit=100&amp;wait=20 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 877
+
+{&quot;position&quot;:&quot;c-01&quot;,&quot;etag&quot;:&quot;a1&quot;,&quot;value&quot;:{&quot;accessId&quot;:&quot;8732c2f065e2490babce820e94b1011a&quot;,&quot;legacyAccessId&quot;:&quot;KGXF49861&quot;,&quot;streetName&quot;:&quot;Testvägen&quot;,&quot;streetNumber&quot;:&quot;100&quot;,&quot;streetLittera&quot;:&quot;&quot;,&quot;postalCode&quot;:&quot;10000&quot;,&quot;city&quot;:&quot;Ankeborg&quot;,&quot;premisesType&quot;:&quot;MDU_APARTMENT&quot;,&quot;mduApartmentNumber&quot;:&quot;1001&quot;,&quot;mduDistinguisher&quot;:&quot;12121212&quot;,&quot;outlet&quot;:&quot;A-11-14&quot;,&quot;population&quot;:&quot;Hemsöhem&quot;,&quot;services&quot;:[{&quot;serviceId&quot;:&quot;BB-1000-100&quot;},{&quot;serviceId&quot;:&quot;BB-1000-1000&quot;},{&quot;serviceId&quot;:&quot;BB-100-100&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;AVAILABLE&quot;,&quot;availableFrom&quot;:&quot;2027-03-01T00:00:00+01:00&quot;}},{&quot;serviceId&quot;:&quot;BB-10-10&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;AVAILABLE&quot;,&quot;withdrawalAt&quot;:&quot;2028-01-01T00:00:00+01:00&quot;}},{&quot;serviceId&quot;:&quot;IPTV&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;UNAVAILABLE&quot;}},{&quot;serviceId&quot;:&quot;VOIP&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;PLANNED&quot;,&quot;expectedAvailableAt&quot;:&quot;2027-03-01T00:00:00+01:00&quot;}}]}}
+{&quot;position&quot;:&quot;c-02&quot;,&quot;removed&quot;:&quot;A002&quot;}
+{&quot;position&quot;:&quot;c-02&quot;,&quot;upToDate&quot;:true}</code></pre>
+<!-- /onapi -->
+
+<p>A later poll has no new items. A tombstone at position 3 expired. The
+CO can return that position on the end line even though the page is
+empty:</p>
+<!-- onapi:streamAccess empty -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/accesses?after=c-02&#39;">
+
+<pre class="http"><code>GET /onapi/3/accesses?after=c-02 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 36
+
+{&quot;position&quot;:&quot;c-03&quot;,&quot;upToDate&quot;:true}</code></pre>
+<!-- /onapi -->
+
+<p>Each page ends with exactly one end line. Its flag tells the SP
+whether to ask for the next page immediately or switch to long
+polling.</p>
+<p>Errors are normal JSON error responses (see <a href="responses.html">responses</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>after</code> is malformed, was never valid (for example beyond
+the tail) or recognisably belongs to another stream, or
+<code>limit</code> or <code>wait</code> is out of range</td>
+<td><code>400 Bad Request</code>, reason
+<code>VALIDATION_ERROR</code></td>
+</tr>
+<tr>
+<td>A previously valid <code>after</code> is <a href="#when-the-co-cannot-resume">permanently unusable</a></td>
+<td><code>410 Gone</code>, reason <code>POSITION_EXPIRED</code>. Verify
+the body before rebuilding.</td>
+</tr>
+<tr>
+<td>The CO temporarily cannot serve a valid position</td>
+<td><code>500 Internal Server Error</code>. Retry later from the same
+position.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="items-and-tombstones">Items and tombstones</h2>
+<p>An item is either the object or a <strong>tombstone</strong>. Where
+an individual GET exists, the object matches its response for the same
+SP and object state.</p>
+<p>A tombstone removes the key from <strong>this SP&#39;s copy</strong> and
+leaves other SPs&#39; copies unchanged. An individual GET, if supported,
+gives <code>404 Not Found</code> while the object is absent from the
+view. A tombstone holds the removed object&#39;s key in <a href="#removed">removed</a>:</p>
+<!-- onapi:AccessRemoval removed -->
+
+<div class="sourceCode" id="cb7"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;position&quot;</span><span class="fu">:</span> <span class="st">&quot;c-02&quot;</span><span class="fu">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;removed&quot;</span><span class="fu">:</span> <span class="st">&quot;A002&quot;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<h2 id="rules">Rules</h2>
+<p>Each rule names its party, the SP or the CO.</p>
+<p>Implementation guides. SP: <a href="../SP-GUIDE.html#keep-a-local-copy">Keep a local copy</a>, <a href="../SP-GUIDE.html#recover-after-an-outage">Recover after an
+outage</a>. CO: <a href="../CO-GUIDE.html#publish-committed-changes-in-order">Publish
+changes</a>, <a href="../CO-GUIDE.html#serve-a-page">Serve a page</a>,
+<a href="../CO-GUIDE.html#prepare-stream-pages-during-compaction">Prepare
+pages</a>.</p>
+<h3 id="reading-a-live-stream">Reading a live stream</h3>
+<p>The SP saves a separate position for each CO, SP and stream. The SP
+uses it only in that context.</p>
+<p>The <a href="#position">position</a> is opaque. The SP stores it
+unchanged and returns it in <code>after</code>. The SP never parses,
+compares, increments or constructs positions, even if they look numeric.
+The SP uses <code>upToDate</code> to detect catch-up.</p>
+<ol type="1">
+<li>The SP starts without <code>after</code>. It applies the items in
+order, replacing each object by its <a href="#logical-keys">logical
+key</a> or removing it on a <a href="#items-and-tombstones">tombstone</a>.</li>
+<li>The SP commits each item or batch together with the position of the
+last item it applied. After it processes the whole page, even an empty
+one, it saves the end line&#39;s position for the next request.</li>
+<li>With <code>upToDate: false</code>, the SP reads again immediately
+with <code>after</code> set to the last committed position and
+<code>wait=0</code>.</li>
+<li>With <code>upToDate: true</code>, the SP commits the end position
+and confirmation together after it processes the entire page. The SP
+records the request&#39;s start time for the <a href="#when-to-rebuild">720-hour deadline</a>. It follows new changes
+with <code>after</code> and optionally <code>wait</code>. It switches
+back to immediate reads whenever the flag is false.</li>
+</ol>
+<p>If publication stops, an SP that catches up within the <a href="#when-to-rebuild">deadline</a> has the same state as the CO for
+that SP&#39;s view.</p>
+<h3 id="after-an-interruption">After an interruption</h3>
+<p>A response without a complete, valid final line is incomplete. Even
+committing the last item does not confirm catch-up. The SP keeps what it
+committed, discards the uncommitted batch and resumes from its last
+committed position. If it has never committed one, it omits
+<code>after</code>.</p>
+<p>The same <code>after</code> can return a different page. Items can
+repeat or expire, and new ones can appear. The SP discards late
+responses from abandoned requests: applying an older version after a
+newer one can undo an update.</p>
+<h3 id="replaying-history">Replaying history</h3>
+<p>A replayed order is not a new customer instruction. Before it acts,
+the SP checks the current outcome and any outstanding <a href="../spec/orders.html#customer-notice">customer notice</a>. See <a href="../spec/takeovers.html#consent-objection-and-withdrawal">takeover
+decisions</a>.</p>
+<p>Positions track reading progress. The SP reconciles from the latest
+<a href="charges.html">billing timelines</a>, never by inferring
+transitions or dates from stream positions.</p>
+<h3 id="when-to-rebuild">When to rebuild</h3>
+<p>The SP <strong>must commit catch-up before 720 elapsed hours
+pass</strong>. The clock starts at the start of the first request of a
+full read. Only committing a complete <code>upToDate: true</code> end
+line renews the deadline. The SP counts the next 720 hours from the
+<strong>start of that request</strong>, not from receipt or commit.</p>
+<p>The SP uses its own clock. It checks the existing deadline before it
+commits a response, even an empty one. At or beyond the deadline, the SP
+discards the late response and rebuilds. All stream deadlines and
+retention periods use elapsed hours, unaffected by daylight saving
+changes.</p>
+<p>If the deadline passes or the last catch-up time is lost, the SP
+<strong>rebuilds even if the CO accepts the position</strong>. It also
+rebuilds on a <a href="#when-the-co-cannot-resume">verified 410</a>. It
+starts without <code>after</code> into an empty copy and applies all
+retained items in order. It replaces the old copy and treats missing
+objects as removed only after it catches up. If the rebuild itself takes
+720 hours without catching up, the SP restarts it.</p>
+<h3 id="changes-in-visibility">Changes in visibility</h3>
+<p>Each SP&#39;s stream reflects changes to its authorised view, including
+changes to access rights.</p>
+<table>
+<thead>
+<tr>
+<th>Change for this SP</th>
+<th>Publish in this SP&#39;s stream</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enters or re-enters the view</td>
+<td>Full current <code>value</code> and its <code>etag</code> at a new
+position, even if the object itself is unchanged</td>
+</tr>
+<tr>
+<td>Stays visible but its SP-visible fields change</td>
+<td>Full replacement and new tag at a new position</td>
+</tr>
+<tr>
+<td>Leaves the view</td>
+<td>Key-only tombstone at a new position, under <a href="#retention">normal retention</a></td>
+</tr>
+<tr>
+<td>Stays hidden or its visible representation is unchanged</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<p>For example, an access created at position 12 becomes visible to an
+SP already caught up at 40. The CO publishes it at 41. If access rights
+are revoked at 42, the CO sends that SP the tombstone even though the SP
+can no longer GET the access. On restoration at 43, the CO publishes the
+same access ID again with its current value. A reader resuming at 41
+must see 42 before 43. The CO never sends the key to an SP that never
+saw it in its authorised view. Other SPs whose views did not change get
+no update.</p>
+<p>Resource rules still apply to visibility changes: the CO keeps the
+SP&#39;s orders and tickets, retained subscriptions and <a href="charges.html#reconciliation">required billing inputs</a> visible.
+The CO never reassigns a permanent ID.</p>
+<h3 id="serving-a-page">Serving a page</h3>
+<p>The CO returns only committed changes for the authenticated SP. No
+new publication may appear at or before a position already issued for
+that stream. The CO resumes after the supplied position even if
+compaction removed the item.</p>
+<p>The CO checks visibility at the read boundary, including on retries
+and rebuilds. It never selects a value revoked at or before that
+boundary. If an object becomes visible again, the CO does not return
+versions from before the revocation.</p>
+<p>The end line must reflect this request&#39;s <a href="#uptodate">read
+boundary</a>, even for an empty page.</p>
+<ul>
+<li><p><code>Content-Type: application/x-ndjson</code>, UTF-8. One JSON
+object per line, with no line breaks inside it, and each line ends with
+<code>\n</code>.</p></li>
+<li><p>The CO serves the next retained items in order. It may end a page
+after any positive number of items, at most <code>limit</code> if
+supplied. Omitting <code>limit</code> does not guarantee a single page.
+The CO does not wait to fill a page.</p>
+<table>
+<thead>
+<tr>
+<th>After the position</th>
+<th>The CO returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No retained items</td>
+<td>The end line alone. With <code>wait</code>, as soon as an item is
+available or the wait expires.</td>
+</tr>
+<tr>
+<td>Any retained items</td>
+<td>At least one item, then the end line.</td>
+</tr>
+</tbody>
+</table>
+<p>An unexpired tombstone is a retained item, even if no objects remain
+in the collection.</p></li>
+<li><p>The end line is always last. Its position must be at or after the
+last item and no later than the <a href="#uptodate">read boundary</a>.
+On an empty page, it must be at or after <code>after</code>, or the
+start of the stream if <code>after</code> is omitted. The CO never skips
+an unread retained item.</p></li>
+</ul>
+<h3 id="guarantees">Guarantees</h3>
+<ul>
+<li><strong>Order.</strong> Each publication has a unique position in
+its stream. Positions increase in commit order. Positions may have gaps.
+The CO never reuses a position. Compaction and record expiry do not
+invalidate positions. The CO returns only items strictly after the
+position supplied in <code>after</code>.</li>
+<li><strong>Selection.</strong> At the <a href="#uptodate">read
+boundary</a>, the CO selects the current value of each visible key and
+every retained tombstone. The CO may also select earlier values of a
+visible key, but only those published after its most recent removal,
+even if that tombstone expired. The selected items are the retained
+items for this read. The CO returns a prefix of those strictly after the
+position, in commit order.</li>
+<li><strong>Concurrent changes.</strong> A removal does not change the
+boundary of a page already selected. A retry uses a new read boundary.
+Re-entry does not restore access to pre-removal values.</li>
+<li><strong>Order states.</strong> The states the SP sees follow the <a href="../spec/orders.html#states">order&#39;s transition path</a>.
+Compaction may omit intermediate states. Once the CO publishes the final
+state, an SP that catches up always receives it, even if it is the only
+state the SP sees.</li>
+<li><strong>Consistent with GET.</strong> An individual GET returns the
+published state or a later one, including <code>404 Not Found</code> for
+an object removed since a historical record.</li>
+<li><strong>State convergence and replay.</strong> A retry from the same
+position may repeat items or omit revisions superseded since the first
+read. The SP <a href="#reading-a-live-stream">applies replacements and
+removals in order</a>.</li>
+</ul>
+<p>Publication times are not stream fields or delivery times.</p>
+<h3 id="retention">Retention</h3>
+<p>The CO keeps the latest value of each object in the SP&#39;s view. The
+following rules apply to full reads and resumed reads. They specify what
+the SP can read, not how the CO stores it.</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>How long it stays in the stream</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access</td>
+<td>Until it leaves the SP&#39;s view.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Retirement alone does not remove it. <a href="../spec/services.html#wholesale-prices">Purge</a> requires billing
+retention to end and no references from retained subscription periods or
+pending orders.</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>Until withdrawal, including withdrawal when its service is retired
+or removed from the SP&#39;s catalogue.</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>Indefinitely, including <code>DONE_SUCCESS</code>,
+<code>DONE_FAILED</code> and <code>CANCELLED</code>.</td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td>While live and, after it ends, until <a href="charges.html#reconciliation">billing retention</a> permits
+purge.</td>
+</tr>
+<tr>
+<td>Ticket</td>
+<td>Indefinitely, including <code>CLOSED</code>.</td>
+</tr>
+<tr>
+<td>Superseded value</td>
+<td>Optional until the next removal. Never select it after that
+removal.</td>
+</tr>
+<tr>
+<td>Tombstone</td>
+<td>At least 720 elapsed hours from its publication, even if the key
+returns.</td>
+</tr>
+</tbody>
+</table>
+<p>Final orders and closed tickets remain available indefinitely on full
+rebuilds, individual GETs and <a href="mutations.html#post-retries">replays of accepted POSTs</a>, even
+if the CO archives them. Neither final state nor age triggers a
+tombstone.</p>
+<p>Once 720 elapsed hours have passed since a tombstone&#39;s publication,
+the CO may discard it. Discarding a tombstone or a superseded value does
+not invalidate its position, release a <a href="dataformats.html#permanent-co-identifiers">permanent ID</a> for
+reuse or expire an accepted <a href="mutations.html#post-retries">idempotency binding</a>.</p>
+<p><strong>Why 720 hours?</strong> A page selected just before a removal
+may still contain the old value. The SP&#39;s <a href="#when-to-rebuild">catch-up deadline</a> runs from request start,
+not response delivery. The SP must therefore catch up before the removal
+can expire or rebuild from an empty copy. A late response cannot extend
+the deadline. <a href="charges.html#reconciliation">Billing
+retention</a> is separate.</p>
+<h3 id="when-the-co-cannot-resume">When the CO cannot resume</h3>
+<p>A position does not expire because of its age or because its item is
+no longer available.</p>
+<p>The CO returns <code>410 Gone</code> with
+<code>reason: POSITION_EXPIRED</code> only when a position previously
+valid for this SP and stream is permanently unusable. The CO never
+reuses the position or silently resumes elsewhere. If a response already
+started, the CO interrupts it rather than inserting an error or false
+confirmation into the NDJSON.</p>
+<p>On a 410, the SP <a href="responses.html#410-gone">verifies the error
+body</a> before <a href="#when-to-rebuild">rebuilding</a>. The SP does
+not retry that position.</p>
+<!-- onapi:streamAccess retired -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/accesses?after=retired-42&#39;">
+
+<pre class="http"><code>GET /onapi/3/accesses?after=retired-42 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 410 Gone
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 34
+
+{
+  &quot;reason&quot;: &quot;POSITION_EXPIRED&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h2 id="conformance-cases">Conformance cases</h2>
+<p>Numbers in these cases label positions in publication order. The SP
+treats them as opaque strings.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Required result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two changes to different keys overlap. The SP reads one and saves
+its position before the other is published.</td>
+<td>Reading after the saved position returns the second change. No later
+publication can appear behind the saved position.</td>
+</tr>
+<tr>
+<td>A response breaks after the last item but before the end line.</td>
+<td>The SP can resume after the last committed item. It must not confirm
+catch-up or renew the deadline.</td>
+</tr>
+<tr>
+<td>An empty poll ends at 40. The CO publishes 41. The SP repeats the
+poll after 40.</td>
+<td>Return 41, not the previous empty page.</td>
+</tr>
+<tr>
+<td>A retry after 40 finds that 41 was replaced by 42 for the same
+key</td>
+<td>Returning 41 then 42 or just 42 gives the same final state.</td>
+</tr>
+<tr>
+<td>A page after 40 contains accesses at 41 and 42. The first changes
+again at 43.</td>
+<td>While retained, 41 and 42 still precede 43. Apply both versions of
+the first access in order.</td>
+</tr>
+<tr>
+<td>A reader committed 41 when the response broke. The CO changes its
+page size.</td>
+<td>Resume with <code>after=41</code>; return 42 next if still
+retained.</td>
+</tr>
+<tr>
+<td>A is updated at 41, removed at 42 and restored at 43. A new read
+starts after 40.</td>
+<td>Never return 41. Return 42 while retained, then 43. After 42
+expires, return only 43.</td>
+</tr>
+<tr>
+<td>A page exactly fills <code>limit</code> and reaches the read
+boundary</td>
+<td><code>upToDate: true</code>. No extra read is required.</td>
+</tr>
+<tr>
+<td>A short page leaves a retained item before or at the boundary</td>
+<td><code>upToDate: false</code>. Read again immediately.</td>
+</tr>
+<tr>
+<td>The CO fixes the boundary at 42 and publishes 43 while sending
+through 42</td>
+<td>Confirm through 42. The next read returns 43.</td>
+</tr>
+<tr>
+<td>An SP reads an unchanged access by stream and by ID</td>
+<td>The stream&#39;s <code>value</code> equals the GET body. Each entry
+carries a <code>serviceId</code>. Omitted <code>availability</code>
+means AVAILABLE without time bounds.</td>
+</tr>
+<tr>
+<td>An SP retries an accepted product POST after withdrawal</td>
+<td>Return the original <code>201</code> and <code>productId</code>. GET
+still returns <code>404 ONAPI_RESOURCE_NOT_FOUND</code>. No stream
+publication.</td>
+</tr>
+<tr>
+<td>An SP withdraws a product</td>
+<td>The product stream publishes a tombstone for that
+<code>productId</code>. The wholesale service and other offers
+remain.</td>
+</tr>
+<tr>
+<td>CHANGE succeeds while SUSPEND or RESUME is pending</td>
+<td>Publish the successful CHANGE and updated subscription. No update to
+the pending order: it targets the same <code>subscriptionId</code> and
+carries no <code>serviceId</code>.</td>
+</tr>
+<tr>
+<td>The CO retires a service</td>
+<td>Publish the service with <code>retiredAt</code>. The product stream
+publishes a tombstone for each affected <code>productId</code>. Either
+stream may arrive first.</td>
+</tr>
+<tr>
+<td>The CO renames a service</td>
+<td>The service stream publishes a new value with the same
+<code>serviceId</code>. The SP&#39;s retail name is unchanged.</td>
+</tr>
+<tr>
+<td>A service price increase is announced, then applied</td>
+<td>Publish the updated <code>rates</code> timeline in advance. When the
+rate takes effect, neither the service stream nor the subscription
+stream needs a new record.</td>
+</tr>
+<tr>
+<td>An AVAILABLE interval starts or ends without a CO edit</td>
+<td>The client applies the boundary locally. No new access item is
+required.</td>
+</tr>
+<tr>
+<td>Run a due CHANGE with both switch dates in the future. Let both pass
+during the upgrade. Repeat with both already due before selecting
+work.</td>
+<td>Finish CHANGE first. On success, publish its delivery period. On the
+repeat, the switch starts first. With both orders running, a waiting
+CHANGE survives failed release but is cancelled on successful
+release.</td>
+</tr>
+<tr>
+<td>A takeover starts with an existing DEACTIVATE</td>
+<td>The losing SP receives a separate RELEASE. The customer&#39;s order
+remains unchanged.</td>
+</tr>
+<tr>
+<td>Independent termination fails</td>
+<td>Only DEACTIVATE fails. Neither switch order changes.</td>
+</tr>
+<tr>
+<td>Independent termination succeeds before the switch</td>
+<td>RELEASE becomes CANCELLED with SUBSCRIPTION_ENDED. ACTIVATE stays
+RECEIVED without takeover and gets a new tag.</td>
+</tr>
+<tr>
+<td>B&#39;s waiting ACTIVATE is replaced by C&#39;s undated ACTIVATE while A&#39;s
+notice runs.</td>
+<td>B gets CANCELLED with TAKEOVER and no takeover field. C sees A&#39;s
+release date. A sees the same RELEASE with C&#39;s order ID, no
+activationNotBefore and unchanged release date and limit. No notice or
+subscription update from replacement.</td>
+</tr>
+<tr>
+<td>Replace again after early consent or postponement. Compact and
+rebuild.</td>
+<td>Only the latest ACTIVATE is paired. RELEASE retains its ID, date and
+limit. Each displaced SP still sees its own final order, not its
+successor.</td>
+</tr>
+<tr>
+<td>Conditional RELEASE fails</td>
+<td>Both switch orders reach DONE_FAILED together. ACTIVATE gets
+TAKEOVER_RELEASE_FAILED. Independent notice remains pending.</td>
+</tr>
+<tr>
+<td>Hold a disconnect result unknown past the other due date.</td>
+<td>No second disconnect. The first stays IN_PROGRESS. On confirmed
+failure, the CO considers the overdue work without waiting for another
+edit.</td>
+</tr>
+<tr>
+<td>End delivery with a waiting SUSPEND or RESUME. Repeat with it
+running.</td>
+<td>CANCELLED if waiting, DONE_FAILED on completion if running. Both
+report SUBSCRIPTION_ENDED. A previously completed order stays
+final.</td>
+</tr>
+<tr>
+<td>Edit ACTIVATE after notice has cancelled RELEASE. Rebuild both order
+streams.</td>
+<td>Each SP sees only its own side. ACTIVATE has no takeover. Final
+RELEASE retains the activation ID at cancellation, last copied date if
+any, limit and tag from cancellation.</td>
+</tr>
+<tr>
+<td>Hold provisioning after successful RELEASE, then fail ACTIVATE.</td>
+<td>At the hold, individual reads show RELEASE DONE_SUCCESS, old
+subscription ENDED and ACTIVATE IN_PROGRESS. Then ACTIVATE is
+DONE_FAILED. Both keep their switch dates. No new or restored
+delivery.</td>
+</tr>
+<tr>
+<td>Remove the access while both switch orders wait. Repeat while both
+run and after RELEASE succeeds.</td>
+<td>ACCESS_REMOVED on each pending order: cancellation if waiting,
+failure if running. No change to a completed RELEASE. Publish the access
+tombstone and each newly ended subscription.</td>
+</tr>
+<tr>
+<td>The <a href="../spec/takeovers.html#checking-delivery-before-release">delivery
+check</a> stops a takeover</td>
+<td>Each SP sees its own order <code>CANCELLED</code> with
+<code>TAKEOVER_NOT_DELIVERABLE</code>. Neither subscription stream
+publishes a change for this cancellation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lines">Lines</h2>
+<h3 id="logical-keys">Logical keys</h3>
+<p>Each object has one logical key within its stream. The stream URL
+determines the type of <a href="#value">value</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Stream</th>
+<th><code>value</code></th>
+<th>Logical key in <code>value</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access</td>
+<td><a href="../spec/accesses.html#single-access">Access</a></td>
+<td><code>accessId</code></td>
+</tr>
+<tr>
+<td>Product</td>
+<td><a href="../spec/products.html">Portal product</a></td>
+<td><code>productId</code></td>
+</tr>
+<tr>
+<td>Service</td>
+<td><a href="../spec/services.html#service-stream">Catalogue
+service</a></td>
+<td><code>serviceId</code></td>
+</tr>
+<tr>
+<td>Order</td>
+<td><a href="../spec/orders.html#single-order">Order</a></td>
+<td><code>orderId</code></td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td><a href="../spec/subscriptions.html#a-single-subscription">Subscription</a></td>
+<td><code>subscriptionId</code></td>
+</tr>
+<tr>
+<td>Ticket</td>
+<td><a href="../spec/tickets.html#single-ticket">Ticket</a></td>
+<td><code>ticketId</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="dataformats.html#permanent-co-identifiers">Access, order,
+product, subscription and ticket IDs</a> identify the same object across
+all SP feeds of a CO. Different COs or resource types can use the same
+ID. A <a href="dataformats.html#serviceid">service ID</a> identifies an
+offering within the catalogue the CO publishes for a given SP.</p>
+<p>A key identifies the object. Its <code>etag</code> identifies the
+revision. Its <code>position</code> tells the SP where to resume.</p>
+<h3 id="position">position</h3>
+<p>An opaque string that identifies a place in the stream. The SP
+returns it unchanged in <code>after</code>.</p>
+<ul>
+<li>Type: <a href="dataformats.html#streamposition">StreamPosition</a></li>
+<li>Always set, on every line</li>
+</ul>
+<h3 id="uptodate">upToDate</h3>
+<ul>
+<li>Type: <a href="dataformats.html#streamuptodate">StreamUpToDate</a></li>
+<li>Required on the end line only. Never set on items or
+tombstones.</li>
+</ul>
+<p>For each request, the CO establishes a read boundary at the published
+tail visible to this SP when it selects the page, after any long-poll
+wait. The page covers a prefix of the retained items after the supplied
+position through that boundary. The CO returns <code>true</code> exactly
+when none of those items remain unread, otherwise <code>false</code>. An
+empty page always reports <code>true</code>. Neither the page length nor
+the presence of a limit determines the answer.</p>
+<p>Later publications do not move that boundary. They remain available
+on the next read. The flag confirms progress on this stream alone.</p>
+<h3 id="etag">etag</h3>
+<ul>
+<li>Type: <a href="dataformats.html#revisiontag">RevisionTag</a></li>
+<li>Required on every value line. Forbidden on tombstones and end
+lines.</li>
+</ul>
+<p>Use the <a href="caching.html#implementing-validators">resource
+revision</a>, not the stream position. Where a tagged individual GET
+exists, quoting this token gives its HTTP ETag for the same revision.
+Keep the token with the object.</p>
+<h3 id="value">value</h3>
+<p>The full object. The <a href="#logical-keys">stream URL</a>
+determines its type. Every item has exactly one of <code>value</code> or
+<a href="#removed"><code>removed</code></a>. Neither may be null. The
+end line has neither.</p>
+<ul>
+<li>Type: <a href="dataformats.html#streamvalue">StreamValue</a></li>
+<li>Set on every non-tombstone item. Omitted on every other line.</li>
+</ul>
+<h3 id="removed">removed</h3>
+<p>The removed object&#39;s ID as a plain string.</p>
+<ul>
+<li>Type: <a href="dataformats.html#streamremoved">StreamRemoved</a></li>
+<li>Set on a tombstone line. Omitted on every other line.</li>
+</ul>
+<p>Orders and tickets are never removed (<a href="#retention">retention</a>).</p>
+</body>
+</html>

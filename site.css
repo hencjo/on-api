@@ -1,0 +1,144 @@
+/* Stylesheet for the site: embedded in every rendered page (see the build script in ../devenv.nix) and linked from
+   index.html. Light and dark follow the system unless the reader picks one with the theme button (theme.js), which
+   sets data-theme on <html>. */
+:root {
+  color-scheme: light;
+  --fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+  --link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+  --mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+    --link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+    --mark: #4a3f12;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+  --link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+  --mark: #4a3f12;
+}
+
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+  max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  background: var(--bg); color: var(--fg); hyphens: none;
+  text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+  border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+/* Design choices: a heading and its paragraphs share one left rule, so each choice reads as a unit. The heading's
+   part of the rule is accented. Padding, not margin, separates heading and text, which keeps the rule unbroken.
+   The :not() stops the styling at the next section heading. */
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+  max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+  margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+
+a, a:visited {
+  color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+  text-decoration-thickness: 1px; text-underline-offset: .18em;
+  transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+  font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+  background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+  padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+  position: absolute; bottom: .45rem; right: .5rem;
+  padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+  color: var(--link); background: var(--bg); cursor: pointer;
+  border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+  .http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+  margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+  border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+
+table {
+  border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+  border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+  background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+  display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+/* Theme button, added by theme.js. */
+.theme-toggle {
+  position: fixed; top: .9rem; right: .9rem; z-index: 10;
+  display: inline-flex; align-items: center; gap: .4rem;
+  font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+
+@media print {
+  .theme-toggle, .copy-curl { display: none; }
+  body { max-width: none; padding: 0; }
+  a, a:visited { color: inherit; }
+}

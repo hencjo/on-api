@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Takeovers · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="takeovers">Takeovers</h1>
+<p>A takeover switches one service type on an access from one service
+provider (SP) to another. <strong>RELEASE permits displacement by the
+currently paired ACTIVATE. DEACTIVATE ends service even if the switch
+falls through.</strong> The communication operator (CO) never converts
+one into the other.</p>
+<p><a href="#starting-a-takeover">Start</a> · <a href="#scheduling-the-release">Dates</a> · <a href="#executing-the-switch">Priority</a> · <a href="#failure-and-recovery">Outcomes</a> · <a href="#consent-objection-and-withdrawal">SP decisions</a> · <a href="#concurrency-and-atomicity">Concurrency</a></p>
+<h2 id="starting-a-takeover">Starting a takeover</h2>
+<p>When the CO accepts an <a href="orders.html#activationpolicy">authorised ACTIVATE</a> in a free
+activation slot against another SP’s live service, it creates ACTIVATE
+and RELEASE together in RECEIVED. This applies to every service type and
+to both provider changes and new tenants. Even a running DEACTIVATE has
+not yet ended delivery. Keep existing orders, including their IDs and
+dates. Never link the switch to DEACTIVATE.</p>
+<p><img role="img" aria-label="diagram" src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgY2xhc3M9ImZsb3djaGFydCIgc3R5bGU9Im1heC13aWR0aDogODE2LjY1NnB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB0cmFuc3BhcmVudDsiIHZpZXdCb3g9IjQgNCA4MTYuNjU2MjUgMjI0IiByb2xlPSJncmFwaGljcy1kb2N1bWVudCBkb2N1bWVudCIgYXJpYS1yb2xlZGVzY3JpcHRpb249ImZsb3djaGFydC12MiI+PHN0eWxlPiNteS1zdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O2ZpbGw6IzMzMzt9QGtleWZyYW1lcyBlZGdlLWFuaW1hdGlvbi1mcmFtZXtmcm9te3N0cm9rZS1kYXNob2Zmc2V0OjA7fX1Aa2V5ZnJhbWVzIGRhc2h7dG97c3Ryb2tlLWRhc2hvZmZzZXQ6MDt9fSNteS1zdmcgLmVkZ2UtYW5pbWF0aW9uLXNsb3d7c3Ryb2tlLWRhc2hhcnJheTo5LDUhaW1wb3J0YW50O3N0cm9rZS1kYXNob2Zmc2V0OjkwMDthbmltYXRpb246ZGFzaCA1MHMgbGluZWFyIGluZmluaXRlO3N0cm9rZS1saW5lY2FwOnJvdW5kO30jbXktc3ZnIC5lZGdlLWFuaW1hdGlvbi1mYXN0e3N0cm9rZS1kYXNoYXJyYXk6OSw1IWltcG9ydGFudDtzdHJva2UtZGFzaG9mZnNldDo5MDA7YW5pbWF0aW9uOmRhc2ggMjBzIGxpbmVhciBpbmZpbml0ZTtzdHJva2UtbGluZWNhcDpyb3VuZDt9I215LXN2ZyAuZXJyb3ItaWNvbntmaWxsOiM1NTIyMjI7fSNteS1zdmcgLmVycm9yLXRleHR7ZmlsbDojNTUyMjIyO3N0cm9rZTojNTUyMjIyO30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy1ub3JtYWx7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuZWRnZS10aGlja25lc3MtdGhpY2t7c3Ryb2tlLXdpZHRoOjMuNXB4O30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tc29saWR7c3Ryb2tlLWRhc2hhcnJheTowO30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy1pbnZpc2libGV7c3Ryb2tlLXdpZHRoOjA7ZmlsbDpub25lO30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tZGFzaGVke3N0cm9rZS1kYXNoYXJyYXk6Mzt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRvdHRlZHtzdHJva2UtZGFzaGFycmF5OjI7fSNteS1zdmcgLm1hcmtlcntmaWxsOiMzMzMzMzM7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgLm1hcmtlci5jcm9zc3tzdHJva2U6IzMzMzMzMzt9I215LXN2ZyBzdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O30jbXktc3ZnIHB7bWFyZ2luOjA7fSNteS1zdmcgLmxhYmVse2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtjb2xvcjojMzMzO30jbXktc3ZnIC5jbHVzdGVyLWxhYmVsIHRleHR7ZmlsbDojMzMzO30jbXktc3ZnIC5jbHVzdGVyLWxhYmVsIHNwYW57Y29sb3I6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCBzcGFuIHB7YmFja2dyb3VuZC1jb2xvcjp0cmFuc3BhcmVudDt9I215LXN2ZyAubGFiZWwgdGV4dCwjbXktc3ZnIHNwYW57ZmlsbDojMzMzO2NvbG9yOiMzMzM7fSNteS1zdmcgLm5vZGUgcmVjdCwjbXktc3ZnIC5ub2RlIGNpcmNsZSwjbXktc3ZnIC5ub2RlIGVsbGlwc2UsI215LXN2ZyAubm9kZSBwb2x5Z29uLCNteS1zdmcgLm5vZGUgcGF0aHtmaWxsOiNFQ0VDRkY7c3Ryb2tlOiM5MzcwREI7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAucm91Z2gtbm9kZSAubGFiZWwgdGV4dCwjbXktc3ZnIC5ub2RlIC5sYWJlbCB0ZXh0LCNteS1zdmcgLmltYWdlLXNoYXBlIC5sYWJlbCwjbXktc3ZnIC5pY29uLXNoYXBlIC5sYWJlbHt0ZXh0LWFuY2hvcjptaWRkbGU7fSNteS1zdmcgLm5vZGUgLmthdGV4IHBhdGh7ZmlsbDojMDAwO3N0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLnJvdWdoLW5vZGUgLmxhYmVsLCNteS1zdmcgLm5vZGUgLmxhYmVsLCNteS1zdmcgLmltYWdlLXNoYXBlIC5sYWJlbCwjbXktc3ZnIC5pY29uLXNoYXBlIC5sYWJlbHt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAubm9kZS5jbGlja2FibGV7Y3Vyc29yOnBvaW50ZXI7fSNteS1zdmcgLnJvb3QgLmFuY2hvciBwYXRoe2ZpbGw6IzMzMzMzMyFpbXBvcnRhbnQ7c3Ryb2tlLXdpZHRoOjA7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgLmFycm93aGVhZFBhdGh7ZmlsbDojMzMzMzMzO30jbXktc3ZnIC5lZGdlUGF0aHMgLnBhdGh7c3Ryb2tlOiMzMzMzMzM7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuZmxvd2NoYXJ0LWxpbmt7c3Ryb2tlOiMzMzMzMzM7ZmlsbDpub25lO30jbXktc3ZnIC5lZGdlTGFiZWx7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO3RleHQtYWxpZ246Y2VudGVyO30jbXktc3ZnIC5lZGdlTGFiZWwgcHtiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7fSNteS1zdmcgLmVkZ2VMYWJlbCByZWN0e29wYWNpdHk6MC41O2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTtmaWxsOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7fSNteS1zdmcgLmxhYmVsQmtne2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsIDIzMiwgMjMyLCAwLjUpO30jbXktc3ZnIC5jbHVzdGVyIHJlY3R7ZmlsbDojZmZmZmRlO3N0cm9rZTojYWFhYTMzO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmNsdXN0ZXIgdGV4dHtmaWxsOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXIgc3Bhbntjb2xvcjojMzMzO30jbXktc3ZnIC5ub2RlIC5jb2xsYXBzZWQtaW5kaWNhdG9ye2ZpbGw6I2FhYWEzMztzdHJva2U6bm9uZTtvcGFjaXR5OjAuNjt9I215LXN2ZyAubm9kZSAuY29sbGFwc2VkLXNlcGFyYXRvcntzdHJva2U6I2FhYWEzMztzdHJva2Utd2lkdGg6MC43NXB4O30jbXktc3ZnIGRpdi5tZXJtYWlkVG9vbHRpcHtwb3NpdGlvbjphYnNvbHV0ZTt0ZXh0LWFsaWduOmNlbnRlcjttYXgtd2lkdGg6MjAwcHg7cGFkZGluZzoycHg7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxMnB4O2JhY2tncm91bmQ6aHNsKDgwLCAxMDAlLCA5Ni4yNzQ1MDk4MDM5JSk7Ym9yZGVyOjFweCBzb2xpZCAjYWFhYTMzO2JvcmRlci1yYWRpdXM6MnB4O3BvaW50ZXItZXZlbnRzOm5vbmU7ei1pbmRleDoxMDA7fSNteS1zdmcgLmZsb3djaGFydFRpdGxlVGV4dHt0ZXh0LWFuY2hvcjptaWRkbGU7Zm9udC1zaXplOjE4cHg7ZmlsbDojMzMzO30jbXktc3ZnIHJlY3QudGV4dHtmaWxsOm5vbmU7c3Ryb2tlLXdpZHRoOjA7fSNteS1zdmcgLmljb24tc2hhcGUsI215LXN2ZyAuaW1hZ2Utc2hhcGV7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO3RleHQtYWxpZ246Y2VudGVyO30jbXktc3ZnIC5pY29uLXNoYXBlIHAsI215LXN2ZyAuaW1hZ2Utc2hhcGUgcHtiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7cGFkZGluZzoycHg7fSNteS1zdmcgLmljb24tc2hhcGUgLmxhYmVsIHJlY3QsI215LXN2ZyAuaW1hZ2Utc2hhcGUgLmxhYmVsIHJlY3R7b3BhY2l0eTowLjU7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO2ZpbGw6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTt9I215LXN2ZyAubGFiZWwtaWNvbntkaXNwbGF5OmlubGluZS1ibG9jaztoZWlnaHQ6MWVtO292ZXJmbG93OnZpc2libGU7dmVydGljYWwtYWxpZ246LTAuMTI1ZW07fSNteS1zdmcgLm5vZGUgLmxhYmVsLWljb24gcGF0aHtmaWxsOmN1cnJlbnRDb2xvcjtzdHJva2U6cmV2ZXJ0O3N0cm9rZS13aWR0aDpyZXZlcnQ7fSNteS1zdmcgLm5vZGUgLm5lby1ub2Rle3N0cm9rZTojOTM3MERCO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgcmVjdCwjbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLmNsdXN0ZXIgcmVjdCwjbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgcG9seWdvbntzdHJva2U6IzkzNzBEQjtmaWx0ZXI6ZHJvcC1zaGFkb3coMXB4IDJweCAycHggcmdiYSgxODUsIDE4NSwgMTg1LCAxKSk7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0uc3dpbWxhbmUuY2x1c3RlciByZWN0e2ZpbHRlcjpub25lO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgcGF0aHtzdHJva2U6IzkzNzBEQjtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgLm91dGVyLXBhdGh7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgLm5lby1saW5lIHBhdGh7c3Ryb2tlOiM5MzcwREI7ZmlsdGVyOm5vbmU7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSBjaXJjbGV7c3Ryb2tlOiM5MzcwREI7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgY2lyY2xlIC5zdGF0ZS1zdGFydHtmaWxsOiMwMDAwMDA7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0uaWNvbi1zaGFwZSAuaWNvbntmaWxsOiM5MzcwREI7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLmljb24tc2hhcGUgLmljb24tbmVvIHBhdGh7c3Ryb2tlOiM5MzcwREI7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO31AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKXsjbXktc3ZnIC5ub2RlIC5sYWJlbC1jb250YWluZXIsI215LXN2ZyByZWN0LmFjdG9yLCNteS1zdmcgLmxhYmVsQm94e2ZpbGw6cmdiKDI1LCA0NSwgNjUpIWltcG9ydGFudDtzdHJva2U6cmdiKDEyNywgMTY5LCAyMDkpIWltcG9ydGFudDt9I215LXN2ZyAubm9kZUxhYmVsLCNteS1zdmcgLmVkZ2VMYWJlbCwjbXktc3ZnIC5lZGdlTGFiZWwgcHtjb2xvcjpyZ2IoMjI4LCAyMzAsIDIzMykhaW1wb3J0YW50O30jbXktc3ZnIC5lZGdlTGFiZWwsI215LXN2ZyAuZWRnZUxhYmVsIHAsI215LXN2ZyAubGFiZWxCa2d7YmFja2dyb3VuZDpyZ2IoMTksIDIxLCAyNCkhaW1wb3J0YW50O30jbXktc3ZnIC5mbG93Y2hhcnQtbGluaywjbXktc3ZnIC5hY3Rvci1saW5lLCNteS1zdmcgLm1lc3NhZ2VMaW5lMCwjbXktc3ZnIC5tZXNzYWdlTGluZTEsI215LXN2ZyAubG9vcExpbmV7c3Ryb2tlOnJnYigxNTYsIDE5MiwgMjI2KSFpbXBvcnRhbnQ7fSNteS1zdmcgbWFya2VyIHBhdGh7ZmlsbDpyZ2IoMTU2LCAxOTIsIDIyNikhaW1wb3J0YW50O3N0cm9rZTpyZ2IoMTU2LCAxOTIsIDIyNikhaW1wb3J0YW50O30jbXktc3ZnIHRleHQsI215LXN2ZyB0c3BhbntmaWxsOnJnYigyMjgsIDIzMCwgMjMzKSFpbXBvcnRhbnQ7fSNteS1zdmcgcmVjdC5ub3Rle2ZpbGw6cmdiKDc0LCA2MywgMTgpIWltcG9ydGFudDtzdHJva2U6cmdiKDIxMSwgMTg0LCAxMDApIWltcG9ydGFudDt9fSNteS1zdmcgOnJvb3R7LS1tZXJtYWlkLWZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjt9PC9zdHlsZT48Zz48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDAgTCAxMCA1IEwgMCAxMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNC41IiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDUgTCAxMCAxMCBMIDEwIDAgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbiIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMS41IDE0IiByZWZYPSIxMS41IiByZWZZPSI3IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMC41IiBtYXJrZXJIZWlnaHQ9IjE0IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMCAwIEwgMTEuNSA3IEwgMCAxNCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAwOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRTdGFydC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTEuNSAxNCIgcmVmWD0iMSIgcmVmWT0iNyIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEuNSIgbWFya2VySGVpZ2h0PSIxNCIgb3JpZW50PSJhdXRvIj48cG9seWdvbiBwb2ludHM9IjAsNyAxMS41LDE0IDExLjUsMCIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMDsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNpcmNsZUVuZCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iMTEiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY2lyY2xlU3RhcnQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9Ii0xIiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNpcmNsZUVuZC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlk9IjUiIHJlZlg9IjEyLjI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxNCIgbWFya2VySGVpZ2h0PSIxNCIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMDsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNpcmNsZVN0YXJ0LW1hcmdpbiIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iLTIiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjE0IiBtYXJrZXJIZWlnaHQ9IjE0IiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAwOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY3Jvc3NFbmQiIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTEgMTEiIHJlZlg9IjEyIiByZWZZPSI1LjIiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jcm9zc1N0YXJ0IiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDExIDExIiByZWZYPSItMSIgcmVmWT0iNS4yIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBsIDksOSBNIDEwLDEgbCAtOSw5IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY3Jvc3NFbmQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDE1IDE1IiByZWZYPSIxNy43IiByZWZZPSI3LjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJIZWlnaHQ9IjEyIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIEwgMTQsMTQgTSAxLDE0IEwgMTQsMSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMi41OyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY3Jvc3NTdGFydC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTUgMTUiIHJlZlg9Ii0zLjUiIHJlZlk9IjcuNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iMTIiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgTCAxNCwxNCBNIDEsMTQgTCAxNCwxIiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyLjU7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PGcgY2xhc3M9InJvb3QiPjxnIGNsYXNzPSJjbHVzdGVycyIvPjxnIGNsYXNzPSJlZGdlcyBlZGdlUGF0aHMiPjxwYXRoIGQ9Ik0xNjQsNjBMMjg5LDYwIiBpZD0ibXktc3ZnLUxfQV9SXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMTI1IDA7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9BX1JfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TVRZMExDSjVJam8yTUgwc2V5SjRJam95T0Rrc0lua2lPall3ZlYwPSIgZGF0YS1sb29rPSJuZW8iLz48cGF0aCBkPSJNNDQxLDYwTDYzMy41ODUxODIxODgxMzQ1LDYwUTY0MC42NTYyNSw2MCA2NDAuNjU2MjUsNjcuMDcxMDY3ODExODY1NDhMNjQwLjY1NjI1LDEwNi4yNjIyNjU1MjE0Njc4NVE2NDAuNjU2MjUsMTEzLjMzMzMzMzMzMzMzMzMzIDY0Ny43MjczMTc4MTE4NjU1LDExMy4zMzMzMzMzMzMzMzMzM0w2NTYuNjU2MjUsMTEzLjMzMzMzMzMzMzMzMzMzIiBpZD0ibXktc3ZnLUxfUl9TXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMjU5LjY2MTMxNTkxNzk2ODc1IDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9SX1NfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TkRReExDSjVJam8yTUgwc2V5SjRJam8yTkRBdU5qVTJNalVzSW5raU9qWXdmU3g3SW5naU9qWTBNQzQyTlRZeU5Td2llU0k2TVRFekxqTXpNek16TXpNek16TXpNek16ZlN4N0luZ2lPalkyTUM0Mk5UWXlOU3dpZVNJNk1URXpMak16TXpNek16TXpNek16TXpNemZWMD0iIGRhdGEtbG9vaz0ibmVvIiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luKSIvPjxwYXRoIGQ9Ik00NDEsMTg0TDYzMy41ODUxODIxODgxMzQ1LDE4NFE2NDAuNjU2MjUsMTg0IDY0MC42NTYyNSwxNzYuOTI4OTMyMTg4MTM0NTJMNjQwLjY1NjI1LDEzNy43Mzc3MzQ0Nzg1MzIxM1E2NDAuNjU2MjUsMTMwLjY2NjY2NjY2NjY2NjY2IDY0Ny43MjczMTc4MTE4NjU1LDEzMC42NjY2NjY2NjY2NjY2Nkw2NTYuNjU2MjUsMTMwLjY2NjY2NjY2NjY2NjY2IiBpZD0ibXktc3ZnLUxfRF9TXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMjU5LjY2MTMxNTkxNzk2ODc1IDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9EX1NfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TkRReExDSjVJam94T0RSOUxIc2llQ0k2TmpRd0xqWTFOakkxTENKNUlqb3hPRFI5TEhzaWVDSTZOalF3TGpZMU5qSTFMQ0o1SWpveE16QXVOalkyTmpZMk5qWTJOalkyTmpaOUxIc2llQ0k2TmpZd0xqWTFOakkxTENKNUlqb3hNekF1TmpZMk5qWTJOalkyTmpZMk5qWjlYUT09IiBkYXRhLWxvb2s9Im5lbyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbikiLz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbHMiPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyNi41LCA1OS41KSI+PGcgY2xhc3M9ImxhYmVsIiBkYXRhLWlkPSJMX0FfUl8wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjIuNSwgLTEyKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjQ1IiBoZWlnaHQ9IjI0Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBjbGFzcz0ibGFiZWxCa2ciIHN0eWxlPSJkaXNwbGF5OiB0YWJsZS1jZWxsOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDIwMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48cD5QYWlyZWQ8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1MC44MjgxMjUsIDU5LjUpIj48ZyBjbGFzcz0ibGFiZWwiIGRhdGEtaWQ9IkxfUl9TXzAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02OS42OTUzMTI1LCAtMTIpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTM5LjM5MDYyNSIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgY2xhc3M9ImxhYmVsQmtnIiBzdHlsZT0iZGlzcGxheTogdGFibGUtY2VsbDsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAyMDBweDsgdGV4dC1hbGlnbjogY2VudGVyOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PHA+T25seSBmb3IgdGhpcyBzd2l0Y2g8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1MC44MjgxMjUsIDE4My41KSI+PGcgY2xhc3M9ImxhYmVsIiBkYXRhLWlkPSJMX0RfU18wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjkuODI4MTI1LCAtMTIpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTM5LjY1NjI1IiBoZWlnaHQ9IjI0Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBjbGFzcz0ibGFiZWxCa2ciIHN0eWxlPSJkaXNwbGF5OiB0YWJsZS1jZWxsOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDIwMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48cD5JbmRlcGVuZGVudCBub3RpY2U8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZXMiPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LUEtMCIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg4LCA2MCkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTM2IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjcyIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0yNCkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQ4Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+QUNUSVZBVEU8YnIgLz5HYWluaW5nIFNQIMK3IEE8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LVItMSIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2NSwgNjApIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiB4PSItNzYiIHk9Ii00OCIgd2lkdGg9IjE1MiIgaGVpZ2h0PSI5NiIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLCAtMzYpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSI3MiI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogYnJlYWstc3BhY2VzOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxMjBweDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxwPlJFTEVBU0U8YnIgLz5DTyBmb3IgbG9zaW5nIFNQIMK3IFI8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LVMtMyIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDczNi42NTYyNSwgMTIyKSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgeD0iLTc2IiB5PSItMzYiIHdpZHRoPSIxNTIiIGhlaWdodD0iNzIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCwgLTI0KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNDgiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiB0YWJsZTsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAxMjBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB3aWR0aDogMTIwcHg7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48cD5Mb3NpbmcgU1AnczxiciAvPmxpdmUgc3Vic2NyaXB0aW9uPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IiBpZD0ibXktc3ZnLWZsb3djaGFydC1ELTQiIGRhdGEtbG9vaz0ibmVvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjUsIDE4NCkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTM2IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjcyIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0yNCkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQ4Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+REVBQ1RJVkFURTxiciAvPkxvc2luZyBTUCDCtyBEPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PC9nPjwvZz48ZGVmcz48ZmlsdGVyIGlkPSJteS1zdmctZHJvcC1zaGFkb3ciIGhlaWdodD0iMTMwJSIgd2lkdGg9IjEzMCUiPjxmZURyb3BTaGFkb3cgZHg9IjQiIGR5PSI0IiBzdGREZXZpYXRpb249IjAiIGZsb29kLW9wYWNpdHk9IjAuMDYiIGZsb29kLWNvbG9yPSIjMDAwMDAwIi8+PC9maWx0ZXI+PC9kZWZzPjxkZWZzPjxmaWx0ZXIgaWQ9Im15LXN2Zy1kcm9wLXNoYWRvdy1zbWFsbCIgaGVpZ2h0PSIxNTAlIiB3aWR0aD0iMTUwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMiIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMCIgZmxvb2Qtb3BhY2l0eT0iMC4wNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiLz48L2ZpbHRlcj48L2RlZnM+PC9zdmc+" alt="diagram" /></p>
+<p>Each ACTIVATE has a new <code>orderId</code>. The losing SP sees it
+in <code>takeover.activationOrderId</code> on RELEASE. Each SP sees only
+its <a href="orders.html#get">own orders</a>. The ID gives no access to
+the other SP&#39;s order.</p>
+<h2 id="replacing-the-gaining-order">Replacing the gaining order</h2>
+<p>When another SP <a href="orders.html#replacing-a-pending-activation">replaces the waiting
+ACTIVATE</a>, keep the same RECEIVED RELEASE on the losing subscription.
+Change <code>takeover.activationOrderId</code> to the new ACTIVATE&#39;s ID
+and copy its date as below. The new ACTIVATE shows the existing release
+date. No other order participates in this replacement.</p>
+<p><strong>Release permission belongs to RELEASE.</strong> Replacement
+does not restart the objection window or change the release date or its
+limit. Early consent and postponement still apply. No acknowledgement is
+needed. Only the current pair can affect each other through edits,
+cancellation or execution.</p>
+<h2 id="scheduling-the-release">Scheduling the release</h2>
+<p>Each constraint is one order&#39;s <a href="orders.html#notbefore">notBefore</a>, not a delivery date.
+Changing one never changes either of the others.</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Who sets it</th>
+<th>Read-only copy on the other side</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · ACTIVATE</td>
+<td>Gaining SP: earliest start</td>
+<td>RELEASE shows <code>takeover.activationNotBefore</code> exactly when
+A is set</td>
+</tr>
+<tr>
+<td>R · RELEASE</td>
+<td>CO sets the default; losing SP controls earliest displacement</td>
+<td>ACTIVATE shows <code>takeover.releaseNotBefore</code></td>
+</tr>
+<tr>
+<td>D · DEACTIVATE</td>
+<td>Losing SP: agreed end of <a href="orders.html#customer-notice">customer notice</a></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>The objection window starts at acceptance of the ACTIVATE that
+creates RELEASE, not at the losing SP&#39;s next poll. Set R to <strong>72
+elapsed hours</strong> after acceptance and RELEASE&#39;s
+<code>takeover.latestReleaseAt</code> to <strong>1,080 elapsed
+hours</strong> after the same acceptance. This upper limit on R never
+moves. For example, acceptance at <code>2026-03-01T10:00:00+01:00</code>
+gives a limit of <code>2026-04-15T11:00:00+02:00</code>.</p>
+<p>While the old subscription is live, the switch becomes eligible at
+<strong>max(A, R)</strong>. Without A, only R constrains the switch. D
+determines when independent termination is due, never when the switch is
+due. Work can start later and delivery later still.</p>
+<details>
+<summary>Gaining SP: request the switch on 1 March</summary>
+
+<!-- onapi:createOrder switch -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;switch-1&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;ALLOW_TAKEOVER&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2027-03-10T00:00:00Z&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;switch-1&quot;
+Content-Type: application/json
+Content-Length: 299
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;ALLOW_TAKEOVER&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2027-03-10T00:00:00Z&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 201 Created
+ETag: &quot;a2&quot;
+Cache-Control: no-store
+Location: /onapi/3/orders/A2
+Content-Type: application/json
+Content-Length: 514
+
+{
+  &quot;orderId&quot;: &quot;A2&quot;,
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;price&quot;: {
+    &quot;activationFee&quot;: &quot;0.00&quot;,
+    &quot;monthlyFee&quot;: &quot;149.00&quot;,
+    &quot;priceGuaranteeMonths&quot;: 0
+  },
+  &quot;state&quot;: &quot;RECEIVED&quot;,
+  &quot;activationPolicy&quot;: &quot;ALLOW_TAKEOVER&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2027-03-10T00:00:00Z&quot;,
+  &quot;takeover&quot;: {
+    &quot;releaseNotBefore&quot;: &quot;2027-03-04T00:00:00Z&quot;
+  }
+}</code></pre>
+<!-- /onapi -->
+
+</details>
+
+<details>
+<summary>Losing SP: read the conditional release alongside existing notice</summary>
+
+<!-- onapi:getOrder release -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/orders/R1&#39;">
+
+<pre class="http"><code>GET /onapi/3/orders/R1 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: private, no-cache
+ETag: &quot;r1&quot;
+Content-Type: application/json
+Content-Length: 334
+
+{
+  &quot;orderId&quot;: &quot;R1&quot;,
+  &quot;operation&quot;: &quot;RELEASE&quot;,
+  &quot;state&quot;: &quot;RECEIVED&quot;,
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;subscriptionId&quot;: &quot;S1&quot;,
+  &quot;notBefore&quot;: &quot;2027-03-04T00:00:00Z&quot;,
+  &quot;takeover&quot;: {
+    &quot;activationOrderId&quot;: &quot;A2&quot;,
+    &quot;activationNotBefore&quot;: &quot;2027-03-10T00:00:00Z&quot;,
+    &quot;latestReleaseAt&quot;: &quot;2027-04-15T00:00:00Z&quot;
+  }
+}</code></pre>
+<!-- /onapi -->
+
+</details>
+
+<h2 id="executing-the-switch">Executing the switch</h2>
+<p>Apply this table only to competing work in the <a href="orders.html#pending-orders">lifecycle and release slots</a> of the
+losing subscription. It does not govern SUSPEND, RESUME, subscription
+reference edits or work on another subscription. A suspended
+subscription is still live.</p>
+<p>Finish any conflicting work already running. A timeout is not
+failure: while the outcome is unknown, do not start conflicting work, in
+particular a second disconnect. <a href="accesses.html#removed-accesses">Access removal</a> takes
+precedence.</p>
+<p>With no such work running, check the live subscription and current
+orders and take the <strong>first applicable action</strong> in one
+decision. Only waiting (RECEIVED) orders can start.</p>
+<table>
+<thead>
+<tr>
+<th>Condition now</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEACTIVATE due, including a tie</td>
+<td>Start DEACTIVATE alone.</td>
+</tr>
+<tr>
+<td>ACTIVATE and RELEASE both due</td>
+<td><a href="#checking-delivery-before-release">Check delivery</a> and
+start both together unless delivery is known to be impossible.</td>
+</tr>
+<tr>
+<td>CHANGE due</td>
+<td>Start CHANGE.</td>
+</tr>
+<tr>
+<td>Otherwise</td>
+<td>Wait.</td>
+</tr>
+</tbody>
+</table>
+<p>Each decision reflects current dates, orders, subscription state and
+execution outcomes, not the order in which dates passed. The CO must
+make progress whenever the subscription continuously has eligible work,
+even if rescheduling changes which order is next. Repeated postponement
+of the switch cannot starve an unrelated CHANGE.</p>
+<h3 id="checking-delivery-before-release">Checking delivery before
+release</h3>
+<p>Immediately before initiating a conditional disconnect, the CO
+assesses whether it can deliver the current ACTIVATE after release. Use
+authoritative <a href="accesses.html#servicesavailability">technical
+availability</a> at that instant, even if the offering is no longer
+listed. Do not treat the old subscription or commercial withdrawal as an
+obstacle, reprice the order, recheck the ordering window or apply a
+later block.</p>
+<p>Check and start both orders atomically. If the CO knows delivery is
+impossible, instead cancel both with
+<code>TAKEOVER_NOT_DELIVERABLE</code>. Leave the old subscription and
+independent orders unchanged. Neither subscription stream publishes a
+change. Never apply this check to customer notice.</p>
+<h2 id="failure-and-recovery">Failure and recovery</h2>
+<p><strong>A failure affects only the orders that run together.</strong>
+A conditional switch starts two orders but provisions in sequence. Both
+enter IN_PROGRESS together. The CO waits for the RELEASE result.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary operation confirmed failed</td>
+<td>Only that order is DONE_FAILED. No automatic retry of notice.</td>
+</tr>
+<tr>
+<td>DEACTIVATE fails</td>
+<td>Subscription stays live. Both switch orders stay untouched.</td>
+</tr>
+<tr>
+<td>RELEASE fails</td>
+<td>Subscription stays live. Both orders become DONE_FAILED
+together.</td>
+</tr>
+<tr>
+<td>RELEASE succeeds</td>
+<td>RELEASE is DONE_SUCCESS and <a href="subscriptions.html#ending-delivery">ends the subscription</a>.
+Only then the CO provisions the running ACTIVATE.</td>
+</tr>
+<tr>
+<td>ACTIVATE fails after release</td>
+<td>The CO does not restore the old service.</td>
+</tr>
+</tbody>
+</table>
+<p>When RELEASE fails, RELEASE gets the <a href="orders.html#reporting-the-outcome">underlying reason</a>. ACTIVATE
+gets <code>TAKEOVER_RELEASE_FAILED</code>. This frees the activation
+slot. The CO processes independent notice when due, immediately if
+overdue.</p>
+<p>Neither operation changes independent orders except through <a href="subscriptions.html#ending-delivery">subscription end</a> or <a href="accesses.html#removed-accesses">access removal</a>. If independent
+termination succeeds first, the subscription-end rule leaves ACTIVATE
+waiting on A alone. <a href="../common/charges.html#delivery-periods">Charges</a> follow actual
+delivery, not eligibility.</p>
+<h2 id="consent-objection-and-withdrawal">Consent, objection and
+withdrawal</h2>
+<p>Use <a href="orders.html#patch">order PATCH</a> on the SP&#39;s own
+waiting order. Both switch orders remain editable and cancellable while
+RECEIVED, even during independent termination.</p>
+<table>
+<thead>
+<tr>
+<th>SP action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaining SP edits A</td>
+<td>Move the requested start earlier or later, even beyond the limit on
+R.</td>
+</tr>
+<tr>
+<td>Losing SP edits R</td>
+<td>Move R earlier or later as often as needed while RELEASE is
+RECEIVED. Either side of A is valid. Only an explicit edit can shorten
+the default wait. Above <code>takeover.latestReleaseAt</code>, reject
+with <code>409 TAKEOVER_DATE</code> and change neither order.</td>
+</tr>
+<tr>
+<td>Losing SP cancels RELEASE</td>
+<td>Object. The CO cancels ACTIVATE with <code>TAKEOVER_OBJECTED</code>.
+Resolve disputes outside the API.</td>
+</tr>
+<tr>
+<td>Gaining SP cancels paired ACTIVATE</td>
+<td>Withdraw. The CO cancels RELEASE with
+<code>TAKEOVER_WITHDRAWN</code>. Never revive a displaced booking.</td>
+</tr>
+</tbody>
+</table>
+<p>For objection or withdrawal, cancel both sides together. The <a href="orders.html#reason">SP-cancelled order</a> has no reason. Neither
+action stops notice. The losing SP can place, edit or withdraw
+DEACTIVATE under the ordinary order rules. Notice is not consent and
+withdrawing it is not an objection.</p>
+<h2 id="concurrency-and-atomicity">Concurrency and atomicity</h2>
+<p>Switch orders follow the <a href="orders.html#changing-an-order">ordinary edit conditions</a>. Each
+<a href="../README.html#atomic-decisions">atomic decision</a> covers all
+affected orders and slots.</p>
+<p>When A or R changes on a waiting pair, the copy, <a href="../common/caching.html#implementing-validators">both tags</a> and
+the obligation to publish both order updates change together. The SP can
+see the other constraint and act on its own revision without reading the
+peer. The CO publishes each changed order, including a CO-cancelled one,
+to its owner&#39;s order stream. Replacement gives RELEASE a fresh tag even
+when the activation date is unchanged. An otherwise valid edit or
+objection using its old tag gives 412. A notice edit changes neither
+switch order. Keep the last paired dates on final orders that show
+<code>takeover</code>. A displaced ACTIVATE omits it. After <a href="subscriptions.html#ending-delivery">independent termination</a>,
+only the cancelled RELEASE keeps the link and the dates as they were at
+cancellation. <a href="../common/mutations.html#post-retries">POST
+replay</a> returns the current order, even after objection.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p><strong>Replacement after early consent.</strong> SP A permits
+release from 2 March. SP B requested 10 March. On 3 March SP C replaces
+B&#39;s waiting activation with an undated one. A&#39;s RELEASE now identifies
+C&#39;s order without <code>activationNotBefore</code>. The switch is
+already eligible. If selected, the CO checks delivery of C&#39;s service,
+not B&#39;s.</p>
+<details>
+<summary>Same RELEASE after replacement without early consent</summary>
+
+<p>In the 1 March HTTP example above, a different SP replaces A2 with
+undated C1 before 4 March. R1 retains the default date and the original
+limit.</p>
+<!-- onapi:getOrder replacement -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/orders/R1&#39;">
+
+<pre class="http"><code>GET /onapi/3/orders/R1 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: private, no-cache
+ETag: &quot;r2&quot;
+Content-Type: application/json
+Content-Length: 283
+
+{
+  &quot;orderId&quot;: &quot;R1&quot;,
+  &quot;operation&quot;: &quot;RELEASE&quot;,
+  &quot;state&quot;: &quot;RECEIVED&quot;,
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;subscriptionId&quot;: &quot;S1&quot;,
+  &quot;notBefore&quot;: &quot;2027-03-04T00:00:00Z&quot;,
+  &quot;takeover&quot;: {
+    &quot;activationOrderId&quot;: &quot;C1&quot;,
+    &quot;latestReleaseAt&quot;: &quot;2027-04-15T00:00:00Z&quot;
+  }
+}</code></pre>
+<!-- /onapi -->
+
+</details>
+
+<h3 id="independent-notice">Independent notice</h3>
+<p>ACTIVATE is due on day 10 and RELEASE on day 15. Each row starts
+afresh. Assume work succeeds immediately unless stated otherwise.</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Earliest start of new service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notice withdrawn</td>
+<td>Day 15</td>
+</tr>
+<tr>
+<td>Notice ends service on day 1</td>
+<td>Day 10</td>
+</tr>
+<tr>
+<td>Notice ends service on day 12</td>
+<td>Day 12</td>
+</tr>
+<tr>
+<td>Notice due on day 20</td>
+<td>Day 15. Cancel notice when RELEASE succeeds.</td>
+</tr>
+<tr>
+<td>Termination fails on day 5</td>
+<td>Day 15. Both switch orders still stand.</td>
+</tr>
+<tr>
+<td>Notice withdrawn and ACTIVATE moved to day 30</td>
+<td>Day 30. RELEASE stays on day 15.</td>
+</tr>
+<tr>
+<td>Notice withdrawn and ACTIVATE moved to day 5</td>
+<td>Day 15. RELEASE stays on day 15.</td>
+</tr>
+</tbody>
+</table>
+<p>If all three dates fall on day 15, notice runs alone. On success,
+ACTIVATE can start without RELEASE. On failure, both switch orders are
+still due and the delivery check applies.</p>
+</body>
+</html>

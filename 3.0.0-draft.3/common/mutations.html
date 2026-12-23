@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mutations · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="mutations">Mutations</h1>
+<p>A mutation is a request from the service provider (SP) that changes a
+resource at the communication operator (CO). All mutations share the
+rules on this page. The rules make a retry safe and stop one edit from
+overwriting another.</p>
+<table>
+<thead>
+<tr>
+<th>The SP wants to</th>
+<th>Protection</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create a resource or add a comment</td>
+<td><code>Idempotency-Key</code> on POST</td>
+<td><a href="#post-retries">POST retries</a></td>
+</tr>
+<tr>
+<td>Change an existing resource</td>
+<td><code>If-Match</code> on PATCH or PUT</td>
+<td><a href="#preventing-lost-updates">Preventing lost updates</a></td>
+</tr>
+<tr>
+<td>Repeat an edit after a lost reply</td>
+<td>The original <code>If-Match</code> tag</td>
+<td><a href="#retrying-an-edit">Retrying an edit</a></td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="#operation-index">operation index</a> shows the
+protection of each operation.</p>
+<p>The <a href="dataformats.html#json-writes">JSON write rules</a> apply
+to all JSON inputs. The CO rejects an unsupported request media type
+with 415. The CO applies <a href="caching.html#evaluating-conditions">HTTP conditions</a> to the
+request target.</p>
+<h2 id="post-retries">POST retries</h2>
+<p>A POST that creates a resource or appends a comment carries an
+<code>Idempotency-Key</code>. The CO ignores the key on every other
+operation. <a href="../spec_sp/web_portal.html#verification">Browser
+checkout</a> is a single-use handover, not a JSON POST.</p>
+<h3 id="the-sp-sends-and-retries">The SP sends and retries</h3>
+<p>Before the POST, the SP saves the instruction and a fresh <a href="dataformats.html#idempotencykey">Idempotency-Key</a>.</p>
+<ul>
+<li>After a timeout, lost response, 500 or
+<code>REQUEST_IN_PROGRESS</code>, the SP retries with the <strong>same
+key and body</strong>.</li>
+<li>The SP keeps any <a href="caching.html#evaluating-conditions">HTTP
+conditions</a> unchanged. They still apply on replay.</li>
+<li>The SP uses a new key for a new instruction or changed content, even
+after rejection.</li>
+</ul>
+<h3 id="the-co-accepts-each-key-once">The CO accepts each key once</h3>
+<p>The CO checks the caller&#39;s access to the operation and target,
+requires exactly one valid key (400 VALIDATION_ERROR otherwise), and
+validates the input shape and types.</p>
+<p>The CO scopes the decoded key to the CO, authenticated SP, operation
+and path identifiers. Comment keys therefore belong to one ticket.
+Credential changes do not create a new scope. The CO compares <a href="dataformats.html#comparing-values">typed values</a> against the
+original instruction, not the current resource.</p>
+<table>
+<thead>
+<tr>
+<th>Key in that scope</th>
+<th>CO action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Still processing</td>
+<td>Return 409 REQUEST_IN_PROGRESS, even for a different valid
+body.</td>
+</tr>
+<tr>
+<td>Accepted, same instruction</td>
+<td>Replay the result below. Do not reapply the action, republish or
+recheck business eligibility.</td>
+</tr>
+<tr>
+<td>Accepted, different instruction</td>
+<td>Return 422 IDEMPOTENCY_KEY_REUSED.</td>
+</tr>
+<tr>
+<td>Unbound</td>
+<td>Check current business rules. Rejection leaves the key unbound.</td>
+</tr>
+</tbody>
+</table>
+<p>For an otherwise successful submission or replay, the CO checks any
+HTTP conditions before it returns success. A failed condition does not
+create, release or change a binding.</p>
+<p>Only one submission can claim a key at a time. Acceptance and the
+binding of the original instruction to the result identity form <a href="../README.html#atomic-decisions">one atomic decision</a>. The CO
+keeps accepted bindings indefinitely, even after cancellation, closure,
+withdrawal or tombstone expiry.</p>
+<table>
+<thead>
+<tr>
+<th>POST</th>
+<th>Success, including replay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../spec/orders.html#post">Order</a> or <a href="../spec/tickets.html#open">ticket</a></td>
+<td>201, original Location, current resource and its strong ETag</td>
+</tr>
+<tr>
+<td><a href="../spec/products.html#post---publish">Product</a></td>
+<td>201, original Location and immutable product value, no ETag</td>
+</tr>
+<tr>
+<td><a href="../spec/tickets.html#comment">Comment</a></td>
+<td>200, current ticket and its strong ETag, with the ticket path in
+Content-Location</td>
+</tr>
+</tbody>
+</table>
+<h2 id="preventing-lost-updates">Preventing lost updates</h2>
+<p>The SP sends one strong <a href="dataformats.html#entitytag">EntityTag</a> in <code>If-Match</code>
+on every PATCH and checkout PUT. The tag names the revision that the SP
+reviewed. The SP takes the tag from the individual GET, a tagged write
+or a <a href="caching.html#reading-from-streams">revision from a stream
+or snapshot</a>. For example, a stream item with
+<code>&quot;etag&quot;:&quot;o1&quot;</code> gives <code>If-Match: &quot;o1&quot;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>PATCH target</th>
+<th>Writable states</th>
+<th>Otherwise, even for a no-op</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../spec/orders.html#patch">Order</a></td>
+<td>RECEIVED</td>
+<td>409 ORDER_NOT_MODIFIABLE</td>
+</tr>
+<tr>
+<td><a href="../spec/subscriptions.html#patch">Subscription</a></td>
+<td>ACTIVATED, SUSPENDED</td>
+<td>409 SUBSCRIPTION_ENDED</td>
+</tr>
+<tr>
+<td><a href="../spec/tickets.html#change">Ticket</a></td>
+<td>OPEN, IN_PROGRESS</td>
+<td>409 TICKET_CLOSED</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A write applies only to the revision the SP
+reviewed.</strong> Protected writes have the following <a href="../README.html#implementation-freedom">precedence</a>. Row order
+is the check order, except that 428 and 400 are both checked before
+business errors. The order between them is not defined.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not authenticated or not visible</td>
+<td>Access error. A tag never grants access.</td>
+</tr>
+<tr>
+<td>No <code>If-Match</code></td>
+<td>428</td>
+</tr>
+<tr>
+<td>Weak tag, list or <code>*</code></td>
+<td><code>400 VALIDATION_ERROR</code></td>
+</tr>
+<tr>
+<td>Other request or business error, for example
+<code>409 ORDER_NOT_MODIFIABLE</code> or
+<code>409 SUBSCRIPTION_ENDED</code></td>
+<td>That error, whatever the tag</td>
+</tr>
+<tr>
+<td>Tag differs from the latest <strong>committed</strong>
+representation</td>
+<td>412. Nothing changes, even for an eligible no-op.</td>
+</tr>
+<tr>
+<td>Tag matches</td>
+<td>The write applies. PATCH returns 200 with the representation and
+tag. Checkout PUT returns <code>204 No Content</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>For an otherwise valid change or cancellation, the tag check, linked
+order and slot checks, and the write form <a href="../README.html#atomic-decisions">one atomic decision</a>. No tag
+for another SP&#39;s order is needed.</p>
+<p>An eligible PATCH or PUT that <a href="dataformats.html#comparing-values">changes no fields</a> and adds
+no message keeps the current tag and creates no history entry or
+publication. A message always appends, even if its text repeats.</p>
+<p>Other writes do not require <code>If-Match</code>:</p>
+<ul>
+<li><a href="#post-retries">Keyed POSTs</a> create resources or append
+independent comments. A concurrent edit cannot overwrite a comment. A
+new comment still requires an open ticket.</li>
+<li><a href="../spec/products.html#delete---withdraw">Product
+withdrawal</a> targets one immutable offer. A replacement has a new
+ID.</li>
+</ul>
+<h2 id="retrying-an-edit">Retrying an edit</h2>
+<p>After a lost reply, the SP retries with the original body and tag.
+The first request may have succeeded, so the retry can give 412 or a
+lifecycle conflict. The SP then reads the current resource:</p>
+<ul>
+<li>If the intended values or cancellation are already present, the SP
+stops.</li>
+<li>Otherwise the SP reconsiders the change against that version.</li>
+</ul>
+<p>The SP never substitutes a fresh tag automatically.</p>
+<p>For example, an SP moves installation from Monday to Tuesday and
+loses the response. Customer service then agrees Wednesday with the
+customer. A repeat of Tuesday&#39;s edit with the <strong>original body and
+tag</strong> gets 412 and leaves Wednesday&#39;s booking in place. See the
+<a href="../spec/orders.html#patch">PATCH and retry exchanges</a>.</p>
+<p>To cancel an order, the SP sends a <a href="../spec/orders.html#cancellation">state-only PATCH</a>. If the
+losing SP reads RELEASE and the schedule changes before it objects, the
+stale tag gives 412. After a successful cancellation, a retry gives 409
+because the order is terminal.</p>
+<p>Identical message text in ticket history does not show which request
+succeeded. To add an independent message, the SP uses <a href="../spec/tickets.html#comment">comment POST</a>.</p>
+<h2 id="operation-index">Operation index</h2>
+<p><a href="../spec/dhcplookup.html">DHCP lookup</a> uses POST to read,
+not to change state.</p>
+<!-- onapi:operations -->
+
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Protection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /portal/checkout</code></td>
+<td>Single-use browser handover</td>
+</tr>
+<tr>
+<td><code>PUT /portal/configuration</code></td>
+<td><code>If-Match</code></td>
+</tr>
+<tr>
+<td><code>POST /orders</code></td>
+<td><code>Idempotency-Key</code></td>
+</tr>
+<tr>
+<td><code>PATCH /orders/{orderId}</code></td>
+<td><code>If-Match</code></td>
+</tr>
+<tr>
+<td><code>PATCH /subscriptions/{subscriptionId}</code></td>
+<td><code>If-Match</code></td>
+</tr>
+<tr>
+<td><code>POST /tickets</code></td>
+<td><code>Idempotency-Key</code></td>
+</tr>
+<tr>
+<td><code>POST /tickets/{ticketId}/comments</code></td>
+<td><code>Idempotency-Key</code></td>
+</tr>
+<tr>
+<td><code>PATCH /tickets/{ticketId}</code></td>
+<td><code>If-Match</code></td>
+</tr>
+<tr>
+<td><code>POST /dhcplookup</code></td>
+<td>Read-only query</td>
+</tr>
+<tr>
+<td><code>POST /products</code></td>
+<td><code>Idempotency-Key</code></td>
+</tr>
+<tr>
+<td><code>DELETE /products/{productId}</code></td>
+<td>Immutable product ID</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+</body>
+</html>

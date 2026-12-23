@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CO services · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="co-services">CO services</h1>
+<p>The communication operator (CO) publishes a service catalogue for
+each service provider (SP). The catalogue tells the SP which services it
+can order, when, at what wholesale price and which services
+conflict.</p>
+<p><a href="#service-stream">Service stream</a> · <a href="#what-conflicts">What conflicts</a> · <a href="#rules">Rules</a> ·
+<a href="#fields">Fields</a></p>
+<p>A service is a commercial offering. Two offerings can have the same
+speeds and different prices. Each has exactly one <a href="../common/dataformats.html#servicetype">service type</a>. The CO
+assigns the offering a permanent <code>serviceId</code> and a display
+<code>name</code>.</p>
+<h2 id="what-conflicts">What conflicts</h2>
+<p>An access can have <strong>at most one live subscription per service
+type</strong> across all SPs. A suspended subscription still counts.
+Broadband, Internet Protocol television (IPTV) and telephony can
+coexist, but two broadband subscriptions cannot, even at different
+speeds or from different SPs.</p>
+<p>An SP changes its own broadband offering with <a href="orders.html#operation">CHANGE</a>. If another SP already supplies
+broadband, only an authorised ACTIVATE for broadband can initiate a <a href="takeovers.html#starting-a-takeover">takeover</a>. Both leave IPTV
+and telephony unchanged.</p>
+<h3 id="why-we-exclude-bundles">Why we exclude bundles</h3>
+<p><strong>ON-API does not support bundles.</strong> Each service has
+its own price, order outcome and subscription. An SP&#39;s commercial
+package outside ON-API maps to separate services.</p>
+<p>Two cases show why:</p>
+<ul>
+<li>If broadband and TV formed one subscription, a broadband takeover
+could disconnect TV without warning. The gaining SP cannot see another
+SP&#39;s subscriptions, so it cannot warn the customer.</li>
+<li>A bundled order could replace broadband from one SP and TV from
+another. The CO would have to reconcile independent deadlines,
+objections and failures before it could report one outcome or
+price.</li>
+</ul>
+<p>A takeover links one ACTIVATE and one RELEASE of the same type.
+Withdrawing it cannot affect another type.</p>
+<h2 id="service-stream">Service stream</h2>
+<p><code>GET /services</code> returns the authenticated SP&#39;s <a href="../common/streams.html">newline-delimited JSON (NDJSON)
+stream</a>.</p>
+<h3 id="two-broadband-offers">Two broadband offers</h3>
+<p>These offers are alternatives. The SP can upgrade from
+<code>Bredband Företag 100/100</code> to <code>BB-500</code> with
+CHANGE.</p>
+<!-- onapi:streamService shared -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/services&#39;">
+
+<pre class="http"><code>GET /onapi/3/services HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 635
+
+{&quot;position&quot;:&quot;svc-01&quot;,&quot;etag&quot;:&quot;v0&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;Bredband Företag 100/100&quot;,&quot;name&quot;:&quot;Bredband Företag 100/100&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;0.00&quot;,&quot;priceGuaranteeMonths&quot;:0},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;149.00&quot;}],&quot;serviceType&quot;:&quot;BROADBAND&quot;,&quot;downstream&quot;:100000,&quot;upstream&quot;:100000}}
+{&quot;position&quot;:&quot;svc-02&quot;,&quot;etag&quot;:&quot;v1&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;BB-500&quot;,&quot;name&quot;:&quot;Fibre 500/500&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;0.00&quot;,&quot;priceGuaranteeMonths&quot;:0},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;149.00&quot;}],&quot;serviceType&quot;:&quot;BROADBAND&quot;,&quot;downstream&quot;:500000,&quot;upstream&quot;:500000}}
+{&quot;position&quot;:&quot;svc-02&quot;,&quot;upToDate&quot;:true}</code></pre>
+<!-- /onapi -->
+
+<h3 id="several-service-types">Several service types</h3>
+<p>Broadband and TV can coexist. Each has its own order.</p>
+<!-- onapi:streamService separate -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/services&#39;">
+
+<pre class="http"><code>GET /onapi/3/services HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 2180
+
+{&quot;position&quot;:&quot;svc-01&quot;,&quot;etag&quot;:&quot;v2&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;BB-1000-1000&quot;,&quot;name&quot;:&quot;Fibre 1000/1000&quot;,&quot;orderableFrom&quot;:&quot;2026-12-01T00:00:00+01:00&quot;,&quot;orderableUntil&quot;:&quot;2027-09-01T00:00:00+02:00&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;250.00&quot;,&quot;priceGuaranteeMonths&quot;:12,&quot;introductoryFees&quot;:[{&quot;months&quot;:3,&quot;amount&quot;:&quot;0.00&quot;}]},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;199.00&quot;},{&quot;effectiveFrom&quot;:&quot;2027-07-01T00:00:00+02:00&quot;,&quot;monthlyFee&quot;:&quot;219.00&quot;}],&quot;serviceType&quot;:&quot;BROADBAND&quot;,&quot;downstream&quot;:1000000,&quot;upstream&quot;:1000000}}
+{&quot;position&quot;:&quot;svc-02&quot;,&quot;etag&quot;:&quot;v3&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;BB-1000-100&quot;,&quot;name&quot;:&quot;Fibre 1000/100&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;0.00&quot;,&quot;priceGuaranteeMonths&quot;:0},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;149.00&quot;}],&quot;serviceType&quot;:&quot;BROADBAND&quot;,&quot;downstream&quot;:1000000,&quot;upstream&quot;:100000}}
+{&quot;position&quot;:&quot;svc-03&quot;,&quot;etag&quot;:&quot;v4&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;BB-100-100&quot;,&quot;name&quot;:&quot;Fibre 100/100&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;0.00&quot;,&quot;priceGuaranteeMonths&quot;:0},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;149.00&quot;}],&quot;serviceType&quot;:&quot;BROADBAND&quot;,&quot;downstream&quot;:100000,&quot;upstream&quot;:100000}}
+{&quot;position&quot;:&quot;svc-04&quot;,&quot;etag&quot;:&quot;v5&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;BB-10-10&quot;,&quot;name&quot;:&quot;Fibre 10/10&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;0.00&quot;,&quot;priceGuaranteeMonths&quot;:0},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;149.00&quot;}],&quot;serviceType&quot;:&quot;BROADBAND&quot;,&quot;downstream&quot;:10000,&quot;upstream&quot;:10000}}
+{&quot;position&quot;:&quot;svc-05&quot;,&quot;etag&quot;:&quot;v6&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;BB-512-256&quot;,&quot;name&quot;:&quot;Basic 512/256 kbit/s&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;0.00&quot;,&quot;priceGuaranteeMonths&quot;:0},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;149.00&quot;}],&quot;serviceType&quot;:&quot;BROADBAND&quot;,&quot;downstream&quot;:512,&quot;upstream&quot;:256}}
+{&quot;position&quot;:&quot;svc-06&quot;,&quot;etag&quot;:&quot;v7&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;IPTV&quot;,&quot;name&quot;:&quot;Television&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;0.00&quot;,&quot;priceGuaranteeMonths&quot;:0},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;149.00&quot;}],&quot;serviceType&quot;:&quot;IPTV&quot;,&quot;downstream&quot;:50000}}
+{&quot;position&quot;:&quot;svc-07&quot;,&quot;etag&quot;:&quot;v8&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;VOIP&quot;,&quot;name&quot;:&quot;Telephony&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;0.00&quot;,&quot;priceGuaranteeMonths&quot;:0},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;149.00&quot;}],&quot;serviceType&quot;:&quot;TELEPHONY&quot;}}
+{&quot;position&quot;:&quot;svc-07&quot;,&quot;upToDate&quot;:true}</code></pre>
+<!-- /onapi -->
+
+<h3 id="following-the-catalogue">Following the catalogue</h3>
+<p>The CO renames <code>BB-1000-1000</code> in June. Its July rate
+applies without a new publication. The CO retires another offering and
+later purges it.</p>
+<!-- onapi:streamService follow -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/services?after=svc-07&amp;limit=100&amp;wait=20&#39;">
+
+<pre class="http"><code>GET /onapi/3/services?after=svc-07&amp;limit=100&amp;wait=20 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 876
+
+{&quot;position&quot;:&quot;svc-08&quot;,&quot;etag&quot;:&quot;v9&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;BB-1000-1000&quot;,&quot;name&quot;:&quot;Gigabit 1000/1000&quot;,&quot;orderableFrom&quot;:&quot;2026-12-01T00:00:00+01:00&quot;,&quot;orderableUntil&quot;:&quot;2027-09-01T00:00:00+02:00&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;250.00&quot;,&quot;priceGuaranteeMonths&quot;:12,&quot;introductoryFees&quot;:[{&quot;months&quot;:3,&quot;amount&quot;:&quot;0.00&quot;}]},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;199.00&quot;},{&quot;effectiveFrom&quot;:&quot;2027-07-01T00:00:00+02:00&quot;,&quot;monthlyFee&quot;:&quot;219.00&quot;}],&quot;serviceType&quot;:&quot;BROADBAND&quot;,&quot;downstream&quot;:1000000,&quot;upstream&quot;:1000000}}
+{&quot;position&quot;:&quot;svc-09&quot;,&quot;etag&quot;:&quot;retired&quot;,&quot;value&quot;:{&quot;serviceId&quot;:&quot;BB-512-256&quot;,&quot;name&quot;:&quot;Basic 512/256 kbit/s&quot;,&quot;price&quot;:{&quot;activationFee&quot;:&quot;0.00&quot;,&quot;priceGuaranteeMonths&quot;:0},&quot;rates&quot;:[{&quot;effectiveFrom&quot;:&quot;2019-01-01T00:00:00Z&quot;,&quot;monthlyFee&quot;:&quot;149.00&quot;}],&quot;serviceType&quot;:&quot;BROADBAND&quot;,&quot;downstream&quot;:512,&quot;upstream&quot;:256,&quot;retiredAt&quot;:&quot;2027-07-01T00:00:00+02:00&quot;}}
+{&quot;position&quot;:&quot;svc-09&quot;,&quot;upToDate&quot;:true}</code></pre>
+<!-- /onapi -->
+
+<p>After the CO purges the retired service, the next read returns its
+removal.</p>
+<!-- onapi:streamService purge -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/services?after=svc-09&#39;">
+
+<pre class="http"><code>GET /onapi/3/services?after=svc-09 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 83
+
+{&quot;position&quot;:&quot;svc-10&quot;,&quot;removed&quot;:&quot;BB-512-256&quot;}
+{&quot;position&quot;:&quot;svc-10&quot;,&quot;upToDate&quot;:true}</code></pre>
+<!-- /onapi -->
+
+<h2 id="rules">Rules</h2>
+<p>Each rule names the SP or the CO.</p>
+<h3 id="matching-an-offer-to-an-access">Matching an offer to an
+access</h3>
+<p>The SP applies stream items in order. Each <code>value</code>
+replaces the entry keyed by <code>serviceId</code>. A tombstone&#39;s
+<code>removed</code> removes the ID from <a href="../common/streams.html#changes-in-visibility">this SP&#39;s view</a>.
+<code>retiredAt</code> signals permanent retirement. The SP matches <a href="accesses.html#services">access listings</a>, <a href="orders.html#serviceid">orders</a>, <a href="subscriptions.html#serviceid">subscriptions</a> and <a href="products.html">products</a> to the catalogue by
+<code>serviceId</code>. If an access lists an unfamiliar ID, the SP
+catches up on the catalogue before offering the service. It reads the
+type, speeds and price from the catalogue, never from the ID or
+name.</p>
+<p>An access tells the SP where the CO can deliver. The <a href="#ordering-window">ordering window</a> tells it when the CO accepts
+a new selection. The SP applies both sets of dates locally. An August
+order for September can be valid even if sales close at the end of
+August. A September order cannot be backdated into the window.</p>
+<h3 id="reading-a-price-change">Reading a price change</h3>
+<p>The SP orders the service. It can publish several <a href="products.html">retail products</a> for the same service. The SP
+applies wholesale rates excluding value added tax (VAT) from each
+<code>effectiveFrom</code>, without waiting for another update.</p>
+<p><a href="orders.html#price">Orders</a> record the terms accepted. <a href="subscriptions.html#price">Subscriptions</a> record when they
+apply. A new catalogue rate changes neither record. The SP uses both the
+catalogue history and the agreed protection when <a href="../common/charges.html">reconciling charges</a>.</p>
+<p><code>BB-1000-1000</code> accepts orders through August 2027. Its
+July price increase is independent of that deadline:</p>
+<!-- onapi:CatalogueService priced -->
+
+<div class="sourceCode" id="cb9"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;serviceId&quot;</span><span class="fu">:</span> <span class="st">&quot;BB-1000-1000&quot;</span><span class="fu">,</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Fibre 1000/1000&quot;</span><span class="fu">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;orderableFrom&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-01T00:00:00+01:00&quot;</span><span class="fu">,</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;orderableUntil&quot;</span><span class="fu">:</span> <span class="st">&quot;2027-09-01T00:00:00+02:00&quot;</span><span class="fu">,</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;activationFee&quot;</span><span class="fu">:</span> <span class="st">&quot;250.00&quot;</span><span class="fu">,</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;priceGuaranteeMonths&quot;</span><span class="fu">:</span> <span class="dv">12</span><span class="fu">,</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;introductoryFees&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;months&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;amount&quot;</span><span class="fu">:</span> <span class="st">&quot;0.00&quot;</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;rates&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;effectiveFrom&quot;</span><span class="fu">:</span> <span class="st">&quot;2019-01-01T00:00:00Z&quot;</span><span class="fu">,</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;monthlyFee&quot;</span><span class="fu">:</span> <span class="st">&quot;199.00&quot;</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;effectiveFrom&quot;</span><span class="fu">:</span> <span class="st">&quot;2027-07-01T00:00:00+02:00&quot;</span><span class="fu">,</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;monthlyFee&quot;</span><span class="fu">:</span> <span class="st">&quot;219.00&quot;</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;serviceType&quot;</span><span class="fu">:</span> <span class="st">&quot;BROADBAND&quot;</span><span class="fu">,</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;downstream&quot;</span><span class="fu">:</span> <span class="dv">1000000</span><span class="fu">,</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;upstream&quot;</span><span class="fu">:</span> <span class="dv">1000000</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<h3 id="example-an-increase-during-a-guarantee">Example: an increase
+during a guarantee</h3>
+<p>An SP orders in December at SEK 199.00 per month with a SEK 250.00
+activation fee, three free months and a 12-month guarantee. Activation
+is on 1 January. The ordinary rate rises to SEK 219.00 on 1 July.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th style="text-align: right;">Monthly fee excluding VAT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>January-March</td>
+<td style="text-align: right;">SEK 0.00</td>
+</tr>
+<tr>
+<td>April-June</td>
+<td style="text-align: right;">SEK 199.00</td>
+</tr>
+<tr>
+<td>July-December</td>
+<td style="text-align: right;">SEK 199.00 (protected)</td>
+</tr>
+<tr>
+<td>From next January</td>
+<td style="text-align: right;">SEK 219.00 if still current</td>
+</tr>
+</tbody>
+</table>
+<p>If the rate drops to SEK 179.00 in July, that lower rate applies
+immediately. A later increase during the guarantee can bring the fee
+back up to SEK 199.00, not above it.</p>
+<h3 id="checking-for-conflicts">Checking for conflicts</h3>
+<p>For ACTIVATE, the CO looks up <code>serviceType</code> in its
+catalogue for the ordering SP. It checks for a live subscription and a
+<a href="orders.html#pending-orders">pending ACTIVATE</a> of that type
+on the access across <strong>all SPs</strong>. There can be at most one
+of each. The check and acceptance are atomic, even when two SPs order
+different speeds at the same time.</p>
+<h3 id="service-identity">Service identity</h3>
+<p><strong>For a given SP, a <a href="../common/dataformats.html#serviceid"><code>serviceId</code></a>
+always identifies the same offering.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>How the CO publishes it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rename</td>
+<td>The full service with the same ID and a new <code>name</code></td>
+</tr>
+<tr>
+<td><code>serviceType</code>, <code>downstream</code> or
+<code>upstream</code></td>
+<td>A new service with a new ID</td>
+</tr>
+<tr>
+<td>Price or ordering window</td>
+<td>May change under the same ID</td>
+</tr>
+</tbody>
+</table>
+<p>A rename changes the service stream. The SP&#39;s retail name and any
+signed checkout stay valid. A customer who selected 100 Mbit/s must not
+get a different speed because the catalogue changed between <a href="../spec_sp/web_portal.html#purchase">checkout</a> and
+activation.</p>
+<p>A service removed from one access stays in the catalogue. Retirement
+is permanent, and the CO must not reuse an ID, even after purge.</p>
+<h3 id="migrating-2x-services">Migrating 2.x services</h3>
+<p>In 2.x the service name was also the order reference. If it
+identifies one offering, the CO can copy it unchanged to both
+<code>serviceId</code> and <code>name</code>. A later rename changes
+only <code>name</code>. For new offerings, the CO should prefer short,
+opaque IDs.</p>
+<p>If one old name covered different <a href="#access-specific-prices">commercial offerings</a>, the CO assigns
+each its own ID. It maps existing references by the agreed offering, not
+the spelling of the name.</p>
+<ul>
+<li>For a broadband and TV <a href="#why-we-exclude-bundles">bundle</a>,
+the CO publishes separately priced services and agrees with the SP how
+to migrate existing contracts.</li>
+<li>The CO keeps a blocking instruction such as <code>Abuseblock</code>
+out of the catalogue. On a live subscription it maps to <a href="orders.html#suspend-a-service">SUSPEND</a>.</li>
+</ul>
+<h3 id="ordering-window">Ordering window</h3>
+<p><strong>A new selection needs a current service that the access lists
+and whose window is open.</strong> The CO checks at
+<strong>acceptance</strong> of ACTIVATE or CHANGE, including a PATCH
+selecting a different service. Both checks (the access lists the
+service, the window is open) run at acceptance, never at
+<code>notBefore</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Check, in order</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service is unknown, retired or inaccessible to the SP</td>
+<td><code>400 SERVICE_NOT_FOUND</code></td>
+</tr>
+<tr>
+<td>Access does not list the service</td>
+<td><code>400 SERVICE_NOT_AVAILABLE</code></td>
+</tr>
+<tr>
+<td>Window is closed</td>
+<td><code>400 SERVICE_NOT_AVAILABLE</code>, even if
+<code>notBefore</code> falls inside the window</td>
+</tr>
+<tr>
+<td>All pass</td>
+<td>This check does not reject. Other acceptance checks still
+apply.</td>
+</tr>
+</tbody>
+</table>
+<p>The window includes <code>orderableFrom</code> and excludes
+<code>orderableUntil</code>. The CO omits a bound for no limit in that
+direction. If both are present, the start must be before the end by
+instant.</p>
+<p>An order accepted before the deadline can start after it, subject to
+<a href="accesses.html#servicesavailability">technical availability</a>.
+Expiry never cancels an order, ends a subscription or changes its price.
+The CO retains referenced offerings.</p>
+<p>The CO publishes edits to the bounds in the service stream. Readers
+apply the dates locally, so a boundary produces no stream item.</p>
+<h3 id="access-specific-prices">Access-specific prices</h3>
+<p>For a given SP, a service has the same wholesale terms on every
+access that lists it. The CO resolves internal price groups before
+publishing the access.</p>
+<p>For example, the CO offers identical 100 Mbit/s delivery at two
+rates:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th style="text-align: right;">Monthly fee excluding VAT</th>
+<th>Listed on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BB-100-A</code></td>
+<td style="text-align: right;">SEK 149.00</td>
+<td>Access 1</td>
+</tr>
+<tr>
+<td><code>BB-100-B</code></td>
+<td style="text-align: right;">SEK 169.00</td>
+<td>Access 2</td>
+</tr>
+</tbody>
+</table>
+<p>The CO reuses each offering across accesses with the same terms. It
+lists both only where the SP may choose either.</p>
+<p>Replacing <code>BB-100-A</code> with <code>BB-100-B</code> on Access
+1 stops new orders for A there. An accepted order for A still asks for
+A. The CO must assess whether it can deliver A, not substitute B or
+refuse delivery because A is no longer listed. The same holds for the <a href="takeovers.html#checking-delivery-before-release">check before a
+takeover release</a>.</p>
+<p>A subscription on A keeps A&#39;s fee schedule and its <a href="subscriptions.html#price">agreed protection</a>. For a general
+change to the ordinary fee, the CO publishes a price change on A.</p>
+<h3 id="wholesale-prices">Wholesale prices</h3>
+<p>When two prices are available at the same time, the CO publishes two
+services with distinct IDs. When the monthly fee changes for everyone on
+an offering, the ID stays the same.</p>
+<p>The required <code>rates</code> timeline contains ordinary monthly
+rates in strictly increasing order by <code>effectiveFrom</code>. The
+rate for an instant is the last rate effective at or before it. The CO
+publishes an initial rate covering the start of sales and announces
+changes in advance. Applied rates are immutable. At acceptance (or on a
+PATCH selecting a different service), the CO copies a rate into the
+order&#39;s <code>price.monthlyFee</code>. It uses the rate in effect at
+that acceptance instant, not at <code>notBefore</code> or execution. The
+other wholesale terms come from the service&#39;s <code>price</code>.</p>
+<p>When no access lists a service and no pending order or live
+subscription needs it, the CO sets <code>retiredAt</code> to the actual
+retirement instant. It also withdraws all products of the service. The
+CO rejects new selections and new product publications with
+<code>400 SERVICE_NOT_FOUND</code>. Retirement overrides ordering
+windows. For a permanent purge, the CO publishes a tombstone only after
+<a href="../common/charges.html#reconciliation">billing retention</a>
+and once no retained subscription period or pending order references the
+service.</p>
+<h2 id="fields">Fields</h2>
+<!-- onapi:fields CatalogueService -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="../common/dataformats.html#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td>Permanent ID in the catalogue the CO publishes for this SP. Never
+reassign it, even after removal.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><a href="../common/dataformats.html#servicename">ServiceName</a></td>
+<td>Always set</td>
+<td>Wholesale display name. May change and may repeat across
+services.</td>
+</tr>
+<tr>
+<td><code>orderableFrom</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Inclusive start of ordering. Omit for no lower bound.</td>
+</tr>
+<tr>
+<td><code>orderableUntil</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Exclusive end of ordering. Omit for no upper bound.</td>
+</tr>
+<tr>
+<td><code>serviceType</code></td>
+<td><a href="../common/dataformats.html#servicetype">ServiceType</a></td>
+<td>Always set</td>
+<td>Immutable. Exactly one type. Offers of the same type on an access
+are alternatives across all SPs.</td>
+</tr>
+<tr>
+<td><code>downstream</code></td>
+<td><a href="../common/dataformats.html#servicespeed">ServiceSpeed</a></td>
+<td>Omitted when not applicable</td>
+<td>Immutable. Required for BROADBAND and IPTV, forbidden for
+TELEPHONY.</td>
+</tr>
+<tr>
+<td><code>upstream</code></td>
+<td><a href="../common/dataformats.html#servicespeed">ServiceSpeed</a></td>
+<td>Omitted when not applicable</td>
+<td>Immutable. Required for BROADBAND, forbidden otherwise.</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><a href="../common/dataformats.html#catalogueterms">CatalogueTerms</a></td>
+<td>Always set</td>
+<td>Current SP-specific wholesale terms excluding VAT. Keep this entry
+while orders or live subscriptions depend on it.</td>
+</tr>
+<tr>
+<td><code>price.activationFee</code></td>
+<td><a href="../common/dataformats.html#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>One-time fee for ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>price.priceGuaranteeMonths</code></td>
+<td><a href="../common/dataformats.html#termmonths">TermMonths</a></td>
+<td>Always set</td>
+<td>Calendar months from service start. Zero means no protection.</td>
+</tr>
+<tr>
+<td><code>price.introductoryFees</code></td>
+<td><a href="../common/dataformats.html#introductoryfee">IntroductoryFee</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>Consecutive fixed monthly fees starting at service start. Omit for
+no introductory period.</td>
+</tr>
+<tr>
+<td><code>price.introductoryFees.months</code></td>
+<td><a href="../common/dataformats.html#introductorymonths">IntroductoryMonths</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>price.introductoryFees.amount</code></td>
+<td><a href="../common/dataformats.html#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Final monthly amount charged during this phase, not a discount.</td>
+</tr>
+<tr>
+<td><code>rates</code></td>
+<td><a href="../common/dataformats.html#pricechange">PriceChange</a>[]</td>
+<td>Always set</td>
+<td>Ordinary wholesale rates, including the rate in force at the start
+of each protected month.</td>
+</tr>
+<tr>
+<td><code>rates.effectiveFrom</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>Inclusive. Effective ordinary rates in strictly increasing order,
+including announced future rates.</td>
+</tr>
+<tr>
+<td><code>rates.monthlyFee</code></td>
+<td><a href="../common/dataformats.html#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Replaces the ordinary monthly fee for new orders and existing
+subscriptions, subject to agreed protection.</td>
+</tr>
+<tr>
+<td><code>retiredAt</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Permanent retirement. No new selections or products. Keep for
+reconciliation before purge.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<p>All <a href="../common/dataformats.html#servicespeed">speeds</a> are
+positive integers in <strong>kbit/s</strong>. For example, the CO sends
+512/256 kbit/s as 512 and 256, and 100 Mbit/s as 100000.</p>
+</body>
+</html>

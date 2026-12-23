@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ON-API 3.0.0-draft.3</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="site.css">
+<style>
+  body { max-width: 46rem; padding-top: 5rem; }
+  .eyebrow { margin: 0 0 .6rem; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin-bottom: .6rem; }
+  .lead { color: var(--muted); font-size: 1.08rem; margin: 0 0 2.5rem; }
+  ul.cards { list-style: none; padding: 0; display: grid; gap: .75rem; }
+  ul.cards li { margin: 0; }
+  ul.cards a, ul.cards a:visited {
+    position: relative; display: block; padding: 1rem 3rem 1rem 1.2rem; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--fg); text-decoration: none; font-weight: 600;
+    transition: border-color .12s, background-color .12s;
+  }
+  ul.cards a::after { content: "→"; position: absolute; right: 1.2rem; top: 50%; margin-top: -.8em; line-height: 1.6; color: var(--muted); transition: transform .12s, color .12s; }
+  ul.cards a:hover { border-color: var(--strong-border); background: var(--subtle); }
+  ul.cards a:hover::after { color: var(--link); transform: translateX(2px); }
+  ul.cards span { display: block; margin-top: .2rem; color: var(--muted); font-weight: 400; font-size: .94rem; }
+  p.more { margin-top: 2rem; color: var(--muted); font-size: .94rem; }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<p class="eyebrow">Unreleased draft</p>
+<h1>ON-API 3.0.0-draft.3</h1>
+<p class="lead">A Tele2 proposal for how a service provider orders and follows services from a communication operator.</p>
+<ul class="cards">
+  <li><a href="3.0.0-draft.3/README.html">Get started<span>How to activate a service, sell through the portal and handle a fault.</span></a></li>
+  <li><a href="3.0.0-draft.3/contents.html">Specification contents<span>Browse endpoints, portal sales and shared rules.</span></a></li>
+  <li><a href="3.0.0-draft.3/SP-GUIDE.html">SP implementation guide<span>Follow an order from address lookup to delivery, handle takeovers and check the wholesale bill.</span></a></li>
+  <li><a href="3.0.0-draft.3/CO-GUIDE.html">CO implementation guide<span>Publish the catalogue and streams, coordinate takeovers and reconcile delivery with each SP.</span></a></li>
+  <li><a href="api/">API reference<span>Every operation, schema and example, generated from the OpenAPI 3.1 contract.</span></a></li>
+</ul>
+<p class="more">Full documentation: <a download href="on-api-3.0.0-draft.3.html">Download HTML</a> (offline) · <a download href="on-api-3.0.0-draft.3.pdf">Download PDF</a> (A4)</p>
+<p class="more">Download the contract as <a href="api/openapi.json">openapi.json</a> or <a href="api/openapi.yaml">openapi.yaml</a>.</p>
+<footer>This draft is a collaboration between humans and three AI models: OpenAI Astra 6.3, Google Neon and Claude Opus 5.5.</footer>
+</body>
+</html>

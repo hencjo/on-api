@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Subscriptions · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="subscriptions">Subscriptions</h1>
+<p>A subscription starts when ACTIVATE reaches
+<code>DONE_SUCCESS</code>. It ends when DEACTIVATE or RELEASE reaches
+<code>DONE_SUCCESS</code> or the communication operator (CO) <a href="accesses.html#removed-accesses">removes the access</a>. Both
+ACTIVATED and SUSPENDED subscriptions are live. Across all service
+providers (SPs), an access can have at most one live subscription of
+each <a href="services.html#what-conflicts">service type</a>. The SP
+reads its own subscriptions and can update references while live.</p>
+<p><a href="#operations">Operations</a> · <a href="#rules">Rules</a> ·
+<a href="#fields">Fields</a></p>
+<h2 id="operations">Operations</h2>
+<h3 id="get">GET</h3>
+<h4 id="subscription-stream">Subscription stream</h4>
+<!-- onapi:streamSubscription page -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/subscriptions&#39;">
+
+<pre class="http"><code>GET /onapi/3/subscriptions HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 1198
+
+{&quot;position&quot;:&quot;c-01&quot;,&quot;etag&quot;:&quot;s1&quot;,&quot;value&quot;:{&quot;accessId&quot;:&quot;A1002&quot;,&quot;subscriptionId&quot;:&quot;8b2ad40b4ffd45e5b48425f57821a7eb&quot;,&quot;spReference&quot;:&quot;WloKMvmArcCFiV679uhWpAAtNgyvHxma&quot;,&quot;spSubscriptionId&quot;:&quot;b49797aaed934642bc8ae136b87ed12b&quot;,&quot;state&quot;:&quot;ACTIVATED&quot;,&quot;activatedAt&quot;:&quot;2019-01-03T00:00:00+01:00&quot;,&quot;activationFee&quot;:&quot;250.00&quot;,&quot;periods&quot;:[{&quot;serviceId&quot;:&quot;BB-1000-1000&quot;,&quot;startedAt&quot;:&quot;2019-01-03T00:00:00+01:00&quot;,&quot;guarantee&quot;:{&quot;until&quot;:&quot;2020-01-03T00:00:00+01:00&quot;,&quot;monthlyCeiling&quot;:&quot;199.00&quot;},&quot;introductoryFees&quot;:[{&quot;until&quot;:&quot;2019-04-03T00:00:00+02:00&quot;,&quot;amount&quot;:&quot;0.00&quot;}]}]}}
+{&quot;position&quot;:&quot;c-02&quot;,&quot;etag&quot;:&quot;s3&quot;,&quot;value&quot;:{&quot;accessId&quot;:&quot;A1002&quot;,&quot;subscriptionId&quot;:&quot;8b2ad40b4ffd45e5b48425f57821a7eb&quot;,&quot;spReference&quot;:&quot;WloKMvmArcCFiV679uhWpAAtNgyvHxma&quot;,&quot;spSubscriptionId&quot;:&quot;b49797aaed934642bc8ae136b87ed12b&quot;,&quot;state&quot;:&quot;ENDED&quot;,&quot;activatedAt&quot;:&quot;2019-01-03T00:00:00+01:00&quot;,&quot;activationFee&quot;:&quot;250.00&quot;,&quot;periods&quot;:[{&quot;serviceId&quot;:&quot;BB-1000-1000&quot;,&quot;startedAt&quot;:&quot;2019-01-03T00:00:00+01:00&quot;,&quot;guarantee&quot;:{&quot;until&quot;:&quot;2020-01-03T00:00:00+01:00&quot;,&quot;monthlyCeiling&quot;:&quot;199.00&quot;},&quot;introductoryFees&quot;:[{&quot;until&quot;:&quot;2019-04-03T00:00:00+02:00&quot;,&quot;amount&quot;:&quot;0.00&quot;}]},{&quot;serviceId&quot;:&quot;BB-1000-100&quot;,&quot;startedAt&quot;:&quot;2026-12-01T10:00:00Z&quot;}],&quot;endedAt&quot;:&quot;2026-12-02T10:00:59Z&quot;}}
+{&quot;position&quot;:&quot;c-02&quot;,&quot;upToDate&quot;:true}</code></pre>
+<!-- /onapi -->
+
+<p>The second value includes the intervening CHANGE, even without a
+separate CHANGE revision. The <a href="../common/streams.html">stream</a> includes live and retained
+ended subscriptions keyed by <code>subscriptionId</code>. DEACTIVATE,
+RELEASE and access removal publish a full ENDED value. A later purge
+publishes the ID as a tombstone:</p>
+<!-- onapi:SubscriptionRemoval tombstone -->
+
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;position&quot;</span><span class="fu">:</span> <span class="st">&quot;s-17&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;removed&quot;</span><span class="fu">:</span> <span class="st">&quot;8b2ad40b4ffd45e5b48425f57821a7eb&quot;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<p>To stop charges, the SP uses <a href="#endedat">endedAt</a> on the
+ENDED value, never the tombstone.</p>
+<h4 id="a-single-subscription">A single subscription</h4>
+<p>GET returns a live or retained ENDED subscription, even after access
+removal. An unknown, purged or inaccessible ID gives
+<code>404 ONAPI_RESOURCE_NOT_FOUND</code>.</p>
+<p>For a <a href="../common/caching.html#checking-for-changes">conditional GET</a>,
+the SP sends the saved <code>ETag</code> in
+<code>If-None-Match</code>.</p>
+<!-- onapi:getSubscription example -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/subscriptions/8b2ad40b4ffd45e5b48425f57821a7eb&#39;">
+
+<pre class="http"><code>GET /onapi/3/subscriptions/8b2ad40b4ffd45e5b48425f57821a7eb HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: private, no-cache
+ETag: &quot;s1&quot;
+Content-Type: application/json
+Content-Length: 648
+
+{
+  &quot;accessId&quot;: &quot;A1002&quot;,
+  &quot;subscriptionId&quot;: &quot;8b2ad40b4ffd45e5b48425f57821a7eb&quot;,
+  &quot;spReference&quot;: &quot;WloKMvmArcCFiV679uhWpAAtNgyvHxma&quot;,
+  &quot;spSubscriptionId&quot;: &quot;b49797aaed934642bc8ae136b87ed12b&quot;,
+  &quot;state&quot;: &quot;ACTIVATED&quot;,
+  &quot;activatedAt&quot;: &quot;2019-01-03T00:00:00+01:00&quot;,
+  &quot;activationFee&quot;: &quot;250.00&quot;,
+  &quot;periods&quot;: [
+    {
+      &quot;serviceId&quot;: &quot;BB-1000-1000&quot;,
+      &quot;startedAt&quot;: &quot;2019-01-03T00:00:00+01:00&quot;,
+      &quot;guarantee&quot;: {
+        &quot;until&quot;: &quot;2020-01-03T00:00:00+01:00&quot;,
+        &quot;monthlyCeiling&quot;: &quot;199.00&quot;
+      },
+      &quot;introductoryFees&quot;: [
+        {
+          &quot;until&quot;: &quot;2019-04-03T00:00:00+02:00&quot;,
+          &quot;amount&quot;: &quot;0.00&quot;
+        }
+      ]
+    }
+  ]
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="patch">PATCH</h3>
+<p>The SP updates its own references on a live subscription:
+<code>spReference</code> and <code>spSubscriptionId</code>.
+<code>subscriptionId</code> is the key. Both references start as the
+values from the successful ACTIVATE.</p>
+<p>The SP sends the current tag of the subscription in <a href="../common/mutations.html#preventing-lost-updates"><code>If-Match</code></a>.
+The tag covers the whole subscription.</p>
+<p>The request is a JSON Merge Patch (<a href="https://www.rfc-editor.org/rfc/rfc7396">RFC 7396</a>) with
+<code>Content-Type: application/merge-patch+json</code>. Only
+<code>spReference</code> and <code>spSubscriptionId</code> are allowed.
+Omitted fields keep their values. An empty object is a <a href="../common/mutations.html#preventing-lost-updates">no-op</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing, purged or another SP&#39;s subscription</td>
+<td><code>404 ONAPI_RESOURCE_NOT_FOUND</code></td>
+</tr>
+<tr>
+<td>The SP&#39;s retained ENDED subscription, even for an empty patch</td>
+<td><code>409 SUBSCRIPTION_ENDED</code></td>
+</tr>
+</tbody>
+</table>
+<p>The CO publishes one full subscription in the <a href="#subscription-stream">subscription stream</a> only when a
+reference changes.</p>
+<!-- onapi:updateSubscription example -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;PATCH&#39; --header &#39;If-Match: &quot;s1&quot;&#39; --header &#39;Content-Type: application/merge-patch+json&#39; --data-binary &#39;{
+  &quot;spSubscriptionId&quot;: &quot;c1f0e2d3a4b5968778695a4b3c2d1e0f&quot;
+}&#39; &#39;https://co.example/onapi/3/subscriptions/8b2ad40b4ffd45e5b48425f57821a7eb&#39;">
+
+<pre class="http"><code>PATCH /onapi/3/subscriptions/8b2ad40b4ffd45e5b48425f57821a7eb HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-Match: &quot;s1&quot;
+Content-Type: application/merge-patch+json
+Content-Length: 60
+
+{
+  &quot;spSubscriptionId&quot;: &quot;c1f0e2d3a4b5968778695a4b3c2d1e0f&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+ETag: &quot;s2&quot;
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 648
+
+{
+  &quot;accessId&quot;: &quot;A1002&quot;,
+  &quot;subscriptionId&quot;: &quot;8b2ad40b4ffd45e5b48425f57821a7eb&quot;,
+  &quot;spReference&quot;: &quot;WloKMvmArcCFiV679uhWpAAtNgyvHxma&quot;,
+  &quot;spSubscriptionId&quot;: &quot;c1f0e2d3a4b5968778695a4b3c2d1e0f&quot;,
+  &quot;state&quot;: &quot;ACTIVATED&quot;,
+  &quot;activatedAt&quot;: &quot;2019-01-03T00:00:00+01:00&quot;,
+  &quot;activationFee&quot;: &quot;250.00&quot;,
+  &quot;periods&quot;: [
+    {
+      &quot;serviceId&quot;: &quot;BB-1000-1000&quot;,
+      &quot;startedAt&quot;: &quot;2019-01-03T00:00:00+01:00&quot;,
+      &quot;guarantee&quot;: {
+        &quot;until&quot;: &quot;2020-01-03T00:00:00+01:00&quot;,
+        &quot;monthlyCeiling&quot;: &quot;199.00&quot;
+      },
+      &quot;introductoryFees&quot;: [
+        {
+          &quot;until&quot;: &quot;2019-04-03T00:00:00+02:00&quot;,
+          &quot;amount&quot;: &quot;0.00&quot;
+        }
+      ]
+    }
+  ]
+}</code></pre>
+<!-- /onapi -->
+
+<h2 id="rules">Rules</h2>
+<h3 id="following-delivery">Following delivery</h3>
+<p>The SP follows the <a href="#subscription-stream">subscription
+stream</a> by <code>subscriptionId</code>. A pending DEACTIVATE or
+RELEASE is visible on the <a href="orders.html#notbefore">order</a>
+while the subscription stays live.</p>
+<p>Order and subscription updates can arrive in either order. If the SP
+sees a successful ACTIVATE first, it can read the <a href="#a-single-subscription">subscription by ID</a> immediately. To see
+all its live subscriptions on one access the SP uses <a href="accesses.html#orders-and-subscriptions-on-one-access"><code>GET /onapi/3/accesses/{accessId}/provisioning</code></a>.</p>
+<h3 id="updating-references">Updating references</h3>
+<p>When the SP renumbers a subscription in its own system, it sends only
+the new <code>spSubscriptionId</code> in a <a href="#patch">PATCH</a>.
+The CO&#39;s <code>subscriptionId</code> stays the same. If the response is
+lost, the SP retries with the original body and tag, as in <a href="../common/mutations.html#retrying-an-edit">retrying an
+edit</a>.</p>
+<h3 id="reconciling-charges">Reconciling charges</h3>
+<p>The SP matches the history of delivery to the <a href="services.html#wholesale-prices">catalogue</a>. It counts the <a href="#activationfee">activation fee</a> once per subscription. A CHANGE
+starts a new price period. Recurring charges stop at <a href="#endedat">endedAt</a>.</p>
+<p><strong>The agreed terms set the monthly rate. The first matching row
+applies.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Instant</th>
+<th>Monthly rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In introductory pricing</td>
+<td>Amount of the first phase whose <code>until</code> is in the
+future</td>
+</tr>
+<tr>
+<td>Guarantee present, before <code>guarantee.until</code></td>
+<td>Lower of <code>guarantee.monthlyCeiling</code> and the <a href="services.html#wholesale-prices">catalogue fee</a> in effect</td>
+</tr>
+<tr>
+<td>Otherwise</td>
+<td>Catalogue fee</td>
+</tr>
+</tbody>
+</table>
+<p>A catalogue reduction leaves the ceiling unchanged.</p>
+<p><a href="../common/charges.html#monthly-calculation">Monthly
+calculation</a> describes proration and rounding.</p>
+<h3 id="publishing-delivery">Publishing delivery</h3>
+<p>The CO creates the subscription when ACTIVATE succeeds. It copies the
+references and price from the <a href="orders.html#price">accepted
+order</a>, even if the catalogue changed in the meantime. It makes the
+result visible to GET <a href="../common/streams.html#streams-are-independent">before publishing
+order success</a>.</p>
+<p>A reference edit applies immediately, even while an order is
+pending.</p>
+<h3 id="ending-delivery">Ending delivery</h3>
+<p>On successful DEACTIVATE or RELEASE, the CO records DONE_SUCCESS and
+applies these effects in <a href="../README.html#atomic-decisions">one
+atomic decision</a>:</p>
+<ul>
+<li><p>Close delivery at the actual <code>endedAt</code> and publish the
+full <a href="#subscription-stream">ENDED subscription</a>. This frees
+the service slot immediately, not a pending activation booking.</p></li>
+<li><p>Resolve each order <strong>targeting that
+subscription</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Order state</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RECEIVED</td>
+<td>Cancelled with <code>SUBSCRIPTION_ENDED</code></td>
+</tr>
+<tr>
+<td>IN_PROGRESS</td>
+<td>Fails with <code>SUBSCRIPTION_ENDED</code> when it finishes</td>
+</tr>
+<tr>
+<td>Final</td>
+<td>Never rewritten</td>
+</tr>
+</tbody>
+</table></li>
+<li><p>If this cancels a waiting RELEASE, remove <code>takeover</code>
+from its waiting ACTIVATE. Publish ACTIVATE with a fresh tag. It targets
+the access, not the ended subscription. It keeps its ID, requested date,
+terms and ordinary edit and cancellation rights. Like any waiting
+booking, it <a href="orders.html#replacing-a-pending-activation">can be
+replaced</a>. It can start when due without release permission. Later
+edits never update the cancelled RELEASE.</p></li>
+</ul>
+<p>Publish each changed order in its <a href="orders.html#order-stream">owner&#39;s stream</a>. A successful RELEASE
+is not a cancelled RELEASE: its <a href="takeovers.html#failure-and-recovery">running ACTIVATE</a> keeps
+the switch details.</p>
+<p><a href="accesses.html#removed-accesses">Access removal</a> also
+closes delivery but its order rules take precedence, including for
+ACTIVATE. Loss of visibility alone does not end delivery.</p>
+<p>ENDED is terminal. Individual GET remains available; the provisioning
+snapshot excludes it. <a href="orders.html#accepting-an-order">New
+orders</a> targeting it give <code>409 SUBSCRIPTION_ENDED</code>. After
+<a href="../common/charges.html#reconciliation">billing retention</a>
+the CO may purge it.</p>
+<h3 id="setting-the-price-periods">Setting the price periods</h3>
+<p>The price guarantee runs from <code>startedAt</code>,
+<strong>including introductory months</strong>. When
+<code>priceGuaranteeMonths</code> on the accepted order is greater than
+zero, the CO sets:</p>
+<ul>
+<li><code>guarantee.monthlyCeiling</code> to the order&#39;s
+<code>price.monthlyFee</code>;</li>
+<li><code>guarantee.until</code> to <code>startedAt</code> plus
+<code>priceGuaranteeMonths</code> calendar months.</li>
+</ul>
+<p>When <code>priceGuaranteeMonths</code> is zero, the CO omits
+<code>guarantee</code>. When <code>introductoryFees</code> is present on
+the order, the CO converts each phase into an <code>AgreedFee</code>
+with cumulative exclusive <code>until</code> instants starting from
+<code>startedAt</code>.</p>
+<p>For both calculations, the CO counts calendar months in
+Europe/Stockholm:</p>
+<ol type="1">
+<li>The CO adds the cumulative number of months to the original
+start.</li>
+<li>If the target month lacks that day, the CO uses the last day of the
+month.</li>
+<li>If the clocks skip the target time, the CO moves forward by the
+gap.</li>
+<li>If the target time occurs twice, the CO uses the earlier
+instant.</li>
+</ol>
+<p>The agreed dates and amounts stay after expiry. Crossing a boundary
+or changing the general catalogue price creates no subscription stream
+item.</p>
+<h2 id="fields">Fields</h2>
+<!-- onapi:fields Subscription -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>activationFee</code></td>
+<td><a href="../common/dataformats.html#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Immutable fee at activatedAt, charged once per subscriptionId. Never
+replaced by CHANGE.</td>
+</tr>
+<tr>
+<td><code>periods</code></td>
+<td><a href="../common/dataformats.html#deliveryperiod">DeliveryPeriod</a>[]</td>
+<td>Always set</td>
+<td>Delivery order, oldest first. Each start ends the preceding period.
+Keep each invoice month for 60 days after month-end.</td>
+</tr>
+<tr>
+<td><code>periods.serviceId</code></td>
+<td><a href="../common/dataformats.html#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>periods.startedAt</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>Actual ACTIVATE or CHANGE starting this period. Terms run even while
+suspended.</td>
+</tr>
+<tr>
+<td><code>periods.guarantee</code></td>
+<td><a href="../common/dataformats.html#priceguarantee">PriceGuarantee</a></td>
+<td>Omitted when not applicable</td>
+<td>Omit when no price guarantee applies.</td>
+</tr>
+<tr>
+<td><code>periods.guarantee.until</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>Exclusive end, after the delivery period starts.</td>
+</tr>
+<tr>
+<td><code>periods.guarantee.monthlyCeiling</code></td>
+<td><a href="../common/dataformats.html#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Maximum monthly fee during the guarantee.</td>
+</tr>
+<tr>
+<td><code>periods.introductoryFees</code></td>
+<td><a href="../common/dataformats.html#agreedfee">AgreedFee</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>Consecutive phases starting at startedAt, with strictly increasing
+end times.</td>
+</tr>
+<tr>
+<td><code>periods.introductoryFees.until</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>Exclusive end of this fixed monthly rate. The next phase starts at
+this instant.</td>
+</tr>
+<tr>
+<td><code>periods.introductoryFees.amount</code></td>
+<td><a href="../common/dataformats.html#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>endedAt</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Actual exclusive end of delivery. Required only in the read-only
+ENDED state.</td>
+</tr>
+<tr>
+<td><code>subscriptionId</code></td>
+<td><a href="../common/dataformats.html#subscriptionid">SubscriptionId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="../common/dataformats.html#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><a href="../common/dataformats.html#operationalstate">OperationalState</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>activatedAt</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>spReference</code></td>
+<td><a href="../common/dataformats.html#spreference">SpReference</a></td>
+<td>Always set</td>
+<td>SP customer or service reference. On orders, ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>spSubscriptionId</code></td>
+<td><a href="../common/dataformats.html#spsubscriptionid">SpSubscriptionId</a></td>
+<td>Always set</td>
+<td>SP subscription identifier. On orders, ACTIVATE only.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h3 id="subscriptionid">subscriptionId</h3>
+<ul>
+<li>Always set, immutable</li>
+</ul>
+<h3 id="accessid">accessId</h3>
+<ul>
+<li>Always set, immutable</li>
+</ul>
+<h3 id="state">state</h3>
+<p><code>ACTIVATED</code> on creation. SUSPEND changes it to
+<code>SUSPENDED</code>; RESUME restores <code>ACTIVATED</code>.
+Successful DEACTIVATE, RELEASE or <a href="accesses.html#removed-accesses">access removal</a> changes it to
+<code>ENDED</code>, which is terminal.</p>
+<h3 id="activationfee">activationFee</h3>
+<p>The ACTIVATE order&#39;s <code>price.activationFee</code>, recorded as
+the subscription’s <code>activationFee</code>. A free activation costs
+<code>0.00</code>. The amount never changes, even on CHANGE.</p>
+<p><a id="price"></a><a id="serviceid"></a></p>
+<h3 id="periods">periods</h3>
+<p>The nonempty <code>periods</code> array is in delivery order. Each
+period holds its <a href="services.html#service-identity">catalogue
+offering</a> <code>serviceId</code>, actual <code>startedAt</code> and
+agreed terms. ACTIVATE opens the first period at
+<code>activatedAt</code>. Each successful CHANGE appends a period within
+the same service type and ends the preceding one at that instant. Equal
+starts are allowed in commit order (zero duration). The last period
+gives the current service while live. After <a href="../common/charges.html#reconciliation">billing retention</a>
+permits pruning, the first retained period can start after
+<code>activatedAt</code>. Never move <code>activatedAt</code> or the
+retained starts. Suspension, resumption and reference edits leave the
+periods as they are. See <a href="#setting-the-price-periods">setting
+the price periods</a>.</p>
+<h3 id="activatedat">activatedAt</h3>
+<p>The time ACTIVATE succeeded, not the time the SP requested it. Never
+in the future. CHANGE, SUSPEND, RESUME and reference edits preserve
+it.</p>
+<ul>
+<li>Always set, immutable</li>
+</ul>
+<h3 id="spreference">spReference</h3>
+<p><a href="../common/dataformats.html#spreference">SpReference</a></p>
+<h3 id="spsubscriptionid">spSubscriptionId</h3>
+<p><a href="../common/dataformats.html#spsubscriptionid">SpSubscriptionId</a></p>
+<h3 id="endedat">endedAt</h3>
+<p>A <a href="../common/dataformats.html#timestamp">Timestamp</a>
+required only on ENDED subscriptions, including access removal. Actual
+end of delivery, no earlier than the last period&#39;s
+<code>startedAt</code>.</p>
+</body>
+</html>

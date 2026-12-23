@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Appendix A — Calls and error codes · ON-API
+3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="appendix-a--calls-and-error-codes">Appendix A — Calls and error
+codes</h1>
+<p>Paths are relative to the API base. Checkout runs at the service
+provider (SP). All other calls go to the communication operator (CO).
+Select a reason to see what it means and what to do next.</p>
+<p>See <a href="responses.html">HTTP errors</a> for statuses without a
+reason. For an accepted order, see <a href="order-outcomes.html">Order
+failures and cancellations</a>.</p>
+<!-- onapi:call-errors -->
+
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>HTTP</th>
+<th>Allowed reasons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /accesses</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /accesses</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /accesses</code></td>
+<td>410</td>
+<td><a href="#reason-position-expired"><code>POSITION_EXPIRED</code></a></td>
+</tr>
+<tr>
+<td><code>GET /accesses</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /accesses/{accessId}</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /accesses/{accessId}</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /accesses/{accessId}</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /accesses/{accessId}/provisioning</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /accesses/{accessId}/provisioning</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /accesses/{accessId}/provisioning</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /capabilities</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /capabilities</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /capabilities</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>POST /dhcplookup</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>POST /dhcplookup</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>POST /dhcplookup</code></td>
+<td>409</td>
+<td><a href="#reason-ambiguous-match"><code>AMBIGUOUS_MATCH</code></a></td>
+</tr>
+<tr>
+<td><code>POST /dhcplookup</code></td>
+<td>401, 403, 406, 412, 415, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /orders</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /orders</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /orders</code></td>
+<td>410</td>
+<td><a href="#reason-position-expired"><code>POSITION_EXPIRED</code></a></td>
+</tr>
+<tr>
+<td><code>GET /orders</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>POST /orders</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a>, <a href="#reason-access-not-found"><code>ACCESS_NOT_FOUND</code></a>, <a href="#reason-subscription-not-found"><code>SUBSCRIPTION_NOT_FOUND</code></a>,
+<a href="#reason-service-not-found"><code>SERVICE_NOT_FOUND</code></a>,
+<a href="#reason-service-not-available"><code>SERVICE_NOT_AVAILABLE</code></a></td>
+</tr>
+<tr>
+<td><code>POST /orders</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>POST /orders</code></td>
+<td>409</td>
+<td><a href="#reason-subscription-ended"><code>SUBSCRIPTION_ENDED</code></a>,
+<a href="#reason-service-type-already-active"><code>SERVICE_TYPE_ALREADY_ACTIVE</code></a>,
+<a href="#reason-already-in-effect"><code>ALREADY_IN_EFFECT</code></a>,
+<a href="#reason-too-early"><code>TOO_EARLY</code></a>, <a href="#reason-takeover-required"><code>TAKEOVER_REQUIRED</code></a>, <a href="#reason-takeover-blocked"><code>TAKEOVER_BLOCKED</code></a>, <a href="#reason-order-pending"><code>ORDER_PENDING</code></a>, <a href="#reason-request-in-progress"><code>REQUEST_IN_PROGRESS</code></a>,
+<a href="#reason-manual-review"><code>MANUAL_REVIEW</code></a></td>
+</tr>
+<tr>
+<td><code>POST /orders</code></td>
+<td>422</td>
+<td><a href="#reason-idempotency-key-reused"><code>IDEMPOTENCY_KEY_REUSED</code></a></td>
+</tr>
+<tr>
+<td><code>POST /orders</code></td>
+<td>401, 403, 406, 412, 415, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /orders/{orderId}</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /orders/{orderId}</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /orders/{orderId}</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>PATCH /orders/{orderId}</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a>, <a href="#reason-service-not-found"><code>SERVICE_NOT_FOUND</code></a>, <a href="#reason-service-not-available"><code>SERVICE_NOT_AVAILABLE</code></a></td>
+</tr>
+<tr>
+<td><code>PATCH /orders/{orderId}</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>PATCH /orders/{orderId}</code></td>
+<td>409</td>
+<td><a href="#reason-already-in-effect"><code>ALREADY_IN_EFFECT</code></a>, <a href="#reason-too-early"><code>TOO_EARLY</code></a>, <a href="#reason-takeover-date"><code>TAKEOVER_DATE</code></a>, <a href="#reason-order-not-modifiable"><code>ORDER_NOT_MODIFIABLE</code></a>,
+<a href="#reason-manual-review"><code>MANUAL_REVIEW</code></a></td>
+</tr>
+<tr>
+<td><code>PATCH /orders/{orderId}</code></td>
+<td>401, 403, 406, 412, 415, 428, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>POST /portal/checkout</code></td>
+<td>400</td>
+<td>No body</td>
+</tr>
+<tr>
+<td><code>GET /portal/configuration</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /portal/configuration</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /portal/configuration</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>PUT /portal/configuration</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>PUT /portal/configuration</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>PUT /portal/configuration</code></td>
+<td>401, 403, 406, 412, 415, 428, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /portal/keys</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /portal/keys</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /portal/keys</code></td>
+<td>406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>POST /products</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a>, <a href="#reason-service-not-found"><code>SERVICE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>POST /products</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>POST /products</code></td>
+<td>409</td>
+<td><a href="#reason-request-in-progress"><code>REQUEST_IN_PROGRESS</code></a></td>
+</tr>
+<tr>
+<td><code>POST /products</code></td>
+<td>422</td>
+<td><a href="#reason-idempotency-key-reused"><code>IDEMPOTENCY_KEY_REUSED</code></a></td>
+</tr>
+<tr>
+<td><code>POST /products</code></td>
+<td>401, 403, 406, 412, 415, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /products</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /products</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /products</code></td>
+<td>410</td>
+<td><a href="#reason-position-expired"><code>POSITION_EXPIRED</code></a></td>
+</tr>
+<tr>
+<td><code>GET /products</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /products/{productId}</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /products/{productId}</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /products/{productId}</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>DELETE /products/{productId}</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>DELETE /products/{productId}</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>DELETE /products/{productId}</code></td>
+<td>401, 403, 406, 412, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /services</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /services</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /services</code></td>
+<td>410</td>
+<td><a href="#reason-position-expired"><code>POSITION_EXPIRED</code></a></td>
+</tr>
+<tr>
+<td><code>GET /services</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /subscriptions</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /subscriptions</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /subscriptions</code></td>
+<td>410</td>
+<td><a href="#reason-position-expired"><code>POSITION_EXPIRED</code></a></td>
+</tr>
+<tr>
+<td><code>GET /subscriptions</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /subscriptions/{subscriptionId}</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /subscriptions/{subscriptionId}</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /subscriptions/{subscriptionId}</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>PATCH /subscriptions/{subscriptionId}</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>PATCH /subscriptions/{subscriptionId}</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>PATCH /subscriptions/{subscriptionId}</code></td>
+<td>409</td>
+<td><a href="#reason-subscription-ended"><code>SUBSCRIPTION_ENDED</code></a></td>
+</tr>
+<tr>
+<td><code>PATCH /subscriptions/{subscriptionId}</code></td>
+<td>401, 403, 406, 412, 415, 428, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /tickets</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /tickets</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /tickets</code></td>
+<td>410</td>
+<td><a href="#reason-position-expired"><code>POSITION_EXPIRED</code></a></td>
+</tr>
+<tr>
+<td><code>GET /tickets</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>POST /tickets</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a>, <a href="#reason-access-not-found"><code>ACCESS_NOT_FOUND</code></a>, <a href="#reason-subscription-not-found"><code>SUBSCRIPTION_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>POST /tickets</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>POST /tickets</code></td>
+<td>409</td>
+<td><a href="#reason-request-in-progress"><code>REQUEST_IN_PROGRESS</code></a></td>
+</tr>
+<tr>
+<td><code>POST /tickets</code></td>
+<td>422</td>
+<td><a href="#reason-idempotency-key-reused"><code>IDEMPOTENCY_KEY_REUSED</code></a></td>
+</tr>
+<tr>
+<td><code>POST /tickets</code></td>
+<td>401, 403, 406, 412, 415, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>GET /tickets/{ticketId}</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>GET /tickets/{ticketId}</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>GET /tickets/{ticketId}</code></td>
+<td>401, 403, 406, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>PATCH /tickets/{ticketId}</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a>, <a href="#reason-access-not-found"><code>ACCESS_NOT_FOUND</code></a>, <a href="#reason-subscription-not-found"><code>SUBSCRIPTION_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>PATCH /tickets/{ticketId}</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>PATCH /tickets/{ticketId}</code></td>
+<td>409</td>
+<td><a href="#reason-ticket-closed"><code>TICKET_CLOSED</code></a>, <a href="#reason-ticket-status"><code>TICKET_STATUS</code></a></td>
+</tr>
+<tr>
+<td><code>PATCH /tickets/{ticketId}</code></td>
+<td>401, 403, 406, 412, 415, 428, 429, 500</td>
+<td>No reason</td>
+</tr>
+<tr>
+<td><code>POST /tickets/{ticketId}/comments</code></td>
+<td>400</td>
+<td><a href="#reason-validation-error"><code>VALIDATION_ERROR</code></a></td>
+</tr>
+<tr>
+<td><code>POST /tickets/{ticketId}/comments</code></td>
+<td>404</td>
+<td><a href="#reason-path-not-found"><code>PATH_NOT_FOUND</code></a>, <a href="#reason-onapi-resource-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a></td>
+</tr>
+<tr>
+<td><code>POST /tickets/{ticketId}/comments</code></td>
+<td>409</td>
+<td><a href="#reason-ticket-closed"><code>TICKET_CLOSED</code></a>, <a href="#reason-request-in-progress"><code>REQUEST_IN_PROGRESS</code></a></td>
+</tr>
+<tr>
+<td><code>POST /tickets/{ticketId}/comments</code></td>
+<td>422</td>
+<td><a href="#reason-idempotency-key-reused"><code>IDEMPOTENCY_KEY_REUSED</code></a></td>
+</tr>
+<tr>
+<td><code>POST /tickets/{ticketId}/comments</code></td>
+<td>401, 403, 406, 412, 415, 429, 500</td>
+<td>No reason</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h2 id="reason-codes">Reason codes</h2>
+<!-- onapi:http-guidance -->
+
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Meaning</th>
+<th>SP action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="reason-access-not-found"></a><code>ACCESS_NOT_FOUND</code></td>
+<td>The request body names a missing or inaccessible access.</td>
+<td>Check the access ID and visibility.</td>
+</tr>
+<tr>
+<td><a id="reason-already-in-effect"></a><code>ALREADY_IN_EFFECT</code></td>
+<td>SUSPEND, RESUME or CHANGE requests the current state or service,
+even if scheduled for later.</td>
+<td>Read the subscription. See <a href="#already-suspended">already
+suspended</a>.</td>
+</tr>
+<tr>
+<td><a id="reason-ambiguous-match"></a><code>AMBIGUOUS_MATCH</code></td>
+<td>More than one access matches the <a href="../spec/dhcplookup.html">DHCP lookup</a>.</td>
+<td>Supply more identifiers from the same request.</td>
+</tr>
+<tr>
+<td><a id="reason-idempotency-key-reused"></a><code>IDEMPOTENCY_KEY_REUSED</code></td>
+<td>The CO accepted different content under this key for this SP and
+POST path.</td>
+<td>Check the accepted request before sending a different request with a
+fresh <a href="dataformats.html#idempotencykey">key</a>.</td>
+</tr>
+<tr>
+<td><a id="reason-manual-review"></a><code>MANUAL_REVIEW</code></td>
+<td>A business issue requires a person to act. No specific reason
+applies.</td>
+<td>Send the case and <code>cause</code> to a person. Do not retry
+automatically.</td>
+</tr>
+<tr>
+<td><a id="reason-onapi-resource-not-found"></a><code>ONAPI_RESOURCE_NOT_FOUND</code></td>
+<td>An <a href="responses.html#404-not-found">authoritative lookup</a>
+found no visible target.</td>
+<td>Check the requested ID, the parent access for a snapshot or the
+identifiers for a DHCP lookup. Do not infer a service ended.</td>
+</tr>
+<tr>
+<td><a id="reason-order-not-modifiable"></a><code>ORDER_NOT_MODIFIABLE</code></td>
+<td>PATCH requires RECEIVED even for a no-op. A started or final order
+cannot be cancelled.</td>
+<td>Read the order. Do not repeat the rejected edit or
+cancellation.</td>
+</tr>
+<tr>
+<td><a id="reason-order-pending"></a><code>ORDER_PENDING</code></td>
+<td>Another pending order holds the <a href="../spec/orders.html#pending-orders">slot</a> and cannot be
+replaced.</td>
+<td>Follow the pending order. Retry a <a href="#blocked-notice">blocked
+notice</a> as soon as the slot is free if still needed.</td>
+</tr>
+<tr>
+<td><a id="reason-path-not-found"></a><code>PATH_NOT_FOUND</code></td>
+<td>The path does not identify an endpoint.</td>
+<td>Check the API version, path and trailing slash. Keep local
+data.</td>
+</tr>
+<tr>
+<td><a id="reason-position-expired"></a><code>POSITION_EXPIRED</code></td>
+<td>The stream position was valid but is now permanently unusable.</td>
+<td><a href="responses.html#410-gone">Verify the 410 response</a>, then
+rebuild without <code>after</code>.</td>
+</tr>
+<tr>
+<td><a id="reason-request-in-progress"></a><code>REQUEST_IN_PROGRESS</code></td>
+<td>The CO is still processing a request with this key.</td>
+<td>Retry later with the same key and body.</td>
+</tr>
+<tr>
+<td><a id="reason-service-not-available"></a><code>SERVICE_NOT_AVAILABLE</code></td>
+<td>The catalogue service is absent from the access, outside its <a href="../spec/services.html#ordering-window">ordering window</a> or not
+deliverable now.</td>
+<td>Check the access and catalogue before selecting a service.</td>
+</tr>
+<tr>
+<td><a id="reason-service-not-found"></a><code>SERVICE_NOT_FOUND</code></td>
+<td>The service is unknown, retired or not listed for this SP.</td>
+<td>Refresh the catalogue and check the service ID.</td>
+</tr>
+<tr>
+<td><a id="reason-service-type-already-active"></a><code>SERVICE_TYPE_ALREADY_ACTIVE</code></td>
+<td>The SP already supplies this type on the access, even if suspended
+or at a different speed.</td>
+<td>Check the subscription. Use CHANGE for a different service of the
+same type. See <a href="#existing-service">existing service</a>.</td>
+</tr>
+<tr>
+<td><a id="reason-subscription-ended"></a><code>SUBSCRIPTION_ENDED</code></td>
+<td>The subscription has ended but is still visible.</td>
+<td>Do not retry against this subscription.</td>
+</tr>
+<tr>
+<td><a id="reason-subscription-not-found"></a><code>SUBSCRIPTION_NOT_FOUND</code></td>
+<td>The subscription named in the body is missing, belongs to another SP
+or does not belong to the access in a ticket subject.</td>
+<td>Check the ID and access. See <a href="#missing-subscription">missing
+subscription</a>.</td>
+</tr>
+<tr>
+<td><a id="reason-takeover-required"></a><code>TAKEOVER_REQUIRED</code></td>
+<td>FREE_ONLY would displace another SP&#39;s booking or live service.</td>
+<td>Do not escalate automatically. Only with customer authority, submit
+ALLOW_TAKEOVER with a new key.</td>
+</tr>
+<tr>
+<td><a id="reason-takeover-blocked"></a><code>TAKEOVER_BLOCKED</code></td>
+<td>The CO refused displacement. No order or subscription changed.</td>
+<td>Resolve the <a href="#blocked-takeover">block</a> with the CO. Do
+not retry automatically.</td>
+</tr>
+<tr>
+<td><a id="reason-takeover-date"></a><code>TAKEOVER_DATE</code></td>
+<td>RELEASE date exceeds the <a href="../spec/takeovers.html#scheduling-the-release">fixed
+limit</a>.</td>
+<td>Read <code>takeover.latestReleaseAt</code> on RELEASE.</td>
+</tr>
+<tr>
+<td><a id="reason-ticket-closed"></a><code>TICKET_CLOSED</code></td>
+<td>The ticket no longer accepts changes or comments.</td>
+<td>Open a new ticket if the fault is back.</td>
+</tr>
+<tr>
+<td><a id="reason-ticket-status"></a><code>TICKET_STATUS</code></td>
+<td>The SP cannot set this <a href="../spec/tickets.html#status">status</a> now, including starting
+work while handing over or changing <code>responsible</code> while
+closing.</td>
+<td>Read the ticket again before changing its status.</td>
+</tr>
+<tr>
+<td><a id="reason-too-early"></a><code>TOO_EARLY</code></td>
+<td>The CO knows activation cannot take place before <a href="responses.html#notbefore">notBefore</a>. A forecast alone is not a
+bound.</td>
+<td>Compare the date with the customer&#39;s request. Do not retry on a
+timer.</td>
+</tr>
+<tr>
+<td><a id="reason-validation-error"></a><code>VALIDATION_ERROR</code></td>
+<td>Malformed JSON or missing or invalid input, including <a href="dataformats.html#json-writes">null, unknown or inapplicable
+fields</a>.</td>
+<td>Read <code>cause</code> and correct the request. Do not parse the
+text.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h2 id="examples">Examples</h2>
+<h3 id="server-error-without-a-reason">Server error without a
+reason</h3>
+<!-- onapi:createOrder internal -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;error-0&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;error-0&quot;
+Content-Type: application/json
+Content-Length: 294
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 500 Internal Server Error
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 55
+
+{
+  &quot;cause&quot;: &quot;Processing failed. CO reference 12345.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="missing-path-target">Missing path target</h3>
+<!-- onapi:getSubscription missing -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; --header &#39;If-None-Match: *&#39; &#39;https://co.example/onapi/3/subscriptions/S404&#39;">
+
+<pre class="http"><code>GET /onapi/3/subscriptions/S404 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-None-Match: *</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 404 Not Found
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 42
+
+{
+  &quot;reason&quot;: &quot;ONAPI_RESOURCE_NOT_FOUND&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="unknown-catalogue-service">Unknown catalogue service</h3>
+<!-- onapi:createOrder unknownService -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;unknown-service&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;UNKNOWN&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;unknown-service&quot;
+Content-Type: application/json
+Content-Length: 290
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;UNKNOWN&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 400 Bad Request
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 88
+
+{
+  &quot;reason&quot;: &quot;SERVICE_NOT_FOUND&quot;,
+  &quot;cause&quot;: &quot;Check the service ID in the catalogue.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="service-not-offered-on-this-access">Service not offered on this
+access</h3>
+<!-- onapi:createOrder unavailable -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;error-3&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;INTERNET&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;error-3&quot;
+Content-Type: application/json
+Content-Length: 291
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;INTERNET&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 400 Bad Request
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 101
+
+{
+  &quot;reason&quot;: &quot;SERVICE_NOT_AVAILABLE&quot;,
+  &quot;cause&quot;: &quot;Service INTERNET is not offered on this access.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="existing-service">Existing service</h3>
+<!-- onapi:createOrder alreadyActive -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;error-4&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;error-4&quot;
+Content-Type: application/json
+Content-Length: 294
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 409 Conflict
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 104
+
+{
+  &quot;reason&quot;: &quot;SERVICE_TYPE_ALREADY_ACTIVE&quot;,
+  &quot;cause&quot;: &quot;You already supply broadband on this access.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="same-service-at-the-same-speed">Same service at the same
+speed</h3>
+<!-- onapi:createOrder sameService -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;error-5&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;error-5&quot;
+Content-Type: application/json
+Content-Length: 294
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 409 Conflict
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 114
+
+{
+  &quot;reason&quot;: &quot;SERVICE_TYPE_ALREADY_ACTIVE&quot;,
+  &quot;cause&quot;: &quot;Service &#39;BB-1000-100&#39; is already active on the access.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="missing-subscription">Missing subscription</h3>
+<p>After access removal and billing retention, the CO purged the
+subscription. The new DEACTIVATE names the subscription, so the CO
+returns <code>SUBSCRIPTION_NOT_FOUND</code>, not
+<code>ACCESS_NOT_FOUND</code>.</p>
+<!-- onapi:createOrder missingSubscription -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;error-6&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;operation&quot;: &quot;DEACTIVATE&quot;,
+  &quot;subscriptionId&quot;: &quot;35738e19ab534dff9f9becb3a064a7d5&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;error-6&quot;
+Content-Type: application/json
+Content-Length: 87
+
+{
+  &quot;operation&quot;: &quot;DEACTIVATE&quot;,
+  &quot;subscriptionId&quot;: &quot;35738e19ab534dff9f9becb3a064a7d5&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 400 Bad Request
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 118
+
+{
+  &quot;reason&quot;: &quot;SUBSCRIPTION_NOT_FOUND&quot;,
+  &quot;cause&quot;: &quot;Subscription &#39;35738e19ab534dff9f9becb3a064a7d5&#39; does not exist.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="already-suspended">Already suspended</h3>
+<!-- onapi:createOrder alreadySuspended -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;error-7&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;operation&quot;: &quot;SUSPEND&quot;,
+  &quot;subscriptionId&quot;: &quot;35738e19ab534dff9f9becb3a064a7d5&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;error-7&quot;
+Content-Type: application/json
+Content-Length: 84
+
+{
+  &quot;operation&quot;: &quot;SUSPEND&quot;,
+  &quot;subscriptionId&quot;: &quot;35738e19ab534dff9f9becb3a064a7d5&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 409 Conflict
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 88
+
+{
+  &quot;reason&quot;: &quot;ALREADY_IN_EFFECT&quot;,
+  &quot;cause&quot;: &quot;The subscription is already suspended.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="blocked-notice">Blocked notice</h3>
+<p>A CHANGE blocks the DEACTIVATE submitted on the day of notice. When
+the slot clears, if the subscription is still live and notice still
+applies, the SP repeats <a href="../spec/orders.html#deactivate-a-service">the same POST</a> with
+the original key and date, even if the date has passed.</p>
+<!-- onapi:createOrder pending -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;order-3&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;operation&quot;: &quot;DEACTIVATE&quot;,
+  &quot;subscriptionId&quot;: &quot;35738e19ab534dff9f9becb3a064a7d5&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;order-3&quot;
+Content-Type: application/json
+Content-Length: 126
+
+{
+  &quot;operation&quot;: &quot;DEACTIVATE&quot;,
+  &quot;subscriptionId&quot;: &quot;35738e19ab534dff9f9becb3a064a7d5&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 409 Conflict
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 91
+
+{
+  &quot;reason&quot;: &quot;ORDER_PENDING&quot;,
+  &quot;cause&quot;: &quot;A CHANGE is in progress on this subscription.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="displacement-requires-permission">Displacement requires
+permission</h3>
+<p>ACTIVATE requires an explicit <a href="../spec/orders.html#activationpolicy">activationPolicy</a>. With
+<code>FREE_ONLY</code>, another SP&#39;s waiting booking or live service in
+a free activation slot gives <code>409 TAKEOVER_REQUIRED</code>. A
+started activation gives <code>409 ORDER_PENDING</code> regardless of
+policy.</p>
+<!-- onapi:createOrder permission -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;free-only&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;free-only&quot;
+Content-Type: application/json
+Content-Length: 294
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 409 Conflict
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 35
+
+{
+  &quot;reason&quot;: &quot;TAKEOVER_REQUIRED&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="blocked-takeover">Blocked takeover</h3>
+<!-- onapi:createOrder blocked -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;error-9&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;ALLOW_TAKEOVER&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}&#39; &#39;https://co.example/onapi/3/orders&#39;">
+
+<pre class="http"><code>POST /onapi/3/orders HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;error-9&quot;
+Content-Type: application/json
+Content-Length: 299
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;activationPolicy&quot;: &quot;ALLOW_TAKEOVER&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 409 Conflict
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 188
+
+{
+  &quot;reason&quot;: &quot;TAKEOVER_BLOCKED&quot;,
+  &quot;cause&quot;: &quot;Takeovers on this access are blocked until 2027-01-31 after repeated changes of service provider. Contact the CO&#39;s service desk, case 4711.&quot;
+}</code></pre>
+<!-- /onapi -->
+</body>
+</html>

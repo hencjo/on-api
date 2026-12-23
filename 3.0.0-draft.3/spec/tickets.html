@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Tickets · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="tickets">Tickets</h1>
+<p>A ticket is a fault case that the service provider (SP) and the
+communication operator (CO) work on together. Either party opens it.
+Both parties comment, correct its details and hand it over to each other
+until one of them closes it. Each party keeps the content to what
+troubleshooting needs.</p>
+<p><a href="#operations">Operations</a> · <a href="#rules">Rules</a> ·
+<a href="#fields">Fields</a></p>
+<h2 id="how-it-works">How it works</h2>
+<ol type="1">
+<li>The SP opens a ticket with <a href="#open">POST</a>. It names the
+affected accesses in <code>subjects</code>. The ticket is
+<code>OPEN</code> and the CO is <code>responsible</code>.</li>
+<li>The CO starts work (<code>IN_PROGRESS</code>). When the CO needs the
+SP to answer a question or to confirm a fix with the customer, it hands
+the ticket over. To do so, it sets <code>responsible</code> to
+<code>SP</code>.</li>
+<li>The SP answers and hands the ticket back, or closes it.</li>
+</ol>
+<p>The CO opens tickets too, in its own system: to ask the SP to act, or
+to announce a fault it is already working on. The SP sees them in the <a href="#ticket-stream">ticket stream</a>.</p>
+<p>The <code>description</code> and every comment are <a href="../common/dataformats.html#tickettext">Markdown</a>.</p>
+<p>Every write that changes the ticket or adds a comment creates one
+entry in <code>history</code>: who wrote, when, the comment and the
+fields that changed. The fields at the top of the ticket show its
+current state.</p>
+<p>Endpoint prefix: <code>/tickets</code></p>
+<ul>
+<li>GET <a href="#ticket-stream">/tickets</a></li>
+<li>GET <a href="#single-ticket">/tickets/{ticketId}</a></li>
+<li>POST <a href="#open">/tickets</a></li>
+<li>POST <a href="#comment">/tickets/{ticketId}/comments</a></li>
+<li>PATCH <a href="#change">/tickets/{ticketId}</a></li>
+</ul>
+<h2 id="status">Status</h2>
+<p>Two fields show the state of a ticket. <code>status</code> shows the
+progress of the work. <code>responsible</code> says which party must act
+next, <code>SP</code> or <code>CO</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>status</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPEN</code></td>
+<td>Nobody has started work.</td>
+</tr>
+<tr>
+<td><code>IN_PROGRESS</code></td>
+<td>Work has started.</td>
+</tr>
+<tr>
+<td><code>CLOSED</code></td>
+<td>Final. The ticket accepts no further writes.</td>
+</tr>
+</tbody>
+</table>
+<p><img role="img" aria-label="diagram" src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgY2xhc3M9ImZsb3djaGFydCIgc3R5bGU9Im1heC13aWR0aDogMTE2Ni4xNHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB0cmFuc3BhcmVudDsiIHZpZXdCb3g9IjQgNCAxMTY2LjE0MDYyNSAxNTYuODMzMzI4MjQ3MDcwMyIgcm9sZT0iZ3JhcGhpY3MtZG9jdW1lbnQgZG9jdW1lbnQiIGFyaWEtcm9sZWRlc2NyaXB0aW9uPSJmbG93Y2hhcnQtdjIiPjxzdHlsZT4jbXktc3Zne2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTZweDtmaWxsOiMzMzM7fUBrZXlmcmFtZXMgZWRnZS1hbmltYXRpb24tZnJhbWV7ZnJvbXtzdHJva2UtZGFzaG9mZnNldDowO319QGtleWZyYW1lcyBkYXNoe3Rve3N0cm9rZS1kYXNob2Zmc2V0OjA7fX0jbXktc3ZnIC5lZGdlLWFuaW1hdGlvbi1zbG93e3N0cm9rZS1kYXNoYXJyYXk6OSw1IWltcG9ydGFudDtzdHJva2UtZGFzaG9mZnNldDo5MDA7YW5pbWF0aW9uOmRhc2ggNTBzIGxpbmVhciBpbmZpbml0ZTtzdHJva2UtbGluZWNhcDpyb3VuZDt9I215LXN2ZyAuZWRnZS1hbmltYXRpb24tZmFzdHtzdHJva2UtZGFzaGFycmF5OjksNSFpbXBvcnRhbnQ7c3Ryb2tlLWRhc2hvZmZzZXQ6OTAwO2FuaW1hdGlvbjpkYXNoIDIwcyBsaW5lYXIgaW5maW5pdGU7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7fSNteS1zdmcgLmVycm9yLWljb257ZmlsbDojNTUyMjIyO30jbXktc3ZnIC5lcnJvci10ZXh0e2ZpbGw6IzU1MjIyMjtzdHJva2U6IzU1MjIyMjt9I215LXN2ZyAuZWRnZS10aGlja25lc3Mtbm9ybWFse3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmVkZ2UtdGhpY2tuZXNzLXRoaWNre3N0cm9rZS13aWR0aDozLjVweDt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLXNvbGlke3N0cm9rZS1kYXNoYXJyYXk6MDt9I215LXN2ZyAuZWRnZS10aGlja25lc3MtaW52aXNpYmxle3N0cm9rZS13aWR0aDowO2ZpbGw6bm9uZTt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRhc2hlZHtzdHJva2UtZGFzaGFycmF5OjM7fSNteS1zdmcgLmVkZ2UtcGF0dGVybi1kb3R0ZWR7c3Ryb2tlLWRhc2hhcnJheToyO30jbXktc3ZnIC5tYXJrZXJ7ZmlsbDojMzMzMzMzO3N0cm9rZTojMzMzMzMzO30jbXktc3ZnIC5tYXJrZXIuY3Jvc3N7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgc3Zne2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTZweDt9I215LXN2ZyBwe21hcmdpbjowO30jbXktc3ZnIC5sYWJlbHtmb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7Y29sb3I6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCB0ZXh0e2ZpbGw6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCBzcGFue2NvbG9yOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXItbGFiZWwgc3BhbiBwe2JhY2tncm91bmQtY29sb3I6dHJhbnNwYXJlbnQ7fSNteS1zdmcgLmxhYmVsIHRleHQsI215LXN2ZyBzcGFue2ZpbGw6IzMzMztjb2xvcjojMzMzO30jbXktc3ZnIC5ub2RlIHJlY3QsI215LXN2ZyAubm9kZSBjaXJjbGUsI215LXN2ZyAubm9kZSBlbGxpcHNlLCNteS1zdmcgLm5vZGUgcG9seWdvbiwjbXktc3ZnIC5ub2RlIHBhdGh7ZmlsbDojRUNFQ0ZGO3N0cm9rZTojOTM3MERCO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLnJvdWdoLW5vZGUgLmxhYmVsIHRleHQsI215LXN2ZyAubm9kZSAubGFiZWwgdGV4dCwjbXktc3ZnIC5pbWFnZS1zaGFwZSAubGFiZWwsI215LXN2ZyAuaWNvbi1zaGFwZSAubGFiZWx7dGV4dC1hbmNob3I6bWlkZGxlO30jbXktc3ZnIC5ub2RlIC5rYXRleCBwYXRoe2ZpbGw6IzAwMDtzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5yb3VnaC1ub2RlIC5sYWJlbCwjbXktc3ZnIC5ub2RlIC5sYWJlbCwjbXktc3ZnIC5pbWFnZS1zaGFwZSAubGFiZWwsI215LXN2ZyAuaWNvbi1zaGFwZSAubGFiZWx7dGV4dC1hbGlnbjpjZW50ZXI7fSNteS1zdmcgLm5vZGUuY2xpY2thYmxle2N1cnNvcjpwb2ludGVyO30jbXktc3ZnIC5yb290IC5hbmNob3IgcGF0aHtmaWxsOiMzMzMzMzMhaW1wb3J0YW50O3N0cm9rZS13aWR0aDowO3N0cm9rZTojMzMzMzMzO30jbXktc3ZnIC5hcnJvd2hlYWRQYXRoe2ZpbGw6IzMzMzMzMzt9I215LXN2ZyAuZWRnZVBhdGhzIC5wYXRoe3N0cm9rZTojMzMzMzMzO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmZsb3djaGFydC1saW5re3N0cm9rZTojMzMzMzMzO2ZpbGw6bm9uZTt9I215LXN2ZyAuZWRnZUxhYmVse2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAuZWRnZUxhYmVsIHB7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO30jbXktc3ZnIC5lZGdlTGFiZWwgcmVjdHtvcGFjaXR5OjAuNTtiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7ZmlsbDpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO30jbXktc3ZnIC5sYWJlbEJrZ3tiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLCAyMzIsIDIzMiwgMC41KTt9I215LXN2ZyAuY2x1c3RlciByZWN0e2ZpbGw6I2ZmZmZkZTtzdHJva2U6I2FhYWEzMztzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5jbHVzdGVyIHRleHR7ZmlsbDojMzMzO30jbXktc3ZnIC5jbHVzdGVyIHNwYW57Y29sb3I6IzMzMzt9I215LXN2ZyAubm9kZSAuY29sbGFwc2VkLWluZGljYXRvcntmaWxsOiNhYWFhMzM7c3Ryb2tlOm5vbmU7b3BhY2l0eTowLjY7fSNteS1zdmcgLm5vZGUgLmNvbGxhcHNlZC1zZXBhcmF0b3J7c3Ryb2tlOiNhYWFhMzM7c3Ryb2tlLXdpZHRoOjAuNzVweDt9I215LXN2ZyBkaXYubWVybWFpZFRvb2x0aXB7cG9zaXRpb246YWJzb2x1dGU7dGV4dC1hbGlnbjpjZW50ZXI7bWF4LXdpZHRoOjIwMHB4O3BhZGRpbmc6MnB4O2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTJweDtiYWNrZ3JvdW5kOmhzbCg4MCwgMTAwJSwgOTYuMjc0NTA5ODAzOSUpO2JvcmRlcjoxcHggc29saWQgI2FhYWEzMztib3JkZXItcmFkaXVzOjJweDtwb2ludGVyLWV2ZW50czpub25lO3otaW5kZXg6MTAwO30jbXktc3ZnIC5mbG93Y2hhcnRUaXRsZVRleHR7dGV4dC1hbmNob3I6bWlkZGxlO2ZvbnQtc2l6ZToxOHB4O2ZpbGw6IzMzMzt9I215LXN2ZyByZWN0LnRleHR7ZmlsbDpub25lO3N0cm9rZS13aWR0aDowO30jbXktc3ZnIC5pY29uLXNoYXBlLCNteS1zdmcgLmltYWdlLXNoYXBle2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAuaWNvbi1zaGFwZSBwLCNteS1zdmcgLmltYWdlLXNoYXBlIHB7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO3BhZGRpbmc6MnB4O30jbXktc3ZnIC5pY29uLXNoYXBlIC5sYWJlbCByZWN0LCNteS1zdmcgLmltYWdlLXNoYXBlIC5sYWJlbCByZWN0e29wYWNpdHk6MC41O2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTtmaWxsOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7fSNteS1zdmcgLmxhYmVsLWljb257ZGlzcGxheTppbmxpbmUtYmxvY2s7aGVpZ2h0OjFlbTtvdmVyZmxvdzp2aXNpYmxlO3ZlcnRpY2FsLWFsaWduOi0wLjEyNWVtO30jbXktc3ZnIC5ub2RlIC5sYWJlbC1pY29uIHBhdGh7ZmlsbDpjdXJyZW50Q29sb3I7c3Ryb2tlOnJldmVydDtzdHJva2Utd2lkdGg6cmV2ZXJ0O30jbXktc3ZnIC5ub2RlIC5uZW8tbm9kZXtzdHJva2U6IzkzNzBEQjt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIHJlY3QsI215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5jbHVzdGVyIHJlY3QsI215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIHBvbHlnb257c3Ryb2tlOiM5MzcwREI7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLnN3aW1sYW5lLmNsdXN0ZXIgcmVjdHtmaWx0ZXI6bm9uZTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIHBhdGh7c3Ryb2tlOiM5MzcwREI7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIC5vdXRlci1wYXRoe2ZpbHRlcjpkcm9wLXNoYWRvdygxcHggMnB4IDJweCByZ2JhKDE4NSwgMTg1LCAxODUsIDEpKTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIC5uZW8tbGluZSBwYXRoe3N0cm9rZTojOTM3MERCO2ZpbHRlcjpub25lO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgY2lyY2xle3N0cm9rZTojOTM3MERCO2ZpbHRlcjpkcm9wLXNoYWRvdygxcHggMnB4IDJweCByZ2JhKDE4NSwgMTg1LCAxODUsIDEpKTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIGNpcmNsZSAuc3RhdGUtc3RhcnR7ZmlsbDojMDAwMDAwO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLmljb24tc2hhcGUgLmljb257ZmlsbDojOTM3MERCO2ZpbHRlcjpkcm9wLXNoYWRvdygxcHggMnB4IDJweCByZ2JhKDE4NSwgMTg1LCAxODUsIDEpKTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5pY29uLXNoYXBlIC5pY29uLW5lbyBwYXRoe3N0cm9rZTojOTM3MERCO2ZpbHRlcjpkcm9wLXNoYWRvdygxcHggMnB4IDJweCByZ2JhKDE4NSwgMTg1LCAxODUsIDEpKTt9QG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyayl7I215LXN2ZyAubm9kZSAubGFiZWwtY29udGFpbmVyLCNteS1zdmcgcmVjdC5hY3RvciwjbXktc3ZnIC5sYWJlbEJveHtmaWxsOnJnYigyNSwgNDUsIDY1KSFpbXBvcnRhbnQ7c3Ryb2tlOnJnYigxMjcsIDE2OSwgMjA5KSFpbXBvcnRhbnQ7fSNteS1zdmcgLm5vZGVMYWJlbCwjbXktc3ZnIC5lZGdlTGFiZWwsI215LXN2ZyAuZWRnZUxhYmVsIHB7Y29sb3I6cmdiKDIyOCwgMjMwLCAyMzMpIWltcG9ydGFudDt9I215LXN2ZyAuZWRnZUxhYmVsLCNteS1zdmcgLmVkZ2VMYWJlbCBwLCNteS1zdmcgLmxhYmVsQmtne2JhY2tncm91bmQ6cmdiKDE5LCAyMSwgMjQpIWltcG9ydGFudDt9I215LXN2ZyAuZmxvd2NoYXJ0LWxpbmssI215LXN2ZyAuYWN0b3ItbGluZSwjbXktc3ZnIC5tZXNzYWdlTGluZTAsI215LXN2ZyAubWVzc2FnZUxpbmUxLCNteS1zdmcgLmxvb3BMaW5le3N0cm9rZTpyZ2IoMTU2LCAxOTIsIDIyNikhaW1wb3J0YW50O30jbXktc3ZnIG1hcmtlciBwYXRoe2ZpbGw6cmdiKDE1NiwgMTkyLCAyMjYpIWltcG9ydGFudDtzdHJva2U6cmdiKDE1NiwgMTkyLCAyMjYpIWltcG9ydGFudDt9I215LXN2ZyB0ZXh0LCNteS1zdmcgdHNwYW57ZmlsbDpyZ2IoMjI4LCAyMzAsIDIzMykhaW1wb3J0YW50O30jbXktc3ZnIHJlY3Qubm90ZXtmaWxsOnJnYig3NCwgNjMsIDE4KSFpbXBvcnRhbnQ7c3Ryb2tlOnJnYigyMTEsIDE4NCwgMTAwKSFpbXBvcnRhbnQ7fX0jbXktc3ZnIDpyb290ey0tbWVybWFpZC1mb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7fTwvc3R5bGU+PGc+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50U3RhcnQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjQuNSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMCA1IEwgMTAgMTAgTCAxMCAwIHoiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTEuNSAxNCIgcmVmWD0iMTEuNSIgcmVmWT0iNyIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTAuNSIgbWFya2VySGVpZ2h0PSIxNCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAgMCBMIDExLjUgNyBMIDAgMTQgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMDsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50U3RhcnQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDExLjUgMTQiIHJlZlg9IjEiIHJlZlk9IjciIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExLjUiIG1hcmtlckhlaWdodD0iMTQiIG9yaWVudD0iYXV0byI+PHBvbHlnb24gcG9pbnRzPSIwLDcgMTEuNSwxNCAxMS41LDAiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDA7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jaXJjbGVFbmQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjExIiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNpcmNsZVN0YXJ0IiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSItMSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jaXJjbGVFbmQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZZPSI1IiByZWZYPSIxMi4yNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTQiIG1hcmtlckhlaWdodD0iMTQiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDA7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jaXJjbGVTdGFydC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9Ii0yIiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxNCIgbWFya2VySGVpZ2h0PSIxNCIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMDsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNyb3NzRW5kIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDExIDExIiByZWZYPSIxMiIgcmVmWT0iNS4yIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBsIDksOSBNIDEwLDEgbCAtOSw5IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY3Jvc3NTdGFydCIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMSAxMSIgcmVmWD0iLTEiIHJlZlk9IjUuMiIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgbCA5LDkgTSAxMCwxIGwgLTksOSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNyb3NzRW5kLW1hcmdpbiIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxNSAxNSIgcmVmWD0iMTcuNyIgcmVmWT0iNy41IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSIxMiIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBMIDE0LDE0IE0gMSwxNCBMIDE0LDEiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDIuNTsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNyb3NzU3RhcnQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDE1IDE1IiByZWZYPSItMy41IiByZWZZPSI3LjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJIZWlnaHQ9IjEyIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIEwgMTQsMTQgTSAxLDE0IEwgMTQsMSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMi41OyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxnIGNsYXNzPSJyb290Ij48ZyBjbGFzcz0iY2x1c3RlcnMiLz48ZyBjbGFzcz0iZWRnZXMgZWRnZVBhdGhzIj48cGF0aCBkPSJNNzUuMTQ4Mzc2NDY0ODQzNzUsODguMTY2NjY2NjY2NjY2NjZMNzYsODguMTY2NjY2NjY2NjY2NjZMODguOTI4OTMyMTg4MTM0NTIsODguMTY2NjY2NjY2NjY2NjZROTYsODguMTY2NjY2NjY2NjY2NjYgOTYsOTUuMjM3NzM0NDc4NTMyMTNMOTYsMTEyLjAxMjI2NTUyMTQ2Nzg0UTk2LDExOS4wODMzMzMzMzMzMzMzMSAxMDMuMDcxMDY3ODExODY1NDgsMTE5LjA4MzMzMzMzMzMzMzMxTDMwMy45MTY2NjY2NjY2NjY3LDExOS4wODMzMzMzMzMzMzMzMSIgaWQ9Im15LXN2Zy1MX25ld19PXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMjUwLjM1NjU4MjY0MTYwMTU2IDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9uZXdfT18wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZOelV1TVRRNE16YzJORFkwT0RRek56VXNJbmtpT2pnNExqRTJOalkyTmpZMk5qWTJOalkyZlN4N0luZ2lPamMyTENKNUlqbzRPQzR4TmpZMk5qWTJOalkyTmpZMk5uMHNleUo0SWpvNU5pd2llU0k2T0RndU1UWTJOalkyTmpZMk5qWTJOalo5TEhzaWVDSTZPVFlzSW5raU9qRXhPUzR3T0RNek16TXpNek16TXpNek1YMHNleUo0SWpvek1EY3VPVEUyTmpZMk5qWTJOalkyTnl3aWVTSTZNVEU1TGpBNE16TXpNek16TXpNek16TXhmVjA9IiBkYXRhLWxvb2s9Im5lbyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbikiLz48cGF0aCBkPSJNNzUuMTQ4Mzc2NDY0ODQzNzUsNzMuNDk5OTk5OTk5OTk5OTlMNzYsNzMuNDk5OTk5OTk5OTk5OTlMODguOTI4OTMyMTg4MTM0NTIsNzMuNDk5OTk5OTk5OTk5OTlROTYsNzMuNDk5OTk5OTk5OTk5OTkgOTYsNjYuNDI4OTMyMTg4MTM0NTFMOTYsMzEuNTcxMDY3ODExODY1NDc2UTk2LDI0LjUgMTAzLjA3MTA2NzgxMTg2NTQ4LDI0LjVMMTkxLjgxMjUsMjQuNUw2MDAuMDYyNSwyNC41TDcxMi45OTE0MzIxODgxMzQ1LDI0LjVRNzIwLjA2MjUsMjQuNSA3MjAuMDYyNSwzMS41NzEwNjc4MTE4NjU0NzZMNzIwLjA2MjUsMzUuNTEyMjY1NTIxNDY3ODQ2UTcyMC4wNjI1LDQyLjU4MzMzMzMzMzMzMzMyIDcyNy4xMzM1Njc4MTE4NjU1LDQyLjU4MzMzMzMzMzMzMzMyTDczNi4wNjI1LDQyLjU4MzMzMzMzMzMzMzMyIiBpZD0ibXktc3ZnLUxfbmV3X1BfMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayIgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDAgMCA3MTMuMzQwODIwMzEyNSA0OyBzdHJva2UtZGFzaG9mZnNldDogMDs7IiBkYXRhLWVkZ2U9InRydWUiIGRhdGEtZXQ9ImVkZ2UiIGRhdGEtaWQ9IkxfbmV3X1BfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TnpVdU1UUTRNemMyTkRZME9EUXpOelVzSW5raU9qY3pMalE1T1RrNU9UazVPVGs1T1RrNWZTeDdJbmdpT2pjMkxDSjVJam8zTXk0ME9UazVPVGs1T1RrNU9UazVPWDBzZXlKNElqbzVOaXdpZVNJNk56TXVORGs1T1RrNU9UazVPVGs1T1RsOUxIc2llQ0k2T1RZc0lua2lPakkwTGpWOUxIc2llQ0k2TVRreExqZ3hNalVzSW5raU9qSTBMalY5TEhzaWVDSTZOakF3TGpBMk1qVXNJbmtpT2pJMExqVjlMSHNpZUNJNk56SXdMakEyTWpVc0lua2lPakkwTGpWOUxIc2llQ0k2TnpJd0xqQTJNalVzSW5raU9qUXlMalU0TXpNek16TXpNek16TXpNeWZTeDdJbmdpT2pjME1DNHdOakkxTENKNUlqbzBNaTQxT0RNek16TXpNek16TXpNek1uMWQiIGRhdGEtbG9vaz0ibmVvIiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luKSIvPjxwYXRoIGQ9Ik00NTkuOTE2NjY2NjY2NjY2NywxMTQuNDE2NjY2NjY2NjY2NjRMNDcyLjk5MTQzMjE4ODEzNDUsMTE0LjQxNjY2NjY2NjY2NjY0UTQ4MC4wNjI1LDExNC40MTY2NjY2NjY2NjY2NCA0ODAuMDYyNSwxMDcuMzQ1NTk4ODU0ODAxMTdMNDgwLjA2MjUsOTAuMjM3NzM0NDc4NTMyMTNRNDgwLjA2MjUsODMuMTY2NjY2NjY2NjY2NjYgNDg3LjEzMzU2NzgxMTg2NTUsODMuMTY2NjY2NjY2NjY2NjZMNzEyLjk5MTQzMjE4ODEzNDUsODMuMTY2NjY2NjY2NjY2NjZRNzIwLjA2MjUsODMuMTY2NjY2NjY2NjY2NjYgNzIwLjA2MjUsNzYuMDk1NTk4ODU0ODAxMThMNzIwLjA2MjUsNTguOTg3NzM0NDc4NTMyMTNRNzIwLjA2MjUsNTEuOTE2NjY2NjY2NjY2NjYgNzI3LjEzMzU2NzgxMTg2NTUsNTEuOTE2NjY2NjY2NjY2NjZMNzM2LjA2MjUsNTEuOTE2NjY2NjY2NjY2NjYiIGlkPSJteS1zdmctTF9PX1BfMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayIgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDAgMCAzMjMuOTg5Mjg4MzMwMDc4MSA0OyBzdHJva2UtZGFzaG9mZnNldDogMDs7IiBkYXRhLWVkZ2U9InRydWUiIGRhdGEtZXQ9ImVkZ2UiIGRhdGEtaWQ9IkxfT19QXzAiIGRhdGEtcG9pbnRzPSJXM3NpZUNJNk5EVTVMamt4TmpZMk5qWTJOalkyTmpjc0lua2lPakV4TkM0ME1UWTJOalkyTmpZMk5qWTJOSDBzZXlKNElqbzBPREF1TURZeU5Td2llU0k2TVRFMExqUXhOalkyTmpZMk5qWTJOalkwZlN4N0luZ2lPalE0TUM0d05qSTFMQ0o1SWpvNE15NHhOalkyTmpZMk5qWTJOalkyTm4wc2V5SjRJam8zTWpBdU1EWXlOU3dpZVNJNk9ETXVNVFkyTmpZMk5qWTJOalkyTmpaOUxIc2llQ0k2TnpJd0xqQTJNalVzSW5raU9qVXhMamt4TmpZMk5qWTJOalkyTmpZMmZTeDdJbmdpT2pjME1DNHdOakkxTENKNUlqbzFNUzQ1TVRZMk5qWTJOalkyTmpZMk5uMWQiIGRhdGEtbG9vaz0ibmVvIiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luKSIvPjxwYXRoIGQ9Ik00NTkuOTE2NjY2NjY2NjY2NywxMjMuNzQ5OTk5OTk5OTk5OTlMNDcyLjk5MTQzMjE4ODEzNDUsMTIzLjc0OTk5OTk5OTk5OTk5UTQ4MC4wNjI1LDEyMy43NDk5OTk5OTk5OTk5OSA0ODAuMDYyNSwxMzAuODIxMDY3ODExODY1NDhMNDgwLjA2MjUsMTM0LjI2MjI2NTUyMTQ2Nzg0UTQ4MC4wNjI1LDE0MS4zMzMzMzMzMzMzMzMzMSA0ODcuMTMzNTY3ODExODY1NSwxNDEuMzMzMzMzMzMzMzMzMzFMNjAwLjA2MjUsMTQxLjMzMzMzMzMzMzMzMzMxTDk1MS4xMDE1NjI1LDE0MS4zMzMzMzMzMzMzMzMzMUw5ODMuMDY5NTU3MTg4MTM0NSwxNDEuMzMzMzMzMzMzMzMzMzFROTkwLjE0MDYyNSwxNDEuMzMzMzMzMzMzMzMzMzEgOTkwLjE0MDYyNSwxMzQuMjYyMjY1NTIxNDY3ODRMOTkwLjE0MDYyNSw5Ny4yMzc3MzQ0Nzg1MzIxM1E5OTAuMTQwNjI1LDkwLjE2NjY2NjY2NjY2NjY2IDk5Ny4yMTE2OTI4MTE4NjU1LDkwLjE2NjY2NjY2NjY2NjY2TDEwMDYuMTQwNjI1LDkwLjE2NjY2NjY2NjY2NjY2IiBpZD0ibXktc3ZnLUxfT19YXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgNjAwLjMxNzQ0Mzg0NzY1NjIgNDsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7OyIgZGF0YS1lZGdlPSJ0cnVlIiBkYXRhLWV0PSJlZGdlIiBkYXRhLWlkPSJMX09fWF8wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZORFU1TGpreE5qWTJOalkyTmpZMk5qY3NJbmtpT2pFeU15NDNORGs1T1RrNU9UazVPVGs1T1gwc2V5SjRJam8wT0RBdU1EWXlOU3dpZVNJNk1USXpMamMwT1RrNU9UazVPVGs1T1RrNWZTeDdJbmdpT2pRNE1DNHdOakkxTENKNUlqb3hOREV1TXpNek16TXpNek16TXpNek16RjlMSHNpZUNJNk5qQXdMakEyTWpVc0lua2lPakUwTVM0ek16TXpNek16TXpNek16TXpNWDBzZXlKNElqbzVOVEV1TVRBeE5UWXlOU3dpZVNJNk1UUXhMak16TXpNek16TXpNek16TXpNeGZTeDdJbmdpT2prNU1DNHhOREEyTWpVc0lua2lPakUwTVM0ek16TXpNek16TXpNek16TXpNWDBzZXlKNElqbzVPVEF1TVRRd05qSTFMQ0o1SWpvNU1DNHhOalkyTmpZMk5qWTJOalkyTm4wc2V5SjRJam94TURFd0xqRTBNRFl5TlN3aWVTSTZPVEF1TVRZMk5qWTJOalkyTmpZMk5qWjlYUT09IiBkYXRhLWxvb2s9Im5lbyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbikiLz48cGF0aCBkPSJNODkyLjA2MjUsNDcuMjQ5OTk5OTk5OTk5OTg2TDk4My4wNjk1NTcxODgxMzQ1LDQ3LjI0OTk5OTk5OTk5OTk4NlE5OTAuMTQwNjI1LDQ3LjI0OTk5OTk5OTk5OTk4NiA5OTAuMTQwNjI1LDU0LjMyMTA2NzgxMTg2NTQ2TDk5MC4xNDA2MjUsNzMuNzYyMjY1NTIxNDY3ODRROTkwLjE0MDYyNSw4MC44MzMzMzMzMzMzMzMzMSA5OTcuMjExNjkyODExODY1NSw4MC44MzMzMzMzMzMzMzMzMUwxMDA2LjE0MDYyNSw4MC44MzMzMzMzMzMzMzMzMSIgaWQ9Im15LXN2Zy1MX1BfWF8wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIiBzdHlsZT0ic3Ryb2tlLWRhc2hhcnJheTogMCAwIDEzOC4zMzMyMDYxNzY3NTc4IDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9QX1hfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2T0RreUxqQTJNalVzSW5raU9qUTNMakkwT1RrNU9UazVPVGs1T1RrNE5uMHNleUo0SWpvNU9UQXVNVFF3TmpJMUxDSjVJam8wTnk0eU5EazVPVGs1T1RrNU9UazVPRFo5TEhzaWVDSTZPVGt3TGpFME1EWXlOU3dpZVNJNk9EQXVPRE16TXpNek16TXpNek16TXpGOUxIc2llQ0k2TVRBeE1DNHhOREEyTWpVc0lua2lPamd3TGpnek16TXpNek16TXpNek16TXhmVjA9IiBkYXRhLWxvb2s9Im5lbyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbikiLz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbHMiPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5MS44MTI1LCAxMTguNTgzMzMzMzMzMzMzMzEpIj48ZyBjbGFzcz0ibGFiZWwiIGRhdGEtaWQ9IkxfbmV3X09fMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc1LjgxMjUsIC0yNCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxNTEuNjI1IiBoZWlnaHQ9IjQ4Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBjbGFzcz0ibGFiZWxCa2ciIHN0eWxlPSJkaXNwbGF5OiB0YWJsZS1jZWxsOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDIwMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48cD5TUCByZXBvcnRzIGEgZmF1bHQ8YnIgLz5DTyBhc2tzIHRoZSBTUCB0byBhY3Q8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM4My44NDM3NSwgMjQpIj48ZyBjbGFzcz0ibGFiZWwiIGRhdGEtaWQ9IkxfbmV3X1BfMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc2LjIxODc1LCAtMTIpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTUyLjQzNzUiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIGNsYXNzPSJsYWJlbEJrZyIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlLWNlbGw7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMjAwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjxwPkNPIGFubm91bmNlcyBhIGZhdWx0PC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MDAuMDYyNSwgODIuNjY2NjY2NjY2NjY2NjYpIj48ZyBjbGFzcz0ibGFiZWwiIGRhdGEtaWQ9IkxfT19QXzAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMDAsIC0yNCkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iNDgiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIGNsYXNzPSJsYWJlbEJrZyIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogYnJlYWstc3BhY2VzOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDIwMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAyMDBweDsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjxwPlRoZSByZXNwb25zaWJsZSBwYXJ0eSBzdGFydHMgd29yazwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODE2LjA2MjUsIDE0MC44MzMzMzMzMzMzMzMzMSkiPjxnIGNsYXNzPSJsYWJlbCIgZGF0YS1pZD0iTF9PX1hfMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE5LjAzOTA2MjUsIC0xMikiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIzOC4wNzgxMjUiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIGNsYXNzPSJsYWJlbEJrZyIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlLWNlbGw7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMjAwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjxwPkNsb3NlPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NTEuMTAxNTYyNSwgNDYuNzQ5OTk5OTk5OTk5OTg2KSI+PGcgY2xhc3M9ImxhYmVsIiBkYXRhLWlkPSJMX1BfWF8wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTkuMDM5MDYyNSwgLTEyKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjM4LjA3ODEyNSIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgY2xhc3M9ImxhYmVsQmtnIiBzdHlsZT0iZGlzcGxheTogdGFibGUtY2VsbDsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAyMDBweDsgdGV4dC1hbGlnbjogY2VudGVyOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PHA+Q2xvc2U8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZXMiPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LW5ldy0wIiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQsIDgwLjgzMzMzMzMzMzMzMzMxKSI+PGNpcmNsZSBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiByPSIzMiIgY3g9IjAiIGN5PSIwIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIwIiBoZWlnaHQ9IjAiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiB0YWJsZS1jZWxsOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtTy0xIiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzgzLjkxNjY2NjY2NjY2NjcsIDExOS4wODMzMzMzMzMzMzMzMSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTI0IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjQ4Ii8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0xMikiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjI0Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+T1BFTjwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtUC0zIiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODE2LjA2MjUsIDQ3LjI0OTk5OTk5OTk5OTk4NikiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTI0IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjQ4Ii8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0xMikiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjI0Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+SU5fUFJPR1JFU1M8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LVgtNyIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwODYuMTQwNjI1LCA4NS40OTk5OTk5OTk5OTk5OSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTI0IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjQ4Ii8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0xMikiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjI0Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+Q0xPU0VEPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PC9nPjwvZz48ZGVmcz48ZmlsdGVyIGlkPSJteS1zdmctZHJvcC1zaGFkb3ciIGhlaWdodD0iMTMwJSIgd2lkdGg9IjEzMCUiPjxmZURyb3BTaGFkb3cgZHg9IjQiIGR5PSI0IiBzdGREZXZpYXRpb249IjAiIGZsb29kLW9wYWNpdHk9IjAuMDYiIGZsb29kLWNvbG9yPSIjMDAwMDAwIi8+PC9maWx0ZXI+PC9kZWZzPjxkZWZzPjxmaWx0ZXIgaWQ9Im15LXN2Zy1kcm9wLXNoYWRvdy1zbWFsbCIgaGVpZ2h0PSIxNTAlIiB3aWR0aD0iMTUwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMiIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMCIgZmxvb2Qtb3BhY2l0eT0iMC4wNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiLz48L2ZpbHRlcj48L2RlZnM+PC9zdmc+" alt="diagram" /></p>
+<p>A new ticket starts in one of three ways:</p>
+<table>
+<thead>
+<tr>
+<th>Opened by</th>
+<th><code>status</code></th>
+<th><code>responsible</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SP, reporting a fault</td>
+<td><code>OPEN</code></td>
+<td><code>CO</code></td>
+</tr>
+<tr>
+<td>CO, asking the SP to act</td>
+<td><code>OPEN</code></td>
+<td><code>SP</code></td>
+</tr>
+<tr>
+<td>CO, announcing a fault it is working on</td>
+<td><code>IN_PROGRESS</code></td>
+<td><code>CO</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The responsible party does the work. The opener decides when
+the ticket ends.</strong> While the ticket is open or in progress, a
+PATCH can do the following:</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>responsible</code> to the other party</td>
+<td>Hand-over. Either party can do it. <code>status</code> stays.</td>
+</tr>
+<tr>
+<td><code>responsible</code> to the writer</td>
+<td>Take-back. Either party can do it.</td>
+</tr>
+<tr>
+<td><code>OPEN</code> to <code>IN_PROGRESS</code></td>
+<td>Only the responsible party. The writer must be
+<code>responsible</code> after the write.</td>
+</tr>
+<tr>
+<td>Take the ticket and start work</td>
+<td>One PATCH is valid.</td>
+</tr>
+<tr>
+<td>Start work and hand over</td>
+<td><code>409 TICKET_STATUS</code></td>
+</tr>
+<tr>
+<td><code>status</code> backward</td>
+<td>Not possible. <code>status</code> only moves forward.</td>
+</tr>
+<tr>
+<td><code>CLOSED</code> by the opener</td>
+<td>At any time.</td>
+</tr>
+<tr>
+<td><code>CLOSED</code> by the other party</td>
+<td>Only after the opener has been responsible for 72 elapsed hours
+without writing. A comment from the opener restarts the 72 hours.</td>
+</tr>
+<tr>
+<td><code>CLOSED</code> with a change to <code>responsible</code></td>
+<td><code>409 TICKET_STATUS</code>. Closing keeps
+<code>responsible</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The opener is the <code>party</code> of the first history entry. A
+recurring fault is a new ticket.</p>
+<h2 id="operations">Operations</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Status</th>
+<th><code>reason</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The ticket does not exist or belongs to another SP</td>
+<td>404</td>
+<td><code>ONAPI_RESOURCE_NOT_FOUND</code></td>
+</tr>
+<tr>
+<td>A subject names an access the SP cannot see</td>
+<td>400</td>
+<td><code>ACCESS_NOT_FOUND</code></td>
+</tr>
+<tr>
+<td>A subject names a subscription that is unknown, purged, belongs to
+another SP or belongs to another access</td>
+<td>400</td>
+<td><code>SUBSCRIPTION_NOT_FOUND</code></td>
+</tr>
+<tr>
+<td>The ticket is closed</td>
+<td>409</td>
+<td><code>TICKET_CLOSED</code></td>
+</tr>
+<tr>
+<td>The SP may not set this status now, including starting work while
+handing over or changing <code>responsible</code> while closing</td>
+<td>409</td>
+<td><code>TICKET_STATUS</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ticket-stream">GET /tickets</h3>
+
+<p>The <a href="../common/streams.html">stream</a> holds the SP&#39;s
+tickets, including closed ones, keyed by <code>ticketId</code>.</p>
+<!-- onapi:streamTicket page -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/tickets&#39;">
+
+<pre class="http"><code>GET /onapi/3/tickets HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 1522
+
+{&quot;position&quot;:&quot;c-01&quot;,&quot;etag&quot;:&quot;t3&quot;,&quot;value&quot;:{&quot;ticketId&quot;:&quot;TT00000123456&quot;,&quot;spTicketId&quot;:&quot;CASE-000123456&quot;,&quot;heading&quot;:&quot;No link after thunderstorm&quot;,&quot;description&quot;:&quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,&quot;problemType&quot;:&quot;NO_LINK&quot;,&quot;subjects&quot;:[{&quot;accessId&quot;:&quot;51000000123456&quot;,&quot;spReference&quot;:&quot;Order-00123456&quot;,&quot;subscriptionIds&quot;:[&quot;O00000123456&quot;],&quot;macAddresses&quot;:[&quot;AB:CD:EF:12:34:56&quot;],&quot;ipAddresses&quot;:[]}],&quot;status&quot;:&quot;IN_PROGRESS&quot;,&quot;responsible&quot;:&quot;SP&quot;,&quot;history&quot;:[{&quot;createdAt&quot;:&quot;2026-08-20T14:09:23+02:00&quot;,&quot;party&quot;:&quot;SP&quot;,&quot;createdBy&quot;:&quot;anna.andersson@sp.example&quot;,&quot;replyTo&quot;:&quot;support@sp.example&quot;,&quot;changed&quot;:{&quot;spTicketId&quot;:&quot;CASE-000123456&quot;,&quot;heading&quot;:&quot;No link after thunderstorm&quot;,&quot;description&quot;:&quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,&quot;problemType&quot;:&quot;NO_LINK&quot;,&quot;subjects&quot;:[{&quot;accessId&quot;:&quot;51000000123456&quot;,&quot;spReference&quot;:&quot;Order-00123456&quot;,&quot;subscriptionIds&quot;:[&quot;O00000123456&quot;],&quot;macAddresses&quot;:[&quot;AB:CD:EF:12:34:56&quot;],&quot;ipAddresses&quot;:[]}],&quot;status&quot;:&quot;OPEN&quot;,&quot;responsible&quot;:&quot;CO&quot;}},{&quot;createdAt&quot;:&quot;2026-08-20T14:31:02+02:00&quot;,&quot;party&quot;:&quot;CO&quot;,&quot;createdBy&quot;:&quot;kalle.karlsson@co.example&quot;,&quot;replyTo&quot;:&quot;noc@co.example&quot;,&quot;changed&quot;:{&quot;status&quot;:&quot;IN_PROGRESS&quot;}},{&quot;createdAt&quot;:&quot;2026-08-21T12:01:52+02:00&quot;,&quot;party&quot;:&quot;CO&quot;,&quot;createdBy&quot;:&quot;kalle.karlsson@co.example&quot;,&quot;replyTo&quot;:&quot;noc@co.example&quot;,&quot;message&quot;:&quot;The port has been replaced. Please ask the customer to try again.&quot;,&quot;changed&quot;:{&quot;responsible&quot;:&quot;SP&quot;}}]}}
+{&quot;position&quot;:&quot;c-01&quot;,&quot;upToDate&quot;:true}</code></pre>
+<!-- /onapi -->
+
+<h3 id="single-ticket">GET /tickets/{ticketId}</h3>
+
+<!-- onapi:getTicket example -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/tickets/TT00000123456&#39;">
+
+<pre class="http"><code>GET /onapi/3/tickets/TT00000123456 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+ETag: &quot;t3&quot;
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 1996
+
+{
+  &quot;ticketId&quot;: &quot;TT00000123456&quot;,
+  &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+  &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+  &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+  &quot;problemType&quot;: &quot;NO_LINK&quot;,
+  &quot;subjects&quot;: [
+    {
+      &quot;accessId&quot;: &quot;51000000123456&quot;,
+      &quot;spReference&quot;: &quot;Order-00123456&quot;,
+      &quot;subscriptionIds&quot;: [
+        &quot;O00000123456&quot;
+      ],
+      &quot;macAddresses&quot;: [
+        &quot;AB:CD:EF:12:34:56&quot;
+      ],
+      &quot;ipAddresses&quot;: []
+    }
+  ],
+  &quot;status&quot;: &quot;IN_PROGRESS&quot;,
+  &quot;responsible&quot;: &quot;SP&quot;,
+  &quot;history&quot;: [
+    {
+      &quot;createdAt&quot;: &quot;2026-08-20T14:09:23+02:00&quot;,
+      &quot;party&quot;: &quot;SP&quot;,
+      &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+      &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+      &quot;changed&quot;: {
+        &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+        &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+        &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+        &quot;problemType&quot;: &quot;NO_LINK&quot;,
+        &quot;subjects&quot;: [
+          {
+            &quot;accessId&quot;: &quot;51000000123456&quot;,
+            &quot;spReference&quot;: &quot;Order-00123456&quot;,
+            &quot;subscriptionIds&quot;: [
+              &quot;O00000123456&quot;
+            ],
+            &quot;macAddresses&quot;: [
+              &quot;AB:CD:EF:12:34:56&quot;
+            ],
+            &quot;ipAddresses&quot;: []
+          }
+        ],
+        &quot;status&quot;: &quot;OPEN&quot;,
+        &quot;responsible&quot;: &quot;CO&quot;
+      }
+    },
+    {
+      &quot;createdAt&quot;: &quot;2026-08-20T14:31:02+02:00&quot;,
+      &quot;party&quot;: &quot;CO&quot;,
+      &quot;createdBy&quot;: &quot;kalle.karlsson@co.example&quot;,
+      &quot;replyTo&quot;: &quot;noc@co.example&quot;,
+      &quot;changed&quot;: {
+        &quot;status&quot;: &quot;IN_PROGRESS&quot;
+      }
+    },
+    {
+      &quot;createdAt&quot;: &quot;2026-08-21T12:01:52+02:00&quot;,
+      &quot;party&quot;: &quot;CO&quot;,
+      &quot;createdBy&quot;: &quot;kalle.karlsson@co.example&quot;,
+      &quot;replyTo&quot;: &quot;noc@co.example&quot;,
+      &quot;message&quot;: &quot;The port has been replaced. Please ask the customer to try again.&quot;,
+      &quot;changed&quot;: {
+        &quot;responsible&quot;: &quot;SP&quot;
+      }
+    }
+  ]
+}</code></pre>
+<!-- /onapi -->
+
+<p>A <a href="../common/caching.html#checking-for-changes">conditional
+GET</a> can check a stored business record. An HTTP cache must still not
+store the ticket.</p>
+<!-- onapi:getTicket unchanged -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; --header &#39;If-None-Match: W/&quot;t3&quot;&#39; &#39;https://co.example/onapi/3/tickets/TT00000123456&#39;">
+
+<pre class="http"><code>GET /onapi/3/tickets/TT00000123456 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-None-Match: W/&quot;t3&quot;</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 304 Not Modified
+Cache-Control: no-store
+ETag: &quot;t3&quot;</code></pre>
+<!-- /onapi -->
+
+<h3 id="open">POST /tickets</h3>
+
+<p>The SP opens a ticket. A retry follows the <a href="../common/mutations.html#post-retries">POST retry rules</a>. The
+body holds <code>heading</code>, <code>description</code>,
+<code>problemType</code>, <code>subjects</code>, <code>createdBy</code>
+and <code>replyTo</code>, and optionally <code>spTicketId</code>. See <a href="#fields">Fields</a>.</p>
+<!-- onapi:createTicket example -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;ticket-1&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+  &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+  &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+  &quot;problemType&quot;: &quot;NO_LINK&quot;,
+  &quot;subjects&quot;: [
+    {
+      &quot;accessId&quot;: &quot;51000000123456&quot;,
+      &quot;spReference&quot;: &quot;Order-00123456&quot;,
+      &quot;subscriptionIds&quot;: [
+        &quot;O00000123456&quot;
+      ],
+      &quot;macAddresses&quot;: [
+        &quot;AB:CD:EF:12:34:56&quot;
+      ],
+      &quot;ipAddresses&quot;: []
+    }
+  ],
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;
+}&#39; &#39;https://co.example/onapi/3/tickets&#39;">
+
+<pre class="http"><code>POST /onapi/3/tickets HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;ticket-1&quot;
+Content-Type: application/json
+Content-Length: 587
+
+{
+  &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+  &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+  &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+  &quot;problemType&quot;: &quot;NO_LINK&quot;,
+  &quot;subjects&quot;: [
+    {
+      &quot;accessId&quot;: &quot;51000000123456&quot;,
+      &quot;spReference&quot;: &quot;Order-00123456&quot;,
+      &quot;subscriptionIds&quot;: [
+        &quot;O00000123456&quot;
+      ],
+      &quot;macAddresses&quot;: [
+        &quot;AB:CD:EF:12:34:56&quot;
+      ],
+      &quot;ipAddresses&quot;: []
+    }
+  ],
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 201 Created
+ETag: &quot;t1&quot;
+Cache-Control: no-store
+Location: /onapi/3/tickets/TT00000123456
+Content-Type: application/json
+Content-Length: 1459
+
+{
+  &quot;ticketId&quot;: &quot;TT00000123456&quot;,
+  &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+  &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+  &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+  &quot;problemType&quot;: &quot;NO_LINK&quot;,
+  &quot;subjects&quot;: [
+    {
+      &quot;accessId&quot;: &quot;51000000123456&quot;,
+      &quot;spReference&quot;: &quot;Order-00123456&quot;,
+      &quot;subscriptionIds&quot;: [
+        &quot;O00000123456&quot;
+      ],
+      &quot;macAddresses&quot;: [
+        &quot;AB:CD:EF:12:34:56&quot;
+      ],
+      &quot;ipAddresses&quot;: []
+    }
+  ],
+  &quot;status&quot;: &quot;OPEN&quot;,
+  &quot;responsible&quot;: &quot;CO&quot;,
+  &quot;history&quot;: [
+    {
+      &quot;createdAt&quot;: &quot;2026-08-20T14:09:23+02:00&quot;,
+      &quot;party&quot;: &quot;SP&quot;,
+      &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+      &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+      &quot;changed&quot;: {
+        &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+        &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+        &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+        &quot;problemType&quot;: &quot;NO_LINK&quot;,
+        &quot;subjects&quot;: [
+          {
+            &quot;accessId&quot;: &quot;51000000123456&quot;,
+            &quot;spReference&quot;: &quot;Order-00123456&quot;,
+            &quot;subscriptionIds&quot;: [
+              &quot;O00000123456&quot;
+            ],
+            &quot;macAddresses&quot;: [
+              &quot;AB:CD:EF:12:34:56&quot;
+            ],
+            &quot;ipAddresses&quot;: []
+          }
+        ],
+        &quot;status&quot;: &quot;OPEN&quot;,
+        &quot;responsible&quot;: &quot;CO&quot;
+      }
+    }
+  ]
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="comment">POST /tickets/{ticketId}/comments</h3>
+
+<p>The SP adds a comment to a ticket that is <code>OPEN</code> or
+<code>IN_PROGRESS</code>. A retry follows the <a href="../common/mutations.html#post-retries">POST retry rules</a>. The
+body holds <code>message</code>, <code>createdBy</code> and
+<code>replyTo</code>. The SP sends no <code>If-Match</code>. Replaying a
+successful comment after closure returns the closed ticket without
+adding another history entry or restarting the closing clock.</p>
+<!-- onapi:commentTicket example -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Idempotency-Key: &quot;comment-1&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+  &quot;message&quot;: &quot;The customer is back on Monday. We will confirm then.&quot;
+}&#39; &#39;https://co.example/onapi/3/tickets/TT00000123456/comments&#39;">
+
+<pre class="http"><code>POST /onapi/3/tickets/TT00000123456/comments HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Idempotency-Key: &quot;comment-1&quot;
+Content-Type: application/json
+Content-Length: 151
+
+{
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+  &quot;message&quot;: &quot;The customer is back on Monday. We will confirm then.&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Content-Location: /onapi/3/tickets/TT00000123456
+ETag: &quot;t4&quot;
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 2238
+
+{
+  &quot;ticketId&quot;: &quot;TT00000123456&quot;,
+  &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+  &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+  &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+  &quot;problemType&quot;: &quot;NO_LINK&quot;,
+  &quot;subjects&quot;: [
+    {
+      &quot;accessId&quot;: &quot;51000000123456&quot;,
+      &quot;spReference&quot;: &quot;Order-00123456&quot;,
+      &quot;subscriptionIds&quot;: [
+        &quot;O00000123456&quot;
+      ],
+      &quot;macAddresses&quot;: [
+        &quot;AB:CD:EF:12:34:56&quot;
+      ],
+      &quot;ipAddresses&quot;: []
+    }
+  ],
+  &quot;status&quot;: &quot;IN_PROGRESS&quot;,
+  &quot;responsible&quot;: &quot;SP&quot;,
+  &quot;history&quot;: [
+    {
+      &quot;createdAt&quot;: &quot;2026-08-20T14:09:23+02:00&quot;,
+      &quot;party&quot;: &quot;SP&quot;,
+      &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+      &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+      &quot;changed&quot;: {
+        &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+        &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+        &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+        &quot;problemType&quot;: &quot;NO_LINK&quot;,
+        &quot;subjects&quot;: [
+          {
+            &quot;accessId&quot;: &quot;51000000123456&quot;,
+            &quot;spReference&quot;: &quot;Order-00123456&quot;,
+            &quot;subscriptionIds&quot;: [
+              &quot;O00000123456&quot;
+            ],
+            &quot;macAddresses&quot;: [
+              &quot;AB:CD:EF:12:34:56&quot;
+            ],
+            &quot;ipAddresses&quot;: []
+          }
+        ],
+        &quot;status&quot;: &quot;OPEN&quot;,
+        &quot;responsible&quot;: &quot;CO&quot;
+      }
+    },
+    {
+      &quot;createdAt&quot;: &quot;2026-08-20T14:31:02+02:00&quot;,
+      &quot;party&quot;: &quot;CO&quot;,
+      &quot;createdBy&quot;: &quot;kalle.karlsson@co.example&quot;,
+      &quot;replyTo&quot;: &quot;noc@co.example&quot;,
+      &quot;changed&quot;: {
+        &quot;status&quot;: &quot;IN_PROGRESS&quot;
+      }
+    },
+    {
+      &quot;createdAt&quot;: &quot;2026-08-21T12:01:52+02:00&quot;,
+      &quot;party&quot;: &quot;CO&quot;,
+      &quot;createdBy&quot;: &quot;kalle.karlsson@co.example&quot;,
+      &quot;replyTo&quot;: &quot;noc@co.example&quot;,
+      &quot;message&quot;: &quot;The port has been replaced. Please ask the customer to try again.&quot;,
+      &quot;changed&quot;: {
+        &quot;responsible&quot;: &quot;SP&quot;
+      }
+    },
+    {
+      &quot;createdAt&quot;: &quot;2026-08-21T16:40:11+02:00&quot;,
+      &quot;party&quot;: &quot;SP&quot;,
+      &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+      &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+      &quot;message&quot;: &quot;The customer is back on Monday. We will confirm then.&quot;
+    }
+  ]
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="change">PATCH /tickets/{ticketId}</h3>
+
+<p>The SP sends <code>application/json</code>, not JSON Merge Patch. The
+SP changes any of <code>heading</code>, <code>description</code>,
+<code>problemType</code>, <code>subjects</code>,
+<code>spTicketId</code>, <code>status</code> and
+<code>responsible</code>, adds a <code>message</code>, or both. The SP
+sends only the fields to change, with the current tag of the ticket in
+<a href="../common/mutations.html#preventing-lost-updates"><code>If-Match</code></a>.
+The CO records a <code>message</code> in the same history entry as any
+field changes. If no fields changed, the CO records it as a comment-only
+entry, which still updates the tag. <code>createdBy</code> and
+<code>replyTo</code> are required. A <code>CLOSED</code> ticket rejects
+every PATCH with <code>409 TICKET_CLOSED</code>, even if nothing would
+change.</p>
+<!-- onapi:updateTicket example -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;PATCH&#39; --header &#39;If-Match: &quot;t4&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;status&quot;: &quot;CLOSED&quot;,
+  &quot;message&quot;: &quot;The customer confirms that the service works.&quot;,
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;
+}&#39; &#39;https://co.example/onapi/3/tickets/TT00000123456&#39;">
+
+<pre class="http"><code>PATCH /onapi/3/tickets/TT00000123456 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-Match: &quot;t4&quot;
+Content-Type: application/json
+Content-Length: 165
+
+{
+  &quot;status&quot;: &quot;CLOSED&quot;,
+  &quot;message&quot;: &quot;The customer confirms that the service works.&quot;,
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+ETag: &quot;t5&quot;
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 2522
+
+{
+  &quot;ticketId&quot;: &quot;TT00000123456&quot;,
+  &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+  &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+  &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+  &quot;problemType&quot;: &quot;NO_LINK&quot;,
+  &quot;subjects&quot;: [
+    {
+      &quot;accessId&quot;: &quot;51000000123456&quot;,
+      &quot;spReference&quot;: &quot;Order-00123456&quot;,
+      &quot;subscriptionIds&quot;: [
+        &quot;O00000123456&quot;
+      ],
+      &quot;macAddresses&quot;: [
+        &quot;AB:CD:EF:12:34:56&quot;
+      ],
+      &quot;ipAddresses&quot;: []
+    }
+  ],
+  &quot;status&quot;: &quot;CLOSED&quot;,
+  &quot;responsible&quot;: &quot;SP&quot;,
+  &quot;history&quot;: [
+    {
+      &quot;createdAt&quot;: &quot;2026-08-20T14:09:23+02:00&quot;,
+      &quot;party&quot;: &quot;SP&quot;,
+      &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+      &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+      &quot;changed&quot;: {
+        &quot;spTicketId&quot;: &quot;CASE-000123456&quot;,
+        &quot;heading&quot;: &quot;No link after thunderstorm&quot;,
+        &quot;description&quot;: &quot;The customer has had no link since last night.\n\n- The router has been restarted.\n- The cable to the outlet has been replaced.&quot;,
+        &quot;problemType&quot;: &quot;NO_LINK&quot;,
+        &quot;subjects&quot;: [
+          {
+            &quot;accessId&quot;: &quot;51000000123456&quot;,
+            &quot;spReference&quot;: &quot;Order-00123456&quot;,
+            &quot;subscriptionIds&quot;: [
+              &quot;O00000123456&quot;
+            ],
+            &quot;macAddresses&quot;: [
+              &quot;AB:CD:EF:12:34:56&quot;
+            ],
+            &quot;ipAddresses&quot;: []
+          }
+        ],
+        &quot;status&quot;: &quot;OPEN&quot;,
+        &quot;responsible&quot;: &quot;CO&quot;
+      }
+    },
+    {
+      &quot;createdAt&quot;: &quot;2026-08-20T14:31:02+02:00&quot;,
+      &quot;party&quot;: &quot;CO&quot;,
+      &quot;createdBy&quot;: &quot;kalle.karlsson@co.example&quot;,
+      &quot;replyTo&quot;: &quot;noc@co.example&quot;,
+      &quot;changed&quot;: {
+        &quot;status&quot;: &quot;IN_PROGRESS&quot;
+      }
+    },
+    {
+      &quot;createdAt&quot;: &quot;2026-08-21T12:01:52+02:00&quot;,
+      &quot;party&quot;: &quot;CO&quot;,
+      &quot;createdBy&quot;: &quot;kalle.karlsson@co.example&quot;,
+      &quot;replyTo&quot;: &quot;noc@co.example&quot;,
+      &quot;message&quot;: &quot;The port has been replaced. Please ask the customer to try again.&quot;,
+      &quot;changed&quot;: {
+        &quot;responsible&quot;: &quot;SP&quot;
+      }
+    },
+    {
+      &quot;createdAt&quot;: &quot;2026-08-21T16:40:11+02:00&quot;,
+      &quot;party&quot;: &quot;SP&quot;,
+      &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+      &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+      &quot;message&quot;: &quot;The customer is back on Monday. We will confirm then.&quot;
+    },
+    {
+      &quot;createdAt&quot;: &quot;2026-08-24T09:12:40+02:00&quot;,
+      &quot;party&quot;: &quot;SP&quot;,
+      &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+      &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+      &quot;message&quot;: &quot;The customer confirms that the service works.&quot;,
+      &quot;changed&quot;: {
+        &quot;status&quot;: &quot;CLOSED&quot;
+      }
+    }
+  ]
+}</code></pre>
+<!-- /onapi -->
+
+<p>Alternatively, suppose the ticket is still open at revision
+<code>t4</code> after the comment. Closing with the older tag
+<code>t3</code> gives 412. After closure, the same request gives
+<code>409 TICKET_CLOSED</code> <a href="../common/mutations.html#preventing-lost-updates">before the tag
+check</a>:</p>
+<!-- onapi:updateTicket stale -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;PATCH&#39; --header &#39;If-Match: &quot;t3&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;status&quot;: &quot;CLOSED&quot;,
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;
+}&#39; &#39;https://co.example/onapi/3/tickets/TT00000123456&#39;">
+
+<pre class="http"><code>PATCH /onapi/3/tickets/TT00000123456 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-Match: &quot;t3&quot;
+Content-Type: application/json
+Content-Length: 103
+
+{
+  &quot;status&quot;: &quot;CLOSED&quot;,
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 412 Precondition Failed
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 55
+
+{
+  &quot;cause&quot;: &quot;The ticket has changed. Read it again.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h2 id="rules">Rules</h2>
+<ul>
+<li>The SP names every affected access in <code>subjects</code>, each
+once. There is no maximum count. A PATCH that supplies
+<code>subjects</code> replaces the whole list.</li>
+<li>The SP sets <code>spTicketId</code> with PATCH on a ticket the CO
+opened.</li>
+<li>On every write, the SP sends the individual&#39;s address in
+<code>createdBy</code> and the team&#39;s function mailbox in
+<code>replyTo</code>.</li>
+<li>The CO assigns <code>ticketId</code> and never reuses it.</li>
+<li>The CO records each change or comment as one history entry, in
+order, with <code>party</code>, <code>createdAt</code>,
+<code>createdBy</code> and <code>replyTo</code>. It records writes made
+in its own system the same way. The first entry holds every initial
+mutable field in <code>changed</code>. Later entries record only the
+fields that changed. The CO omits <code>changed</code> when no field
+changed. A replay of these replacements in array order must reproduce
+the current fields.</li>
+<li>The CO gives the ticket a new tag on every history entry, and
+publishes it in the stream.</li>
+<li>The CO leaves <code>spTicketId</code> to the SP. It changes the
+other fields as the SP can.</li>
+<li>The CO validates <code>subjects</code> when a POST or PATCH supplies
+it. A PATCH without <code>subjects</code> keeps the stored list even if
+an access or subscription has since left the SP&#39;s view.</li>
+<li>When a fault affects several SPs, the CO opens one ticket per SP. A
+ticket holds one SP&#39;s accesses and subscriptions.</li>
+<li>The CO measures the 72 hours from the later of two moments: when the
+opener last became responsible, and the opener&#39;s last history entry. A
+<a href="../common/mutations.html#preventing-lost-updates">no-op</a>
+adds no entry and does not restart the wait.</li>
+</ul>
+<h3 id="pasting-addresses">Pasting addresses</h3>
+<p>Applications should accept valid IPv6 spellings and common MAC
+formats that an agent pastes. The CO accepts valid IPv6 spellings. The
+SP formats MAC addresses before it sends them. For example:</p>
+<table>
+<thead>
+<tr>
+<th>Pasted value</th>
+<th>Example request value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2001:0DB8:0:0:0:0:0:1</code></td>
+<td><code>2001:db8::1</code></td>
+</tr>
+<tr>
+<td><code>::FFFF:C000:0201</code></td>
+<td><code>::ffff:192.0.2.1</code></td>
+</tr>
+<tr>
+<td><code>aa-bb-cc-dd-ee-ff</code> or <code>aabb.ccdd.eeff</code></td>
+<td><code>AA:BB:CC:DD:EE:FF</code></td>
+</tr>
+</tbody>
+</table>
+<p>If parsing fails, the application asks the agent for a correction.
+The SP keeps the same request body on retries.</p>
+<h2 id="fields">Fields</h2>
+<p>The CO accepts equivalent <a href="../common/dataformats.html#ipaddress">IPv6 spellings</a> on POST
+and PATCH. It returns canonical addresses, including in history and
+streams. A spelling change alone does not change the request on retry,
+add a history entry or change the ETag. Invalid IP addresses and
+noncanonical <a href="../common/dataformats.html#macaddress">MAC
+addresses</a> give <code>400 VALIDATION_ERROR</code>.</p>
+<p>Every operation returns this ticket, and the stream carries it.
+<code>createdBy</code>, <code>replyTo</code> and <code>message</code> in
+a request become those of the new history entry.</p>
+<!-- onapi:fields Ticket -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ticketId</code></td>
+<td><a href="../common/dataformats.html#ticketid">TicketId</a></td>
+<td>Always set</td>
+<td>CO-assigned ticket ID</td>
+</tr>
+<tr>
+<td><code>spTicketId</code></td>
+<td><a href="../common/dataformats.html#spticketid">SpTicketId</a></td>
+<td>Omitted when not applicable</td>
+<td>The SP&#39;s own case number. Only the SP sets it.</td>
+</tr>
+<tr>
+<td><code>heading</code></td>
+<td><a href="../common/dataformats.html#ticketheading">TicketHeading</a></td>
+<td>Always set</td>
+<td>One-line summary</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><a href="../common/dataformats.html#tickettext">TicketText</a></td>
+<td>Always set</td>
+<td>What is wrong and what has been tried, as Markdown</td>
+</tr>
+<tr>
+<td><code>problemType</code></td>
+<td><a href="../common/dataformats.html#problemtype">ProblemType</a></td>
+<td>Always set</td>
+<td>Kind of fault</td>
+</tr>
+<tr>
+<td><code>subjects</code></td>
+<td><a href="../common/dataformats.html#subject">Subject</a>[]</td>
+<td>Always set</td>
+<td>The affected accesses, each once.</td>
+</tr>
+<tr>
+<td><code>subjects.accessId</code></td>
+<td><a href="../common/dataformats.html#accessid">AccessId</a></td>
+<td>Always set</td>
+<td>The affected access</td>
+</tr>
+<tr>
+<td><code>subjects.spReference</code></td>
+<td><a href="../common/dataformats.html#spreference">SpReference</a></td>
+<td>Omitted when not applicable</td>
+<td>The SP&#39;s reference for the customer on this access, as on its
+orders</td>
+</tr>
+<tr>
+<td><code>subjects.subscriptionIds</code></td>
+<td><a href="../common/dataformats.html#subscriptionid">SubscriptionId</a>[]</td>
+<td>Always set</td>
+<td>Affected subscriptions on this access. Empty for a fault on the
+access itself.</td>
+</tr>
+<tr>
+<td><code>subjects.macAddresses</code></td>
+<td><a href="../common/dataformats.html#macaddress">MacAddress</a>[]</td>
+<td>Always set</td>
+<td>Customer devices seen on this access. Empty if unknown.</td>
+</tr>
+<tr>
+<td><code>subjects.ipAddresses</code></td>
+<td><a href="../common/dataformats.html#ipaddress">IpAddress</a>[]</td>
+<td>Always set</td>
+<td>Customer addresses on this access. Empty if unknown.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><a href="../common/dataformats.html#ticketstatus">TicketStatus</a></td>
+<td>Always set</td>
+<td>How far the work has come.</td>
+</tr>
+<tr>
+<td><code>responsible</code></td>
+<td><a href="../common/dataformats.html#party">Party</a></td>
+<td>Always set</td>
+<td>The party that must act next</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td><a href="../common/dataformats.html#historyentry">HistoryEntry</a>[]</td>
+<td>Always set</td>
+<td>Every write in order, oldest first. The first entry opens the
+ticket.</td>
+</tr>
+<tr>
+<td><code>history.createdAt</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>When the CO recorded the write</td>
+</tr>
+<tr>
+<td><code>history.party</code></td>
+<td><a href="../common/dataformats.html#party">Party</a></td>
+<td>Always set</td>
+<td>Which party wrote</td>
+</tr>
+<tr>
+<td><code>history.createdBy</code></td>
+<td><a href="../common/dataformats.html#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The individual who wrote, for auditing.</td>
+</tr>
+<tr>
+<td><code>history.replyTo</code></td>
+<td><a href="../common/dataformats.html#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The function mailbox that handles the ticket.</td>
+</tr>
+<tr>
+<td><code>history.message</code></td>
+<td><a href="../common/dataformats.html#tickettext">TicketText</a></td>
+<td>Omitted when not applicable</td>
+<td>Comment, as Markdown</td>
+</tr>
+<tr>
+<td><code>history.changed</code></td>
+<td><a href="../common/dataformats.html#ticketchange">TicketChange</a></td>
+<td>Omitted when not applicable</td>
+<td>Fields set by this write, with their new values. The first entry
+holds every initial mutable field.</td>
+</tr>
+<tr>
+<td><code>history.changed.spTicketId</code></td>
+<td><a href="../common/dataformats.html#spticketid">SpTicketId</a></td>
+<td>Omitted when not applicable</td>
+<td>The SP&#39;s own case number. Only the SP sets it.</td>
+</tr>
+<tr>
+<td><code>history.changed.heading</code></td>
+<td><a href="../common/dataformats.html#ticketheading">TicketHeading</a></td>
+<td>Omitted when not applicable</td>
+<td>One-line summary</td>
+</tr>
+<tr>
+<td><code>history.changed.description</code></td>
+<td><a href="../common/dataformats.html#tickettext">TicketText</a></td>
+<td>Omitted when not applicable</td>
+<td>What is wrong and what has been tried, as Markdown</td>
+</tr>
+<tr>
+<td><code>history.changed.problemType</code></td>
+<td><a href="../common/dataformats.html#problemtype">ProblemType</a></td>
+<td>Omitted when not applicable</td>
+<td>Kind of fault</td>
+</tr>
+<tr>
+<td><code>history.changed.subjects</code></td>
+<td><a href="../common/dataformats.html#subject">Subject</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>The affected accesses, each once.</td>
+</tr>
+<tr>
+<td><code>history.changed.status</code></td>
+<td><a href="../common/dataformats.html#ticketstatus">TicketStatus</a></td>
+<td>Omitted when not applicable</td>
+<td>New status</td>
+</tr>
+<tr>
+<td><code>history.changed.responsible</code></td>
+<td><a href="../common/dataformats.html#party">Party</a></td>
+<td>Omitted when not applicable</td>
+<td>New responsible party</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+</body>
+</html>

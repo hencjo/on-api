@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Caching and conditional requests · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="caching-and-conditional-requests">Caching and conditional
+requests</h1>
+<p>A service provider (SP) can check an order without downloading it
+again and edit it without overwriting a later decision. The SP keeps the
+order and its version tag together. The same tag answers two questions:
+“Has this changed?” on a read and “Am I still editing the version I
+saw?” on a write.</p>
+<h2 id="keeping-a-local-copy">Keeping a local copy</h2>
+<p>The <a href="#cache-policy">cache policy</a> covers HTTP caches,
+which save a response to serve another request. The SP&#39;s own database is
+separate: the SP can store orders from a <a href="streams.html">stream</a> and search them locally.</p>
+<h2 id="checking-for-changes">Checking for changes</h2>
+<p>The SP saves the <code>ETag</code> from an individual GET with the
+representation, scoped to the communication operator (CO), caller and
+URI. To check that copy, the SP sends the tag, including quotes, in
+<code>If-None-Match</code>. For a full read it omits the header.</p>
+<ul>
+<li><strong>Changed:</strong> the CO returns 200 with the full object
+and its current tag. The SP replaces both together.</li>
+<li><strong>Unchanged:</strong> the CO returns 304 with the current tag
+and no body. The SP keeps the matching copy and updates its cache
+metadata. Without a matching copy, it repeats the request without the
+condition.</li>
+<li><strong>Missing or inaccessible:</strong> the CO returns the same <a href="responses.html">error</a> as on an unconditional GET, never
+304.</li>
+</ul>
+<p>Here the SP&#39;s saved version is out of date:</p>
+<!-- onapi:getOrder changed -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; --header &#39;If-None-Match: &quot;old&quot;&#39; &#39;https://co.example/onapi/3/orders/f3f26446f6e8407aae876ea8e52d7417&#39;">
+
+<pre class="http"><code>GET /onapi/3/orders/f3f26446f6e8407aae876ea8e52d7417 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-None-Match: &quot;old&quot;</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: private, no-cache
+ETag: &quot;o1&quot;
+Content-Type: application/json
+Content-Length: 471
+
+{
+  &quot;orderId&quot;: &quot;f3f26446f6e8407aae876ea8e52d7417&quot;,
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;serviceId&quot;: &quot;BB-1000-100&quot;,
+  &quot;operation&quot;: &quot;ACTIVATE&quot;,
+  &quot;price&quot;: {
+    &quot;activationFee&quot;: &quot;0.00&quot;,
+    &quot;monthlyFee&quot;: &quot;149.00&quot;,
+    &quot;priceGuaranteeMonths&quot;: 0
+  },
+  &quot;state&quot;: &quot;RECEIVED&quot;,
+  &quot;activationPolicy&quot;: &quot;FREE_ONLY&quot;,
+  &quot;spReference&quot;: &quot;a6cc5da980034948ba654ae6ceda03f4&quot;,
+  &quot;spSubscriptionId&quot;: &quot;d02925f0083b4f64993b365accfbb1ac&quot;,
+  &quot;notBefore&quot;: &quot;2019-02-05T00:00:00Z&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<p>On the next check the order is unchanged, so the CO sends only
+headers:</p>
+<!-- onapi:getOrder unchanged -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; --header &#39;If-None-Match: &quot;o1&quot;&#39; &#39;https://co.example/onapi/3/orders/f3f26446f6e8407aae876ea8e52d7417&#39;">
+
+<pre class="http"><code>GET /onapi/3/orders/f3f26446f6e8407aae876ea8e52d7417 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-None-Match: &quot;o1&quot;</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 304 Not Modified
+ETag: &quot;o1&quot;
+Cache-Control: private, no-cache</code></pre>
+<!-- /onapi -->
+
+<h3 id="evaluating-conditions">Evaluating conditions</h3>
+<p>The CO follows <a href="https://www.rfc-editor.org/rfc/rfc9110#section-13">RFC 9110
+section 13</a>. <strong>A condition decides only after the request is
+otherwise valid, and just before the action.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Visibility, syntax or business error, such as 404 or 409</td>
+<td>The error, whatever the condition</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="mutations.html#preventing-lost-updates"><code>If-Match</code></a></td>
+<td>Strong comparison with one strong tag. The CO never strips
+<code>W/</code> to make a tag valid.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="dataformats.html#ifnonematch"><code>If-None-Match</code></a></td>
+<td>Weak comparison, case-sensitive, ignoring <code>W/</code>:
+<code>W/&quot;o1&quot;</code> matches <code>&quot;o1&quot;</code>.</td>
+</tr>
+<tr>
+<td>Any</td>
+<td>Failed condition on a write</td>
+<td>412, no effect</td>
+</tr>
+</tbody>
+</table>
+<p>Only <code>If-None-Match</code> uses weak comparison. Its other
+rules:</p>
+<ul>
+<li>Any match in a list is enough.</li>
+<li>An invalid field gives 400 VALIDATION_ERROR.</li>
+<li>The wildcard <code>*</code> matches any current representation, even
+without an ETag.</li>
+<li>A list never matches an untagged representation.</li>
+<li>The CO tests the request target, not a resource that a POST creates
+or returns.</li>
+<li>A matching GET returns 304 without a body, even with
+<code>no-store</code>. That directive governs storage, not
+conditions.</li>
+<li>Even disabled checkout has a representation.</li>
+</ul>
+<p>The <a href="../spec/tickets.html#comment">comments collection</a> at
+<code>/tickets/{ticketId}/comments</code> has a current, untagged
+representation whenever the ticket is visible to the caller, even with
+no comments and no collection GET. The ticket&#39;s ETag belongs to the
+ticket, not the collection. So a first comment with
+<code>If-None-Match: *</code> fails with 412, even if it would otherwise
+succeed:</p>
+<!-- onapi:commentTicket wildcard -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;If-None-Match: *&#39; --header &#39;Idempotency-Key: &quot;comment-2&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+  &quot;message&quot;: &quot;The customer is available on Monday.&quot;
+}&#39; &#39;https://co.example/onapi/3/tickets/TT00000123456/comments&#39;">
+
+<pre class="http"><code>POST /onapi/3/tickets/TT00000123456/comments HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-None-Match: *
+Idempotency-Key: &quot;comment-2&quot;
+Content-Type: application/json
+Content-Length: 134
+
+{
+  &quot;createdBy&quot;: &quot;anna.andersson@sp.example&quot;,
+  &quot;replyTo&quot;: &quot;support@sp.example&quot;,
+  &quot;message&quot;: &quot;The customer is available on Monday.&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 412 Precondition Failed
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 78
+
+{
+  &quot;cause&quot;: &quot;The comments collection exists even before the first comment.&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<p>See <a href="mutations.html">mutations</a> for conditional writes,
+retries and recovery.</p>
+<h2 id="reading-from-streams">Reading from streams</h2>
+<p>A stream item and an entry of the <a href="../spec/accesses.html#orders-and-subscriptions-on-one-access">provisioning
+snapshot</a> each hold one resource in two fields:</p>
+<ul>
+<li><code>value</code> is the complete object. Where the resource has an
+individual GET, <code>value</code> equals that GET at the same
+revision.</li>
+<li><code>etag</code> is the <a href="dataformats.html#revisiontag">revision tag</a>. The tag in double
+quotes is the HTTP ETag.</li>
+</ul>
+<p>The SP uses a tag with the same CO, the same caller and that one
+resource. Two tags do not show which revision came first.</p>
+<p>The SP can edit or cancel an order, or edit a subscription or ticket,
+directly from a stream item or snapshot entry. The SP sends the <a href="streams.html#etag">item&#39;s <code>etag</code></a>, in double quotes,
+in <code>If-Match</code>. The tag identifies the individual resource
+representation. An otherwise valid write sent with that tag gets 412 if
+the resource changed since, even if the newer stream item is still
+unpublished.</p>
+<h2 id="cache-policy">Cache policy</h2>
+<p>Every response carries <a href="dataformats.html#cachecontrol">Cache-Control</a>. The table shows
+canonical examples, not fixed forms. The CO compares directive names
+case-insensitively after parsing the field lines. Order and optional
+whitespace do not matter: <code>No-Cache, private</code> is equivalent
+to <code>private, no-cache</code>. Missing, qualified or conflicting
+directives must not change the required policy.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Cache-Control</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individual access, order, subscription or product GET (200,
+304)</td>
+<td><code>private, no-cache</code></td>
+<td>Only a private cache may store it. Validate with the CO before every
+reuse.</td>
+</tr>
+<tr>
+<td><a href="../spec/portal_keys.html#trust-and-refresh">Portal key
+set</a> GET (200, 304)</td>
+<td><code>public, max-age=300, must-revalidate</code></td>
+<td>Shared caches may reuse a fresh set. Never serve a stale set without
+validation.</td>
+</tr>
+<tr>
+<td>Everything else, including streams, collections, writes, handovers
+and errors</td>
+<td><code>no-store</code></td>
+<td>HTTP caches must not store the response.</td>
+</tr>
+</tbody>
+</table>
+<p>On 304 the CO sends the same <code>Cache-Control</code> and, where
+present, <code>ETag</code> and <code>Vary</code> as on the equivalent
+200, and no body. A private cache must keep entries separate by caller.
+Intermediaries must preserve the policy and forward conditions when
+validating. See <a href="https://www.rfc-editor.org/rfc/rfc9111">HTTP
+caching</a>.</p>
+<h2 id="implementing-validators">Implementing validators</h2>
+<p>The CO issues only <strong>strong ETags</strong>. One <a href="dataformats.html#revisiontag">revision token</a> serves both reads
+and edits. Quote it for HTTP. Keep it with the resource in streams and
+snapshots.</p>
+<p>The CO returns an ETag on individual access, order, subscription,
+product, ticket, checkout configuration and portal key reads. A <a href="../spec/tickets.html#single-ticket">ticket GET</a> can validate a
+revision held by the SP application even though HTTP caches must not
+store tickets.</p>
+<p>Successful order and ticket creation (201), ticket comments (200) and
+PATCH (200) return the strong tag of the represented individual
+resource, including on POST replay. Product POST returns the immutable
+product value without a tag. The SP uses its GET or stream item for the
+current validator.</p>
+<p>The CO assigns the tag at commit, not at stream publication. For the
+same caller and resource:</p>
+<ul>
+<li>Keep the tag across instances, restarts and <a href="mutations.html#preventing-lost-updates">edits that change
+nothing</a>.</li>
+<li>Change it whenever the representation changes, including a date
+copied from a linked order. Never reuse a previous revision&#39;s tag, even
+if the values change back.</li>
+<li>For the same strong tag, return identical individual representation
+bytes. A change to JSON member order or whitespace also requires a new
+tag. The stream envelope is not part of those bytes.</li>
+</ul>
+<p>The CO uses <strong>no content coding</strong> (it omits
+<code>Content-Encoding</code>) for tagged individual accesses,
+subscriptions, orders, tickets, checkout configurations and products,
+including at proxies. Clients must accept identity encoding for these
+responses. This makes the same strong tag usable from a stream item,
+read or write.</p>
+<p>For other tagged resources, the CO gives differently encoded
+representations distinct strong tags. When it selects by
+<code>Accept-Encoding</code>, it sends
+<code>Vary: Accept-Encoding</code> on all variants, including 304.</p>
+<h2 id="checking-an-implementation">Checking an implementation</h2>
+<p>The CO runs these checks through the same proxies as normal
+traffic.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read the same order from two CO instances, then restart one and read
+again.</td>
+<td>Same tag and identical body bytes while unchanged.</td>
+</tr>
+<tr>
+<td>Compare the same order revision on POST, GET, stream and
+provisioning snapshot.</td>
+<td>Identical individual response bodies and tags. Quoting each JSON
+token gives the same ETag.</td>
+</tr>
+<tr>
+<td>PATCH a writable order with no changes, then move its date and move
+it back using current tags.</td>
+<td>The edit that changes nothing keeps the tag. Both changes get fresh
+tags. The original tag now gives 412 on a valid edit.</td>
+</tr>
+<tr>
+<td>Read an order with a weak form of its current tag, alone and in a
+list.</td>
+<td>Both give 304 without a body. Either value in PATCH If-Match gives
+400.</td>
+</tr>
+<tr>
+<td>Validate a ticket with a weak form of the current tag.</td>
+<td>304 with its strong ETag and no-store.</td>
+</tr>
+<tr>
+<td>Read an existing untagged collection with If-None-Match: *.</td>
+<td>304, no body or checkpoint.</td>
+</tr>
+<tr>
+<td>POST a first comment with <code>If-None-Match: *</code> on an open
+ticket. Repeat without the condition using the same key and body.</td>
+<td>412 with no history, tag or key change, then 200 with exactly one
+new entry.</td>
+</tr>
+<tr>
+<td>Repeat that accepted POST with <code>If-None-Match: *</code>, then
+with the ticket&#39;s ETag in place of <code>*</code>.</td>
+<td>412, then 200 replay. Neither appends a comment.</td>
+</tr>
+<tr>
+<td>POST a new comment with <code>If-None-Match: *</code> on a closed
+ticket or another SP&#39;s ticket.</td>
+<td>409 TICKET_CLOSED or 404 ONAPI_RESOURCE_NOT_FOUND respectively, not
+412.</td>
+</tr>
+<tr>
+<td>Read another SP&#39;s order with <code>If-None-Match: *</code>.</td>
+<td>404, as without the condition.</td>
+</tr>
+<tr>
+<td>PATCH live subscription references without a tag, then change them
+with the current tag, then repeat with the original tag.</td>
+<td>428, 200, 412. Only one version is published.</td>
+</tr>
+<tr>
+<td>Send two different valid reschedules of one RECEIVED order with the
+same tag. Keep the order RECEIVED.</td>
+<td>One 200 and one 412. Losing the 200 and repeating its request also
+gives 412.</td>
+</tr>
+<tr>
+<td>Race changes to both switch dates using the original tags.</td>
+<td>One 200 and one 412. Both views show the accepted date.</td>
+</tr>
+<tr>
+<td>Fail independent termination.</td>
+<td>Neither switch tag changes.</td>
+</tr>
+<tr>
+<td>Cancel a waiting ACTIVATE with its old tag after independent
+termination succeeds.</td>
+<td>412. Read ACTIVATE without takeover and reconsider.</td>
+</tr>
+<tr>
+<td>Move A, then consent, postpone or object with the previous RELEASE
+tag while both wait. Repeat with R changed and stale ACTIVATE reschedule
+or withdrawal.</td>
+<td>Otherwise valid PATCH gives 412, even before stream publication. A
+RELEASE beyond the fixed limit gives 409 TAKEOVER_DATE instead.</td>
+</tr>
+<tr>
+<td>Move R to the exact limit, then earlier and back while waiting. Set
+A beyond the limit.</td>
+<td>Each change succeeds with current tags. Both views get fresh tags
+each time, including on restoring dates. The limit stays fixed.</td>
+</tr>
+<tr>
+<td>During a waiting switch create, move and cancel notice.</td>
+<td>Both switch tags stay valid. A stale notice edit cannot affect the
+pair.</td>
+</tr>
+<tr>
+<td>Race objection and withdrawal while notice waits. Repeat with notice
+IN_PROGRESS.</td>
+<td>One 200 and one 409 ORDER_NOT_MODIFIABLE. Only the peer of the
+successful cancellation gets a reason. Notice and its tag do not
+change.</td>
+</tr>
+<tr>
+<td>Replace a waiting paired ACTIVATE with the same date. Use the old
+RELEASE tag to object or reschedule while the pair still waits.</td>
+<td>New tag and activation ID on the same RELEASE. Otherwise valid stale
+PATCH gives 412. A fresh objection cancels only the current pair.</td>
+</tr>
+<tr>
+<td>Retry both accepted POSTs after replacement with their original keys
+and bodies. Try editing the displaced order.</td>
+<td>Each replay gives 201 with its own current order and tag, without
+publication. Displaced ACTIVATE is CANCELLED with TAKEOVER. Its PATCH
+gives 409 ORDER_NOT_MODIFIABLE.</td>
+</tr>
+<tr>
+<td>After successful notice, replace the waiting ACTIVATE from another
+SP with ALLOW_TAKEOVER.</td>
+<td>201. Neither activation has takeover. The final RELEASE keeps its
+tag and last activation ID.</td>
+</tr>
+<tr>
+<td>Race replacement with withdrawal or objection. Keep execution on
+hold.</td>
+<td>If cancellation commits first, the new booking gets a new RELEASE.
+If replacement wins, the displaced order gives 409 ORDER_NOT_MODIFIABLE
+and the stale objection gives 412.</td>
+</tr>
+<tr>
+<td>Race two authorised replacements from different SPs while the pair
+waits.</td>
+<td>Each acceptance displaces the current booking. Only the last remains
+pending. RELEASE shows the last ID, with its original limit.</td>
+</tr>
+<tr>
+<td>Race replacement with switch start.</td>
+<td>If start wins, 409 ORDER_PENDING. If replacement wins, only the new
+pair can start and the delivery check uses the new service.</td>
+</tr>
+<tr>
+<td>Try FREE_ONLY, then a blocked ALLOW_TAKEOVER with a new key against
+another SP&#39;s waiting pair.</td>
+<td>409 TAKEOVER_REQUIRED, then 409 TAKEOVER_BLOCKED. Neither changes
+any order or tag.</td>
+</tr>
+<tr>
+<td>Lose a successful cancellation response and retry with the original
+tag.</td>
+<td>409 ORDER_NOT_MODIFIABLE. GET shows CANCELLED; neither order changes
+again.</td>
+</tr>
+<tr>
+<td>Configure checkout from the initial disabled tag. Replace the URL,
+then disable with the previous URL’s tag.</td>
+<td>412. The replacement and its host permission remain in effect.</td>
+</tr>
+<tr>
+<td>Disable with the current tag, then retry an old enable request using
+the initial disabled tag.</td>
+<td>204 then 412. GET shows disabled with a fresh tag.</td>
+</tr>
+<tr>
+<td>Commit a switch date edit. If publication is asynchronous, interrupt
+it and restart the publisher. Read both orders as their respective
+owners and attempt otherwise valid edits with the old tags.</td>
+<td>Both reads show the new date and fresh tags. Both stale edits give
+412. After recovery, each owner can catch up to its own new
+revision.</td>
+</tr>
+<tr>
+<td>Delay publication of an edit, then try another edit using the
+earlier stream item. Replay the stream after publication.</td>
+<td>The stale edit fails with 412. Each item retains the tag of its own
+revision.</td>
+</tr>
+<tr>
+<td>Rotate portal keys behind a cache with a fresh copy. Present a
+handover with the new key ID.</td>
+<td>The forced refresh reaches the CO and retrieves the updated
+set.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

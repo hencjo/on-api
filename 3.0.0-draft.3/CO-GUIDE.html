@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ON-API 3.0.0-draft.3: implementation guide for communication
+operators</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../3.0.0-draft.3/contents.html">Contents</a><a href="../api/">API reference</a></nav>
+<h1 id="on-api-300-draft3-implementation-guide-for-communication-operators">ON-API
+3.0.0-draft.3: implementation guide for communication operators</h1>
+<p>This guide is non-normative. See the <a href="contents.html">specification</a> for requirements.</p>
+<p>Service provider A (SP A) orders broadband for 1 March. SP B already
+supplies broadband at that address. The port can deliver the new speed
+today, but the equipment might change before handover. <strong>When can
+the communication operator (CO) accept the order, and when is it safe to
+disconnect SP B?</strong></p>
+<p>The CO decides at different times. At acceptance, it checks the offer
+and records the agreed terms. Before a release it placed itself, it
+checks delivery again. It then records what happened, so each SP can
+reconcile its orders and charges.</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Authoritative record</th>
+<th>What the SP needs to see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can this port support the service?</td>
+<td><a href="spec/accesses.html">Access</a></td>
+<td>Available service IDs and technical delivery dates</td>
+</tr>
+<tr>
+<td>Can this SP select the offer now?</td>
+<td><a href="spec/services.html">Catalogue</a></td>
+<td>Service type, speeds, ordering window and wholesale terms</td>
+</tr>
+<tr>
+<td>What did the CO agree to do?</td>
+<td><a href="spec/orders.html">Order</a></td>
+<td>Accepted terms, earliest start, handover dates and outcome</td>
+</tr>
+<tr>
+<td>What did the CO deliver?</td>
+<td><a href="spec/subscriptions.html">Subscription</a></td>
+<td>Actual start and end, service periods and agreed prices</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#onboard-an-sp">Onboard</a> · <a href="#publish-what-you-can-deliver">Catalogue</a> · <a href="#publish-resource-streams">Streams</a> · <a href="#accept-an-order-once">Orders</a> · <a href="#coordinate-a-takeover">Takeovers</a> · <a href="#record-actual-delivery">Delivery</a> · <a href="#run-the-portal">Portal</a> · <a href="#work-with-the-sp-on-faults">Support</a> · <a href="#close-a-billing-month">Billing</a> · <a href="#go-live-checklist">Go-live checklist</a></p>
+<h2 id="onboard-an-sp">Onboard an SP</h2>
+<p>The CO and the SP agree the <a href="README.html#base-url">HTTPS base
+URL</a>, specification version, capabilities and credentials. The CO
+serves the exact paths in the <a href="dist/openapi.json">OpenAPI
+contract</a>, with the major version in the base
+(<code>https://co.example/onapi/3</code>).</p>
+<ol type="1">
+<li>Require <a href="common/cryptography.html#transport">TLS 1.3 or
+later</a>. Reject plain HTTP.</li>
+<li>Authenticate protected calls with Basic authentication. Resolve the
+SP before selecting records.</li>
+<li>Return the deployed version and the SP&#39;s capabilities from <a href="spec/capabilities.html">GET /capabilities</a>. Use the
+configuration that controls access to the operations. Check the reply at
+onboarding and after each deployment.</li>
+<li>Validate the <a href="common/dataformats.html#json-writes">JSON as
+received</a>, before a decoder drops unknown members or fills defaults.
+See <a href="common/errors.html">errors</a>.</li>
+<li>Return <a href="common/responses.html">machine-readable errors</a>
+from every layer. Keep <code>PATH_NOT_FOUND</code> apart from <a href="common/responses.html#404-not-found"><code>ONAPI_RESOURCE_NOT_FOUND</code></a>:
+a failed lookup never becomes the second. Test through the production
+proxy, because a generic HTML error page loses the reason.</li>
+</ol>
+<h2 id="publish-what-you-can-deliver">Publish what you can deliver</h2>
+<h3 id="build-the-catalogue-for-each-sp">Build the catalogue for each
+SP</h3>
+<p><strong>A service fixes the wholesale price and terms.</strong> The
+access tells the SP which offers it can choose, not what they cost.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same connection with two activation fees or guarantees</td>
+<td>Publish two <a href="spec/services.html#access-specific-prices">services</a> with
+distinct names and IDs. List each where the SP can choose it.</td>
+</tr>
+<tr>
+<td><a href="spec/services.html#wholesale-prices">Monthly rate
+changes</a> for everyone</td>
+<td>Keep the <code>serviceId</code>. Add a dated rate.</td>
+</tr>
+<tr>
+<td>Rename</td>
+<td>Keep the <code>serviceId</code>.</td>
+</tr>
+<tr>
+<td>Speed or type changes</td>
+<td>Publish a <a href="spec/services.html#service-identity">new
+service</a>.</td>
+</tr>
+<tr>
+<td>Network with 2.x names</td>
+<td><a href="spec/services.html#migrating-2x-services">Map the old
+names</a> before loading accesses. Old orders, subscriptions and rates
+must still resolve.</td>
+</tr>
+</tbody>
+</table>
+<p>Resolve access-specific prices before publication.</p>
+<h3 id="keep-ordering-and-delivery-dates-separate">Keep ordering and
+delivery dates separate</h3>
+<p>The <a href="spec/services.html#ordering-window">ordering window</a>
+sets when the SP can buy. <code>availableFrom</code> sets when delivery
+can start. A promotion sold in August for installation from 1 September
+has an August window on the service and a September
+<code>availableFrom</code> on the access. An accepted August order can
+start in September. A September request cannot buy the expired promotion
+with an August <code>notBefore</code>.</p>
+<table>
+<thead>
+<tr>
+<th>What the CO knows about delivery</th>
+<th>Publish on the <a href="spec/accesses.html#servicesavailability">access</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Available with no time bounds</td>
+<td>The service ID, no <code>availability</code>.</td>
+</tr>
+<tr>
+<td>Binding start or withdrawal</td>
+<td><code>AVAILABLE</code> with <code>availableFrom</code> and
+<code>withdrawalAt</code>.</td>
+</tr>
+<tr>
+<td>Planned, not yet deliverable</td>
+<td><code>PLANNED</code>. Add <code>expectedAvailableAt</code> only for
+an estimate.</td>
+</tr>
+<tr>
+<td>Not deliverable, no plan</td>
+<td><code>UNAVAILABLE</code>, no date.</td>
+</tr>
+</tbody>
+</table>
+<p>If the plan changes, the CO publishes a revised access before the
+boundary. A competing subscription is not an outage. The CO keeps the
+outlook unchanged and handles the conflict at acceptance.</p>
+<h2 id="publish-resource-streams">Publish resource streams</h2>
+<p>All streams use one <a href="common/streams.html">NDJSON format</a>,
+and the CO publishes those in the SP&#39;s <a href="README.html#capabilities">capabilities</a>. Any storage that meets
+the <a href="common/streams.html#guarantees">stream guarantees</a>
+conforms. This section lists ways to meet them.</p>
+<h3 id="publish-committed-changes-in-order">Publish committed changes in
+order</h3>
+<p>Positions must increase in commit order. Choose one option.</p>
+<ul>
+<li><strong>Two tables.</strong> Keep one current row per visible key
+and a table of removals, both indexed by position. On update, move the
+row to a new position. On removal, delete the row and insert the
+tombstone in one transaction.</li>
+<li><strong>Change log.</strong> Start it with one entry per object.
+Append each full replacement or removal in the transaction of the
+business change. The switch from initial load to live writes has no gap.
+A rollback leaves no entry.</li>
+<li><strong>Outbox.</strong> For asynchronous publication, save the
+update with the business change. A worker publishes in commit order and
+resumes after a crash. Test a failure between commit and publication: a
+stale edit must fail, and the worker must still publish. See <a href="README.html#atomic-decisions">atomic decisions</a>.</li>
+</ul>
+<p><strong>A database sequence alone is not enough.</strong> Writer A
+takes position 41 for a removal. Writer B takes 42 and commits first. An
+SP saves 42 before A commits and misses the removal. Assign positions at
+commit, for example with a per-stream counter locked until commit or
+rollback.</p>
+<p>For <a href="common/streams.html#changes-in-visibility">visibility
+changes</a>, compare each SP&#39;s view before and after the change.
+Filtering history by today&#39;s permissions loses removals. An SP whose
+view did not change gets nothing.</p>
+<h3 id="serve-a-page">Serve a page</h3>
+<ol type="1">
+<li>Validate <code>after</code>, <code>limit</code> and
+<code>wait</code>. Select retained items strictly after
+<code>after</code>. Do not look up the item at that position.</li>
+<li>Fix the <a href="common/streams.html#uptodate">read boundary</a> at
+the visible tail. If nothing is ready and the SP asked to wait, wait for
+the first item or the timeout.</li>
+<li>Send the lines as the <a href="common/streams.html#serving-a-page">page rules</a> require. Do not
+wait to fill the page.</li>
+<li>End with <code>position</code> and <code>upToDate</code>. The flag
+is true only if nothing through the boundary remains unread.</li>
+</ol>
+<p>A full read can hold millions of accesses, so the CO writes each line
+as it becomes available. It uses chunked transfer on HTTP/1.1 and
+compresses if the SP accepts <code>gzip</code>. It builds the end line
+for each request, never from an earlier poll.</p>
+<p><strong>Example:</strong> two items are visible when the CO selects a
+page with <code>limit=2</code>. It returns both and true. If a third was
+already visible, it returns both and false. If the third arrives after
+selection, the next read returns it.</p>
+<h3 id="prepare-stream-pages-during-compaction">Prepare stream pages
+during compaction</h3>
+<p>A rebuild then reads stored pages, not database rows. During
+compaction:</p>
+<ol type="1">
+<li>Remove superseded values. Keep all required tombstones.</li>
+<li>Write the rest as NDJSON in position order, with the original
+positions.</li>
+<li>Store the lines in pages, optionally compressed. Record each page&#39;s
+position range.</li>
+</ol>
+<p>New changes stay in the change log until the next compaction.</p>
+<p><img role="img" aria-label="diagram" src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgY2xhc3M9ImZsb3djaGFydCIgc3R5bGU9Im1heC13aWR0aDogNzQ0cHg7IGJhY2tncm91bmQtY29sb3I6IHRyYW5zcGFyZW50OyIgdmlld0JveD0iNCA0IDc0NCA4OCIgcm9sZT0iZ3JhcGhpY3MtZG9jdW1lbnQgZG9jdW1lbnQiIGFyaWEtcm9sZWRlc2NyaXB0aW9uPSJmbG93Y2hhcnQtdjIiPjxzdHlsZT4jbXktc3Zne2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTZweDtmaWxsOiMzMzM7fUBrZXlmcmFtZXMgZWRnZS1hbmltYXRpb24tZnJhbWV7ZnJvbXtzdHJva2UtZGFzaG9mZnNldDowO319QGtleWZyYW1lcyBkYXNoe3Rve3N0cm9rZS1kYXNob2Zmc2V0OjA7fX0jbXktc3ZnIC5lZGdlLWFuaW1hdGlvbi1zbG93e3N0cm9rZS1kYXNoYXJyYXk6OSw1IWltcG9ydGFudDtzdHJva2UtZGFzaG9mZnNldDo5MDA7YW5pbWF0aW9uOmRhc2ggNTBzIGxpbmVhciBpbmZpbml0ZTtzdHJva2UtbGluZWNhcDpyb3VuZDt9I215LXN2ZyAuZWRnZS1hbmltYXRpb24tZmFzdHtzdHJva2UtZGFzaGFycmF5OjksNSFpbXBvcnRhbnQ7c3Ryb2tlLWRhc2hvZmZzZXQ6OTAwO2FuaW1hdGlvbjpkYXNoIDIwcyBsaW5lYXIgaW5maW5pdGU7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7fSNteS1zdmcgLmVycm9yLWljb257ZmlsbDojNTUyMjIyO30jbXktc3ZnIC5lcnJvci10ZXh0e2ZpbGw6IzU1MjIyMjtzdHJva2U6IzU1MjIyMjt9I215LXN2ZyAuZWRnZS10aGlja25lc3Mtbm9ybWFse3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmVkZ2UtdGhpY2tuZXNzLXRoaWNre3N0cm9rZS13aWR0aDozLjVweDt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLXNvbGlke3N0cm9rZS1kYXNoYXJyYXk6MDt9I215LXN2ZyAuZWRnZS10aGlja25lc3MtaW52aXNpYmxle3N0cm9rZS13aWR0aDowO2ZpbGw6bm9uZTt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRhc2hlZHtzdHJva2UtZGFzaGFycmF5OjM7fSNteS1zdmcgLmVkZ2UtcGF0dGVybi1kb3R0ZWR7c3Ryb2tlLWRhc2hhcnJheToyO30jbXktc3ZnIC5tYXJrZXJ7ZmlsbDojMzMzMzMzO3N0cm9rZTojMzMzMzMzO30jbXktc3ZnIC5tYXJrZXIuY3Jvc3N7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgc3Zne2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTZweDt9I215LXN2ZyBwe21hcmdpbjowO30jbXktc3ZnIC5sYWJlbHtmb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7Y29sb3I6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCB0ZXh0e2ZpbGw6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCBzcGFue2NvbG9yOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXItbGFiZWwgc3BhbiBwe2JhY2tncm91bmQtY29sb3I6dHJhbnNwYXJlbnQ7fSNteS1zdmcgLmxhYmVsIHRleHQsI215LXN2ZyBzcGFue2ZpbGw6IzMzMztjb2xvcjojMzMzO30jbXktc3ZnIC5ub2RlIHJlY3QsI215LXN2ZyAubm9kZSBjaXJjbGUsI215LXN2ZyAubm9kZSBlbGxpcHNlLCNteS1zdmcgLm5vZGUgcG9seWdvbiwjbXktc3ZnIC5ub2RlIHBhdGh7ZmlsbDojRUNFQ0ZGO3N0cm9rZTojOTM3MERCO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLnJvdWdoLW5vZGUgLmxhYmVsIHRleHQsI215LXN2ZyAubm9kZSAubGFiZWwgdGV4dCwjbXktc3ZnIC5pbWFnZS1zaGFwZSAubGFiZWwsI215LXN2ZyAuaWNvbi1zaGFwZSAubGFiZWx7dGV4dC1hbmNob3I6bWlkZGxlO30jbXktc3ZnIC5ub2RlIC5rYXRleCBwYXRoe2ZpbGw6IzAwMDtzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5yb3VnaC1ub2RlIC5sYWJlbCwjbXktc3ZnIC5ub2RlIC5sYWJlbCwjbXktc3ZnIC5pbWFnZS1zaGFwZSAubGFiZWwsI215LXN2ZyAuaWNvbi1zaGFwZSAubGFiZWx7dGV4dC1hbGlnbjpjZW50ZXI7fSNteS1zdmcgLm5vZGUuY2xpY2thYmxle2N1cnNvcjpwb2ludGVyO30jbXktc3ZnIC5yb290IC5hbmNob3IgcGF0aHtmaWxsOiMzMzMzMzMhaW1wb3J0YW50O3N0cm9rZS13aWR0aDowO3N0cm9rZTojMzMzMzMzO30jbXktc3ZnIC5hcnJvd2hlYWRQYXRoe2ZpbGw6IzMzMzMzMzt9I215LXN2ZyAuZWRnZVBhdGhzIC5wYXRoe3N0cm9rZTojMzMzMzMzO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmZsb3djaGFydC1saW5re3N0cm9rZTojMzMzMzMzO2ZpbGw6bm9uZTt9I215LXN2ZyAuZWRnZUxhYmVse2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAuZWRnZUxhYmVsIHB7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO30jbXktc3ZnIC5lZGdlTGFiZWwgcmVjdHtvcGFjaXR5OjAuNTtiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7ZmlsbDpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO30jbXktc3ZnIC5sYWJlbEJrZ3tiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLCAyMzIsIDIzMiwgMC41KTt9I215LXN2ZyAuY2x1c3RlciByZWN0e2ZpbGw6I2ZmZmZkZTtzdHJva2U6I2FhYWEzMztzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5jbHVzdGVyIHRleHR7ZmlsbDojMzMzO30jbXktc3ZnIC5jbHVzdGVyIHNwYW57Y29sb3I6IzMzMzt9I215LXN2ZyAubm9kZSAuY29sbGFwc2VkLWluZGljYXRvcntmaWxsOiNhYWFhMzM7c3Ryb2tlOm5vbmU7b3BhY2l0eTowLjY7fSNteS1zdmcgLm5vZGUgLmNvbGxhcHNlZC1zZXBhcmF0b3J7c3Ryb2tlOiNhYWFhMzM7c3Ryb2tlLXdpZHRoOjAuNzVweDt9I215LXN2ZyBkaXYubWVybWFpZFRvb2x0aXB7cG9zaXRpb246YWJzb2x1dGU7dGV4dC1hbGlnbjpjZW50ZXI7bWF4LXdpZHRoOjIwMHB4O3BhZGRpbmc6MnB4O2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtmb250LXNpemU6MTJweDtiYWNrZ3JvdW5kOmhzbCg4MCwgMTAwJSwgOTYuMjc0NTA5ODAzOSUpO2JvcmRlcjoxcHggc29saWQgI2FhYWEzMztib3JkZXItcmFkaXVzOjJweDtwb2ludGVyLWV2ZW50czpub25lO3otaW5kZXg6MTAwO30jbXktc3ZnIC5mbG93Y2hhcnRUaXRsZVRleHR7dGV4dC1hbmNob3I6bWlkZGxlO2ZvbnQtc2l6ZToxOHB4O2ZpbGw6IzMzMzt9I215LXN2ZyByZWN0LnRleHR7ZmlsbDpub25lO3N0cm9rZS13aWR0aDowO30jbXktc3ZnIC5pY29uLXNoYXBlLCNteS1zdmcgLmltYWdlLXNoYXBle2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAuaWNvbi1zaGFwZSBwLCNteS1zdmcgLmltYWdlLXNoYXBlIHB7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO3BhZGRpbmc6MnB4O30jbXktc3ZnIC5pY29uLXNoYXBlIC5sYWJlbCByZWN0LCNteS1zdmcgLmltYWdlLXNoYXBlIC5sYWJlbCByZWN0e29wYWNpdHk6MC41O2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTtmaWxsOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7fSNteS1zdmcgLmxhYmVsLWljb257ZGlzcGxheTppbmxpbmUtYmxvY2s7aGVpZ2h0OjFlbTtvdmVyZmxvdzp2aXNpYmxlO3ZlcnRpY2FsLWFsaWduOi0wLjEyNWVtO30jbXktc3ZnIC5ub2RlIC5sYWJlbC1pY29uIHBhdGh7ZmlsbDpjdXJyZW50Q29sb3I7c3Ryb2tlOnJldmVydDtzdHJva2Utd2lkdGg6cmV2ZXJ0O30jbXktc3ZnIC5ub2RlIC5uZW8tbm9kZXtzdHJva2U6IzkzNzBEQjt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIHJlY3QsI215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5jbHVzdGVyIHJlY3QsI215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIHBvbHlnb257c3Ryb2tlOiM5MzcwREI7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLnN3aW1sYW5lLmNsdXN0ZXIgcmVjdHtmaWx0ZXI6bm9uZTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIHBhdGh7c3Ryb2tlOiM5MzcwREI7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIC5vdXRlci1wYXRoe2ZpbHRlcjpkcm9wLXNoYWRvdygxcHggMnB4IDJweCByZ2JhKDE4NSwgMTg1LCAxODUsIDEpKTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIC5uZW8tbGluZSBwYXRoe3N0cm9rZTojOTM3MERCO2ZpbHRlcjpub25lO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgY2lyY2xle3N0cm9rZTojOTM3MERCO2ZpbHRlcjpkcm9wLXNoYWRvdygxcHggMnB4IDJweCByZ2JhKDE4NSwgMTg1LCAxODUsIDEpKTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5ub2RlIGNpcmNsZSAuc3RhdGUtc3RhcnR7ZmlsbDojMDAwMDAwO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLmljb24tc2hhcGUgLmljb257ZmlsbDojOTM3MERCO2ZpbHRlcjpkcm9wLXNoYWRvdygxcHggMnB4IDJweCByZ2JhKDE4NSwgMTg1LCAxODUsIDEpKTt9I215LXN2ZyBbZGF0YS1sb29rPSJuZW8iXS5pY29uLXNoYXBlIC5pY29uLW5lbyBwYXRoe3N0cm9rZTojOTM3MERCO2ZpbHRlcjpkcm9wLXNoYWRvdygxcHggMnB4IDJweCByZ2JhKDE4NSwgMTg1LCAxODUsIDEpKTt9QG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyayl7I215LXN2ZyAubm9kZSAubGFiZWwtY29udGFpbmVyLCNteS1zdmcgcmVjdC5hY3RvciwjbXktc3ZnIC5sYWJlbEJveHtmaWxsOnJnYigyNSwgNDUsIDY1KSFpbXBvcnRhbnQ7c3Ryb2tlOnJnYigxMjcsIDE2OSwgMjA5KSFpbXBvcnRhbnQ7fSNteS1zdmcgLm5vZGVMYWJlbCwjbXktc3ZnIC5lZGdlTGFiZWwsI215LXN2ZyAuZWRnZUxhYmVsIHB7Y29sb3I6cmdiKDIyOCwgMjMwLCAyMzMpIWltcG9ydGFudDt9I215LXN2ZyAuZWRnZUxhYmVsLCNteS1zdmcgLmVkZ2VMYWJlbCBwLCNteS1zdmcgLmxhYmVsQmtne2JhY2tncm91bmQ6cmdiKDE5LCAyMSwgMjQpIWltcG9ydGFudDt9I215LXN2ZyAuZmxvd2NoYXJ0LWxpbmssI215LXN2ZyAuYWN0b3ItbGluZSwjbXktc3ZnIC5tZXNzYWdlTGluZTAsI215LXN2ZyAubWVzc2FnZUxpbmUxLCNteS1zdmcgLmxvb3BMaW5le3N0cm9rZTpyZ2IoMTU2LCAxOTIsIDIyNikhaW1wb3J0YW50O30jbXktc3ZnIG1hcmtlciBwYXRoe2ZpbGw6cmdiKDE1NiwgMTkyLCAyMjYpIWltcG9ydGFudDtzdHJva2U6cmdiKDE1NiwgMTkyLCAyMjYpIWltcG9ydGFudDt9I215LXN2ZyB0ZXh0LCNteS1zdmcgdHNwYW57ZmlsbDpyZ2IoMjI4LCAyMzAsIDIzMykhaW1wb3J0YW50O30jbXktc3ZnIHJlY3Qubm90ZXtmaWxsOnJnYig3NCwgNjMsIDE4KSFpbXBvcnRhbnQ7c3Ryb2tlOnJnYigyMTEsIDE4NCwgMTAwKSFpbXBvcnRhbnQ7fX0jbXktc3ZnIDpyb290ey0tbWVybWFpZC1mb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7fTwvc3R5bGU+PGc+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50U3RhcnQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjQuNSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMCA1IEwgMTAgMTAgTCAxMCAwIHoiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTEuNSAxNCIgcmVmWD0iMTEuNSIgcmVmWT0iNyIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTAuNSIgbWFya2VySGVpZ2h0PSIxNCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAgMCBMIDExLjUgNyBMIDAgMTQgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMDsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50U3RhcnQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDExLjUgMTQiIHJlZlg9IjEiIHJlZlk9IjciIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExLjUiIG1hcmtlckhlaWdodD0iMTQiIG9yaWVudD0iYXV0byI+PHBvbHlnb24gcG9pbnRzPSIwLDcgMTEuNSwxNCAxMS41LDAiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDA7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jaXJjbGVFbmQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjExIiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNpcmNsZVN0YXJ0IiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSItMSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jaXJjbGVFbmQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZZPSI1IiByZWZYPSIxMi4yNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTQiIG1hcmtlckhlaWdodD0iMTQiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDA7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jaXJjbGVTdGFydC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9Ii0yIiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxNCIgbWFya2VySGVpZ2h0PSIxNCIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMDsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNyb3NzRW5kIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDExIDExIiByZWZYPSIxMiIgcmVmWT0iNS4yIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBsIDksOSBNIDEwLDEgbCAtOSw5IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY3Jvc3NTdGFydCIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMSAxMSIgcmVmWD0iLTEiIHJlZlk9IjUuMiIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgbCA5LDkgTSAxMCwxIGwgLTksOSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNyb3NzRW5kLW1hcmdpbiIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxNSAxNSIgcmVmWD0iMTcuNyIgcmVmWT0iNy41IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSIxMiIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBMIDE0LDE0IE0gMSwxNCBMIDE0LDEiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDIuNTsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNyb3NzU3RhcnQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDE1IDE1IiByZWZYPSItMy41IiByZWZZPSI3LjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJIZWlnaHQ9IjEyIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIEwgMTQsMTQgTSAxLDE0IEwgMTQsMSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMi41OyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxnIGNsYXNzPSJyb290Ij48ZyBjbGFzcz0iY2x1c3RlcnMiLz48ZyBjbGFzcz0iZWRnZXMgZWRnZVBhdGhzIj48cGF0aCBkPSJNMTY0LDQ4TDIwMCw0OCIgaWQ9Im15LXN2Zy1MX0FfQl8wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIiBzdHlsZT0ic3Ryb2tlLWRhc2hhcnJheTogMCAwIDMyIDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9BX0JfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TVRZMExDSjVJam8wT0gwc2V5SjRJam95TURRc0lua2lPalE0ZlYwPSIgZGF0YS1sb29rPSJuZW8iIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZC1tYXJnaW4pIi8+PHBhdGggZD0iTTM1Niw0OEwzOTIsNDgiIGlkPSJteS1zdmctTF9CX0NfMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayIgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDAgMCAzMiA0OyBzdHJva2UtZGFzaG9mZnNldDogMDs7IiBkYXRhLWVkZ2U9InRydWUiIGRhdGEtZXQ9ImVkZ2UiIGRhdGEtaWQ9IkxfQl9DXzAiIGRhdGEtcG9pbnRzPSJXM3NpZUNJNk16VTJMQ0o1SWpvME9IMHNleUo0SWpvek9UWXNJbmtpT2pRNGZWMD0iIGRhdGEtbG9vaz0ibmVvIiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luKSIvPjxwYXRoIGQ9Ik01NDgsNDhMNTg0LDQ4IiBpZD0ibXktc3ZnLUxfQ19MXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMzIgNDsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7OyIgZGF0YS1lZGdlPSJ0cnVlIiBkYXRhLWV0PSJlZGdlIiBkYXRhLWlkPSJMX0NfTF8wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZOVFE0TENKNUlqbzBPSDBzZXlKNElqbzFPRGdzSW5raU9qUTRmVjA9IiBkYXRhLWxvb2s9Im5lbyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbikiLz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbHMiLz48ZyBjbGFzcz0ibm9kZXMiPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LUEtMCIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg4LCA0OCkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTI0IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjQ4Ii8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0xMikiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjI0Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+UHJlcGFyZWQgcGFnZSAxPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IiBpZD0ibXktc3ZnLWZsb3djaGFydC1CLTEiIGRhdGEtbG9vaz0ibmVvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODAsIDQ4KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgeD0iLTc2IiB5PSItMjQiIHdpZHRoPSIxNTIiIGhlaWdodD0iNDgiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCwgLTEyKSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiB0YWJsZTsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAxMjBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB3aWR0aDogMTIwcHg7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48cD5QcmVwYXJlZCBwYWdlIDI8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LUMtMiIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3MiwgNDgpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiB4PSItNzYiIHk9Ii0yNCIgd2lkdGg9IjE1MiIgaGVpZ2h0PSI0OCIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLCAtMTIpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxMjBweDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxwPlByZXBhcmVkIHBhZ2UgMzwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtTC00IiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjY0LCA0OCkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTM2IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjcyIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0yNCkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQ4Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+Q2hhbmdlIGxvZzxiciAvPk5ldyBjaGFuZ2VzPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PC9nPjwvZz48ZGVmcz48ZmlsdGVyIGlkPSJteS1zdmctZHJvcC1zaGFkb3ciIGhlaWdodD0iMTMwJSIgd2lkdGg9IjEzMCUiPjxmZURyb3BTaGFkb3cgZHg9IjQiIGR5PSI0IiBzdGREZXZpYXRpb249IjAiIGZsb29kLW9wYWNpdHk9IjAuMDYiIGZsb29kLWNvbG9yPSIjMDAwMDAwIi8+PC9maWx0ZXI+PC9kZWZzPjxkZWZzPjxmaWx0ZXIgaWQ9Im15LXN2Zy1kcm9wLXNoYWRvdy1zbWFsbCIgaGVpZ2h0PSIxNTAlIiB3aWR0aD0iMTUwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMiIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMCIgZmxvb2Qtb3BhY2l0eT0iMC4wNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiLz48L2ZpbHRlcj48L2RlZnM+PC9zdmc+" alt="diagram" /></p>
+<p>On each request, the CO checks the SP&#39;s access and starts at the
+first retained item after the position. It serves stored lines, then
+newer items from the change log. It never exceeds <code>limit</code>,
+and a response may end at a page boundary.</p>
+<p><strong>Example:</strong> two million accesses in 2,000 pages of
+1,000 items. A rebuild serves those pages and later changes.</p>
+<p>A page may be a fixed block named by a hash of its contents. Index
+blocks by SP view and position range. After compaction, switch to the
+new index in one step, and read the index and newer changes together.
+After a removal, exclude all earlier values of that key from new reads,
+and filter or replace affected blocks. Neither re-entry nor tombstone
+expiry makes those values safe. Share a block between SPs only if views,
+positions and removals match.</p>
+<h3 id="find-the-next-item">Find the next item</h3>
+<p>A position may encode a sequence number as a string, so the CO keeps
+no state per reader. For example, select the eligible items with
+<code>WHERE stream_position &gt; :after ORDER BY stream_position LIMIT :limit</code>.
+The first read has no position test. A position may also hold a block ID
+and line number to avoid a lookup. The CO checks the caller and stream
+first. If compaction moved the item, it uses the original position to
+find the next retained item.</p>
+<h3 id="recover-and-compact-safely">Recover and compact safely</h3>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Response before streaming begins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Malformed or never-valid position</td>
+<td><code>400 VALIDATION_ERROR</code></td>
+</tr>
+<tr>
+<td>Temporarily unable to resume a valid position</td>
+<td>500. The SP retries from the same position.</td>
+</tr>
+<tr>
+<td>Previously valid position permanently unusable</td>
+<td><code>410 POSITION_EXPIRED</code>. The SP rebuilds.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="common/streams.html#when-the-co-cannot-resume">when the
+CO cannot resume</a>. During a migration, preserve the meaning of issued
+positions where possible. A CO that keeps all positions never returns
+410. Track retention with publication times, not delivery dates. <a href="common/streams.html#retention">Tombstones</a> stay at least 720
+elapsed hours.</p>
+<h2 id="accept-an-order-once">Accept an order once</h2>
+<h3 id="recognise-retries-before-checking-todays-offer">Recognise
+retries before checking today&#39;s offer</h3>
+<p>The CO applies the <a href="common/mutations.html#post-retries">common POST rules</a> first
+and compares the original instruction. <strong>Example:</strong> the CO
+accepts an order at 23:59 and the reply is lost. The ordering window
+closes at midnight. At 00:01 the SP repeats the request. The CO returns
+the existing order, not a new eligibility decision.</p>
+<h3 id="decide-whether-a-new-order-can-proceed">Decide whether a new
+order can proceed</h3>
+<p>The CO <a href="spec/orders.html#when-the-co-must-reject-at-post">rejects known
+failures at POST</a> and creates no order only to fail later. It checks
+in the order of the <a href="spec/orders.html#accepting-an-order">acceptance table</a>. It
+checks the ordering SP&#39;s own live subscriptions before the activation
+slot, and <a href="spec/orders.html#pending-orders">pending orders</a>
+together with acceptance. It never queues a second order behind a busy
+slot. Each rejection reason is in <a href="common/errors.html">errors</a>.</p>
+<p>If an obstacle may clear before a future order is due, the CO accepts
+the order and checks again at start. If the obstacle remains during
+execution, the order ends <code>DONE_FAILED</code> with the reason.
+Before a conditional release, <a href="spec/takeovers.html#checking-delivery-before-release">known
+delivery failure</a> cancels both waiting orders instead.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Scope</th>
+<th>Competing operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activation</td>
+<td>Access and service type, <strong>all SPs</strong></td>
+<td>ACTIVATE, even at different speeds</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>Subscription</td>
+<td>CHANGE or DEACTIVATE</td>
+</tr>
+<tr>
+<td>Suspension</td>
+<td>Subscription</td>
+<td>SUSPEND or RESUME</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>Subscription</td>
+<td>RELEASE, placed only by the CO</td>
+</tr>
+</tbody>
+</table>
+<p>A slot is busy while an order is <code>RECEIVED</code> or
+<code>IN_PROGRESS</code>, and gives <code>409 ORDER_PENDING</code>.
+Subscription slots are independent: a pending termination does not block
+a suspension.</p>
+<p>For a competing ACTIVATE, apply the <a href="spec/orders.html#replacing-a-pending-activation">replacement
+rule</a> whether or not a RELEASE is waiting. A rejected request leaves
+the original intact.</p>
+<p>The CO commits acceptance, the order ID, the key binding, agreed
+terms and related order changes in one step. It returns 201 with the
+order, or its final state if execution finished during the request.</p>
+<h3 id="protect-edits-from-concurrent-work">Protect edits from
+concurrent work</h3>
+<p>Every PATCH and PUT follows the <a href="common/mutations.html#preventing-lost-updates">shared edit
+conditions</a>. Order edits add:</p>
+<ul>
+<li>An empty order PATCH still needs <code>RECEIVED</code>. A matching
+no-op publishes nothing.</li>
+<li>A date change keeps the agreed price. A new service selection
+triggers a new catalogue, listing, window and price check, and keeps the
+service type.</li>
+<li>A cancellation PATCH returns 200 with the cancelled order and tag.
+Later edits get <code>409 ORDER_NOT_MODIFIABLE</code>.</li>
+</ul>
+<h3 id="use-one-revision-for-reads-and-edits">Use one revision for reads
+and edits</h3>
+<p>One way to issue <a href="common/caching.html#implementing-validators">strong ETags</a>:
+store a counter with each resource and use its decimal digits as the
+token.</p>
+<table>
+<thead>
+<tr>
+<th>Action on one order</th>
+<th style="text-align: right;">Stored revision</th>
+<th>HTTP ETag</th>
+<th>Stream <code>etag</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td style="text-align: right;">1</td>
+<td><code>&quot;1&quot;</code></td>
+<td><code>&quot;1&quot;</code></td>
+</tr>
+<tr>
+<td>Change the date</td>
+<td style="text-align: right;">2</td>
+<td><code>&quot;2&quot;</code></td>
+<td><code>&quot;2&quot;</code></td>
+</tr>
+<tr>
+<td>Set the same date</td>
+<td style="text-align: right;">2</td>
+<td><code>&quot;2&quot;</code></td>
+<td><code>&quot;2&quot;</code></td>
+</tr>
+<tr>
+<td>Restore the original date</td>
+<td style="text-align: right;">3</td>
+<td><code>&quot;3&quot;</code></td>
+<td><code>&quot;3&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<p>The CO compares <code>If-Match</code> with the quoted token as text.
+In one transaction it checks the revision, applies the edit and
+increments each affected counter. A switch date edit changes both
+orders. Counters are shared across instances and survive restarts.
+Proxies must not rewrite responses. Use the HTTP library for <a href="common/caching.html#evaluating-conditions"><code>If-None-Match</code></a>,
+and issue no weak tags. If a deployment changes the bytes, the CO gives
+the affected representations fresh tags.</p>
+<h2 id="coordinate-a-takeover">Coordinate a takeover</h2>
+<p>Use the <a href="spec/orders.html#activationpolicy">activation
+policy</a> to decide whether to accept a booking. If live service needs
+a new RELEASE, the CO <a href="spec/takeovers.html#starting-a-takeover">creates the pair</a> in
+the normal order slots.</p>
+<h3 id="reference-model-one-switch-two-order-views">Reference model: one
+switch, two order views</h3>
+<p>ACTIVATE and RELEASE are two SPs&#39; views of one switch.
+<strong>RELEASE is a restricted view for the losing SP.</strong> It is
+still an order. The losing SP can reschedule it or object with the
+ordinary <a href="spec/orders.html#patch">order PATCH</a>.</p>
+<p>The CO may keep one switch record with a RELEASE ID and the current
+ACTIVATE ID. The record holds each <a href="spec/takeovers.html#scheduling-the-release">date</a> and the
+shared execution phase. DEACTIVATE stays outside it. Each order keeps
+its own owner, revision, outcome and history. The CO builds each <a href="spec/orders.html#fields">order</a> from the fields its owner can
+see.</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Order data</th>
+<th><code>takeover</code> while paired</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACTIVATE</td>
+<td>A, service, price, policy and gaining SP references</td>
+<td><code>releaseNotBefore</code> = R</td>
+</tr>
+<tr>
+<td>RELEASE</td>
+<td>R and the losing subscription ID</td>
+<td><code>activationOrderId</code> = ACTIVATE ID,
+<code>activationNotBefore</code> = A, <code>latestReleaseAt</code> =
+fixed limit</td>
+</tr>
+</tbody>
+</table>
+<p>Each side&#39;s date is its <code>notBefore</code>. If A is absent, omit
+it from both views. RELEASE never shows the gaining SP&#39;s service, price
+or references.</p>
+<p>The CO derives both states from the same work. When one side is
+final, it returns the saved representation.</p>
+<table>
+<thead>
+<tr>
+<th>Work on the switch</th>
+<th>ACTIVATE</th>
+<th>RELEASE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waiting for the switch</td>
+<td>RECEIVED</td>
+<td>RECEIVED</td>
+</tr>
+<tr>
+<td>Conditional disconnect running</td>
+<td>IN_PROGRESS</td>
+<td>IN_PROGRESS</td>
+</tr>
+<tr>
+<td>Provisioning after successful release</td>
+<td>IN_PROGRESS</td>
+<td>DONE_SUCCESS</td>
+</tr>
+<tr>
+<td>Provisioning finished</td>
+<td>DONE_SUCCESS with the new subscription ID, or DONE_FAILED</td>
+<td>Unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>For <a href="spec/takeovers.html#failure-and-recovery">failure</a> or
+<a href="spec/takeovers.html#consent-objection-and-withdrawal">cancellation</a>,
+each side records its own result. The CO commits changed views and their
+<a href="spec/takeovers.html#concurrency-and-atomicity">publication
+obligations</a> in one transaction per decision. No transaction stays
+open during provisioning.</p>
+<p><strong>Replacement:</strong> keep the release side of the record.
+Finalise the displaced ACTIVATE as CANCELLED with <code>TAKEOVER</code>
+and no <code>takeover</code> field. Point the record at the new
+ACTIVATE. Publish all three orders to their respective owners. A timer
+for the old pair cannot authorise work on the new pair: use the current
+dates and service at dispatch.</p>
+<p><strong>Example:</strong> <a href="spec/subscriptions.html#ending-delivery">customer notice ends
+delivery first</a>. RELEASE becomes CANCELLED with
+<code>SUBSCRIPTION_ENDED</code> and its last copy of A. ACTIVATE
+continues as an ordinary waiting order without <code>takeover</code>,
+and a later edit to A changes only ACTIVATE. Replacement now affects
+only the two activations.</p>
+<h3 id="try-a-date-change">Try a date change</h3>
+<p>The gaining SP moves activation from day 10 to day 60. The CO handles
+<a href="spec/takeovers.html#concurrency-and-atomicity">both changed
+views</a> as usual. The losing SP sees day 60 on RELEASE, with its own
+date and limit unchanged. Consent to release on day 1 does not bring
+activation forward.</p>
+<h3 id="reuse-order-processing">Reuse order processing</h3>
+<p>The CO uses the <a href="spec/takeovers.html#executing-the-switch">priority table</a> to
+choose work, not to accept it. An upgrade can run today although RELEASE
+is due, if ACTIVATE is a week away. Record the upgrade as a real
+delivery period.</p>
+<p>The CO may poll for eligible work, or reconsider it when a date
+arrives, an order changes, or running work ends. It checks eligibility
+at dispatch. Repeated edits must not push a due upgrade to the back.
+With no conflicting work running on the losing subscription:</p>
+<p><img role="img" aria-label="diagram" src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgY2xhc3M9ImZsb3djaGFydCIgc3R5bGU9Im1heC13aWR0aDogODk5Ljk2OXB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB0cmFuc3BhcmVudDsiIHZpZXdCb3g9IjQgNCA4OTkuOTY4NzUgMzI4IiByb2xlPSJncmFwaGljcy1kb2N1bWVudCBkb2N1bWVudCIgYXJpYS1yb2xlZGVzY3JpcHRpb249ImZsb3djaGFydC12MiI+PHN0eWxlPiNteS1zdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O2ZpbGw6IzMzMzt9QGtleWZyYW1lcyBlZGdlLWFuaW1hdGlvbi1mcmFtZXtmcm9te3N0cm9rZS1kYXNob2Zmc2V0OjA7fX1Aa2V5ZnJhbWVzIGRhc2h7dG97c3Ryb2tlLWRhc2hvZmZzZXQ6MDt9fSNteS1zdmcgLmVkZ2UtYW5pbWF0aW9uLXNsb3d7c3Ryb2tlLWRhc2hhcnJheTo5LDUhaW1wb3J0YW50O3N0cm9rZS1kYXNob2Zmc2V0OjkwMDthbmltYXRpb246ZGFzaCA1MHMgbGluZWFyIGluZmluaXRlO3N0cm9rZS1saW5lY2FwOnJvdW5kO30jbXktc3ZnIC5lZGdlLWFuaW1hdGlvbi1mYXN0e3N0cm9rZS1kYXNoYXJyYXk6OSw1IWltcG9ydGFudDtzdHJva2UtZGFzaG9mZnNldDo5MDA7YW5pbWF0aW9uOmRhc2ggMjBzIGxpbmVhciBpbmZpbml0ZTtzdHJva2UtbGluZWNhcDpyb3VuZDt9I215LXN2ZyAuZXJyb3ItaWNvbntmaWxsOiM1NTIyMjI7fSNteS1zdmcgLmVycm9yLXRleHR7ZmlsbDojNTUyMjIyO3N0cm9rZTojNTUyMjIyO30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy1ub3JtYWx7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuZWRnZS10aGlja25lc3MtdGhpY2t7c3Ryb2tlLXdpZHRoOjMuNXB4O30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tc29saWR7c3Ryb2tlLWRhc2hhcnJheTowO30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy1pbnZpc2libGV7c3Ryb2tlLXdpZHRoOjA7ZmlsbDpub25lO30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tZGFzaGVke3N0cm9rZS1kYXNoYXJyYXk6Mzt9I215LXN2ZyAuZWRnZS1wYXR0ZXJuLWRvdHRlZHtzdHJva2UtZGFzaGFycmF5OjI7fSNteS1zdmcgLm1hcmtlcntmaWxsOiMzMzMzMzM7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgLm1hcmtlci5jcm9zc3tzdHJva2U6IzMzMzMzMzt9I215LXN2ZyBzdmd7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNnB4O30jbXktc3ZnIHB7bWFyZ2luOjA7fSNteS1zdmcgLmxhYmVse2ZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjtjb2xvcjojMzMzO30jbXktc3ZnIC5jbHVzdGVyLWxhYmVsIHRleHR7ZmlsbDojMzMzO30jbXktc3ZnIC5jbHVzdGVyLWxhYmVsIHNwYW57Y29sb3I6IzMzMzt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCBzcGFuIHB7YmFja2dyb3VuZC1jb2xvcjp0cmFuc3BhcmVudDt9I215LXN2ZyAubGFiZWwgdGV4dCwjbXktc3ZnIHNwYW57ZmlsbDojMzMzO2NvbG9yOiMzMzM7fSNteS1zdmcgLm5vZGUgcmVjdCwjbXktc3ZnIC5ub2RlIGNpcmNsZSwjbXktc3ZnIC5ub2RlIGVsbGlwc2UsI215LXN2ZyAubm9kZSBwb2x5Z29uLCNteS1zdmcgLm5vZGUgcGF0aHtmaWxsOiNFQ0VDRkY7c3Ryb2tlOiM5MzcwREI7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAucm91Z2gtbm9kZSAubGFiZWwgdGV4dCwjbXktc3ZnIC5ub2RlIC5sYWJlbCB0ZXh0LCNteS1zdmcgLmltYWdlLXNoYXBlIC5sYWJlbCwjbXktc3ZnIC5pY29uLXNoYXBlIC5sYWJlbHt0ZXh0LWFuY2hvcjptaWRkbGU7fSNteS1zdmcgLm5vZGUgLmthdGV4IHBhdGh7ZmlsbDojMDAwO3N0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLnJvdWdoLW5vZGUgLmxhYmVsLCNteS1zdmcgLm5vZGUgLmxhYmVsLCNteS1zdmcgLmltYWdlLXNoYXBlIC5sYWJlbCwjbXktc3ZnIC5pY29uLXNoYXBlIC5sYWJlbHt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAubm9kZS5jbGlja2FibGV7Y3Vyc29yOnBvaW50ZXI7fSNteS1zdmcgLnJvb3QgLmFuY2hvciBwYXRoe2ZpbGw6IzMzMzMzMyFpbXBvcnRhbnQ7c3Ryb2tlLXdpZHRoOjA7c3Ryb2tlOiMzMzMzMzM7fSNteS1zdmcgLmFycm93aGVhZFBhdGh7ZmlsbDojMzMzMzMzO30jbXktc3ZnIC5lZGdlUGF0aHMgLnBhdGh7c3Ryb2tlOiMzMzMzMzM7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuZmxvd2NoYXJ0LWxpbmt7c3Ryb2tlOiMzMzMzMzM7ZmlsbDpub25lO30jbXktc3ZnIC5lZGdlTGFiZWx7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO3RleHQtYWxpZ246Y2VudGVyO30jbXktc3ZnIC5lZGdlTGFiZWwgcHtiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7fSNteS1zdmcgLmVkZ2VMYWJlbCByZWN0e29wYWNpdHk6MC41O2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTtmaWxsOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7fSNteS1zdmcgLmxhYmVsQmtne2JhY2tncm91bmQtY29sb3I6cmdiYSgyMzIsIDIzMiwgMjMyLCAwLjUpO30jbXktc3ZnIC5jbHVzdGVyIHJlY3R7ZmlsbDojZmZmZmRlO3N0cm9rZTojYWFhYTMzO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLmNsdXN0ZXIgdGV4dHtmaWxsOiMzMzM7fSNteS1zdmcgLmNsdXN0ZXIgc3Bhbntjb2xvcjojMzMzO30jbXktc3ZnIC5ub2RlIC5jb2xsYXBzZWQtaW5kaWNhdG9ye2ZpbGw6I2FhYWEzMztzdHJva2U6bm9uZTtvcGFjaXR5OjAuNjt9I215LXN2ZyAubm9kZSAuY29sbGFwc2VkLXNlcGFyYXRvcntzdHJva2U6I2FhYWEzMztzdHJva2Utd2lkdGg6MC43NXB4O30jbXktc3ZnIGRpdi5tZXJtYWlkVG9vbHRpcHtwb3NpdGlvbjphYnNvbHV0ZTt0ZXh0LWFsaWduOmNlbnRlcjttYXgtd2lkdGg6MjAwcHg7cGFkZGluZzoycHg7Zm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxMnB4O2JhY2tncm91bmQ6aHNsKDgwLCAxMDAlLCA5Ni4yNzQ1MDk4MDM5JSk7Ym9yZGVyOjFweCBzb2xpZCAjYWFhYTMzO2JvcmRlci1yYWRpdXM6MnB4O3BvaW50ZXItZXZlbnRzOm5vbmU7ei1pbmRleDoxMDA7fSNteS1zdmcgLmZsb3djaGFydFRpdGxlVGV4dHt0ZXh0LWFuY2hvcjptaWRkbGU7Zm9udC1zaXplOjE4cHg7ZmlsbDojMzMzO30jbXktc3ZnIHJlY3QudGV4dHtmaWxsOm5vbmU7c3Ryb2tlLXdpZHRoOjA7fSNteS1zdmcgLmljb24tc2hhcGUsI215LXN2ZyAuaW1hZ2Utc2hhcGV7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO3RleHQtYWxpZ246Y2VudGVyO30jbXktc3ZnIC5pY29uLXNoYXBlIHAsI215LXN2ZyAuaW1hZ2Utc2hhcGUgcHtiYWNrZ3JvdW5kLWNvbG9yOnJnYmEoMjMyLDIzMiwyMzIsIDAuOCk7cGFkZGluZzoycHg7fSNteS1zdmcgLmljb24tc2hhcGUgLmxhYmVsIHJlY3QsI215LXN2ZyAuaW1hZ2Utc2hhcGUgLmxhYmVsIHJlY3R7b3BhY2l0eTowLjU7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDIzMiwyMzIsMjMyLCAwLjgpO2ZpbGw6cmdiYSgyMzIsMjMyLDIzMiwgMC44KTt9I215LXN2ZyAubGFiZWwtaWNvbntkaXNwbGF5OmlubGluZS1ibG9jaztoZWlnaHQ6MWVtO292ZXJmbG93OnZpc2libGU7dmVydGljYWwtYWxpZ246LTAuMTI1ZW07fSNteS1zdmcgLm5vZGUgLmxhYmVsLWljb24gcGF0aHtmaWxsOmN1cnJlbnRDb2xvcjtzdHJva2U6cmV2ZXJ0O3N0cm9rZS13aWR0aDpyZXZlcnQ7fSNteS1zdmcgLm5vZGUgLm5lby1ub2Rle3N0cm9rZTojOTM3MERCO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgcmVjdCwjbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLmNsdXN0ZXIgcmVjdCwjbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgcG9seWdvbntzdHJva2U6IzkzNzBEQjtmaWx0ZXI6ZHJvcC1zaGFkb3coMXB4IDJweCAycHggcmdiYSgxODUsIDE4NSwgMTg1LCAxKSk7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0uc3dpbWxhbmUuY2x1c3RlciByZWN0e2ZpbHRlcjpub25lO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgcGF0aHtzdHJva2U6IzkzNzBEQjtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgLm91dGVyLXBhdGh7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgLm5lby1saW5lIHBhdGh7c3Ryb2tlOiM5MzcwREI7ZmlsdGVyOm5vbmU7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSBjaXJjbGV7c3Ryb2tlOiM5MzcwREI7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgY2lyY2xlIC5zdGF0ZS1zdGFydHtmaWxsOiMwMDAwMDA7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0uaWNvbi1zaGFwZSAuaWNvbntmaWxsOiM5MzcwREI7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLmljb24tc2hhcGUgLmljb24tbmVvIHBhdGh7c3Ryb2tlOiM5MzcwREI7ZmlsdGVyOmRyb3Atc2hhZG93KDFweCAycHggMnB4IHJnYmEoMTg1LCAxODUsIDE4NSwgMSkpO31AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKXsjbXktc3ZnIC5ub2RlIC5sYWJlbC1jb250YWluZXIsI215LXN2ZyByZWN0LmFjdG9yLCNteS1zdmcgLmxhYmVsQm94e2ZpbGw6cmdiKDI1LCA0NSwgNjUpIWltcG9ydGFudDtzdHJva2U6cmdiKDEyNywgMTY5LCAyMDkpIWltcG9ydGFudDt9I215LXN2ZyAubm9kZUxhYmVsLCNteS1zdmcgLmVkZ2VMYWJlbCwjbXktc3ZnIC5lZGdlTGFiZWwgcHtjb2xvcjpyZ2IoMjI4LCAyMzAsIDIzMykhaW1wb3J0YW50O30jbXktc3ZnIC5lZGdlTGFiZWwsI215LXN2ZyAuZWRnZUxhYmVsIHAsI215LXN2ZyAubGFiZWxCa2d7YmFja2dyb3VuZDpyZ2IoMTksIDIxLCAyNCkhaW1wb3J0YW50O30jbXktc3ZnIC5mbG93Y2hhcnQtbGluaywjbXktc3ZnIC5hY3Rvci1saW5lLCNteS1zdmcgLm1lc3NhZ2VMaW5lMCwjbXktc3ZnIC5tZXNzYWdlTGluZTEsI215LXN2ZyAubG9vcExpbmV7c3Ryb2tlOnJnYigxNTYsIDE5MiwgMjI2KSFpbXBvcnRhbnQ7fSNteS1zdmcgbWFya2VyIHBhdGh7ZmlsbDpyZ2IoMTU2LCAxOTIsIDIyNikhaW1wb3J0YW50O3N0cm9rZTpyZ2IoMTU2LCAxOTIsIDIyNikhaW1wb3J0YW50O30jbXktc3ZnIHRleHQsI215LXN2ZyB0c3BhbntmaWxsOnJnYigyMjgsIDIzMCwgMjMzKSFpbXBvcnRhbnQ7fSNteS1zdmcgcmVjdC5ub3Rle2ZpbGw6cmdiKDc0LCA2MywgMTgpIWltcG9ydGFudDtzdHJva2U6cmdiKDIxMSwgMTg0LCAxMDApIWltcG9ydGFudDt9fSNteS1zdmcgOnJvb3R7LS1tZXJtYWlkLWZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjt9PC9zdHlsZT48Zz48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDAgTCAxMCA1IEwgMCAxMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iNC41IiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDUgTCAxMCAxMCBMIDEwIDAgeiIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbiIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMS41IDE0IiByZWZYPSIxMS41IiByZWZZPSI3IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMC41IiBtYXJrZXJIZWlnaHQ9IjE0IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMCAwIEwgMTEuNSA3IEwgMCAxNCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAwOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRTdGFydC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTEuNSAxNCIgcmVmWD0iMSIgcmVmWT0iNyIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEuNSIgbWFya2VySGVpZ2h0PSIxNCIgb3JpZW50PSJhdXRvIj48cG9seWdvbiBwb2ludHM9IjAsNyAxMS41LDE0IDExLjUsMCIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMDsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNpcmNsZUVuZCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iMTEiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY2lyY2xlU3RhcnQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9Ii0xIiByZWZZPSI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNpcmNsZUVuZC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlk9IjUiIHJlZlg9IjEyLjI1IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxNCIgbWFya2VySGVpZ2h0PSIxNCIgb3JpZW50PSJhdXRvIj48Y2lyY2xlIGN4PSI1IiBjeT0iNSIgcj0iNSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMDsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNpcmNsZVN0YXJ0LW1hcmdpbiIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iLTIiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjE0IiBtYXJrZXJIZWlnaHQ9IjE0IiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAwOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY3Jvc3NFbmQiIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTEgMTEiIHJlZlg9IjEyIiByZWZZPSI1LjIiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jcm9zc1N0YXJ0IiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDExIDExIiByZWZYPSItMSIgcmVmWT0iNS4yIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMSIgbWFya2VySGVpZ2h0PSIxMSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBsIDksOSBNIDEwLDEgbCAtOSw5IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY3Jvc3NFbmQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGNyb3NzIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDE1IDE1IiByZWZYPSIxNy43IiByZWZZPSI3LjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJIZWlnaHQ9IjEyIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIEwgMTQsMTQgTSAxLDE0IEwgMTQsMSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMi41OyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY3Jvc3NTdGFydC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTUgMTUiIHJlZlg9Ii0zLjUiIHJlZlk9IjcuNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iMTIiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgTCAxNCwxNCBNIDEsMTQgTCAxNCwxIiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyLjU7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PGcgY2xhc3M9InJvb3QiPjxnIGNsYXNzPSJjbHVzdGVycyIvPjxnIGNsYXNzPSJlZGdlcyBlZGdlUGF0aHMiPjxwYXRoIGQ9Ik0xNDgsMTEwLjY2NjY2NjY2NjY2NjY2TDE2MC45Mjg5MzIxODgxMzQ1MiwxMTAuNjY2NjY2NjY2NjY2NjZRMTY4LDExMC42NjY2NjY2NjY2NjY2NiAxNjgsMTAzLjU5NTU5ODg1NDgwMTE4TDE2OCw3MS4wNzEwNjc4MTE4NjU0OFExNjgsNjQgMTc1LjA3MTA2NzgxMTg2NTQ4LDY0TDI0Ni42NTYyNSw2NCIgaWQ9Im15LXN2Zy1MX0RfTl8wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIiBzdHlsZT0ic3Ryb2tlLWRhc2hhcnJheTogMCAwIDEzNS45OTQ1Njc4NzEwOTM3NSA0OyBzdHJva2UtZGFzaG9mZnNldDogMDs7IiBkYXRhLWVkZ2U9InRydWUiIGRhdGEtZXQ9ImVkZ2UiIGRhdGEtaWQ9IkxfRF9OXzAiIGRhdGEtcG9pbnRzPSJXM3NpZUNJNk1UUTRMQ0o1SWpveE1UQXVOalkyTmpZMk5qWTJOalkyTmpaOUxIc2llQ0k2TVRZNExDSjVJam94TVRBdU5qWTJOalkyTmpZMk5qWTJOalo5TEhzaWVDSTZNVFk0TENKNUlqbzJOSDBzZXlKNElqb3lOVEF1TmpVMk1qVXNJbmtpT2pZMGZWMD0iIGRhdGEtbG9vaz0ibmVvIiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luKSIvPjxwYXRoIGQ9Ik0xNDgsMTI1LjMzMzMzMzMzMzMzMzMxTDE2MC45Mjg5MzIxODgxMzQ1MiwxMjUuMzMzMzMzMzMzMzMzMzFRMTY4LDEyNS4zMzMzMzMzMzMzMzMzMSAxNjgsMTMyLjQwNDQwMTE0NTE5ODhMMTY4LDE2NC45Mjg5MzIxODgxMzQ1MlExNjgsMTcyIDE3NS4wNzEwNjc4MTE4NjU0OCwxNzJMMjU3LjMyMjkxNjY2NjY2NjYzLDE3MiIgaWQ9Im15LXN2Zy1MX0RfU18wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIiBzdHlsZT0ic3Ryb2tlLWRhc2hhcnJheTogMCAwIDE0Ni42NjEyMjQzNjUyMzQzOCA0OyBzdHJva2UtZGFzaG9mZnNldDogMDs7IiBkYXRhLWVkZ2U9InRydWUiIGRhdGEtZXQ9ImVkZ2UiIGRhdGEtaWQ9IkxfRF9TXzAiIGRhdGEtcG9pbnRzPSJXM3NpZUNJNk1UUTRMQ0o1SWpveE1qVXVNek16TXpNek16TXpNek16TXpGOUxIc2llQ0k2TVRZNExDSjVJam94TWpVdU16TXpNek16TXpNek16TXpNekY5TEhzaWVDSTZNVFk0TENKNUlqb3hOeko5TEhzaWVDSTZNall4TGpNeU1qa3hOalkyTmpZMk5qWXpMQ0o1SWpveE56SjlYUT09IiBkYXRhLWxvb2s9Im5lbyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbikiLz48cGF0aCBkPSJNMzk3LjMyMjkxNjY2NjY2NjYzLDE2NC42NjY2NjY2NjY2NjY2Nkw0MTUuNTg1MTgyMTg4MTM0NSwxNjQuNjY2NjY2NjY2NjY2NjZRNDIyLjY1NjI1LDE2NC42NjY2NjY2NjY2NjY2NiA0MjIuNjU2MjUsMTU3LjU5NTU5ODg1NDgwMTE4TDQyMi42NTYyNSw4Ny4wNzEwNjc4MTE4NjU0NVE0MjIuNjU2MjUsNzkuOTk5OTk5OTk5OTk5OTcgNDI5LjcyNzMxNzgxMTg2NTUsNzkuOTk5OTk5OTk5OTk5OTdMNTAxLjMxMjUsODAiIGlkPSJteS1zdmctTF9TX1ZfMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayIgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDAgMCAxNzkuMzI3OTg3NjcwODk4NDQgNDsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7OyIgZGF0YS1lZGdlPSJ0cnVlIiBkYXRhLWV0PSJlZGdlIiBkYXRhLWlkPSJMX1NfVl8wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZNemszTGpNeU1qa3hOalkyTmpZMk5qWXpMQ0o1SWpveE5qUXVOalkyTmpZMk5qWTJOalkyTmpaOUxIc2llQ0k2TkRJeUxqWTFOakkxTENKNUlqb3hOalF1TmpZMk5qWTJOalkyTmpZMk5qWjlMSHNpZUNJNk5ESXlMalkxTmpJMUxDSjVJam8zT1M0NU9UazVPVGs1T1RrNU9UazVOMzBzZXlKNElqbzFNRFV1TXpFeU5Td2llU0k2T0RCOVhRPT0iIGRhdGEtbG9vaz0ibmVvIiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luKSIvPjxwYXRoIGQ9Ik02NDEuMzEyNSw2OC42NjY2NjY2NjY2NjY2OUw2NTQuMjQxNDMyMTg4MTM0NSw2OC42NjY2NjY2NjY2NjY2OVE2NjEuMzEyNSw2OC42NjY2NjY2NjY2NjY2OSA2NjEuMzEyNSw2MS41OTU1OTg4NTQ4MDEyMUw2NjEuMzEyNSw0My4wNzEwNjc4MTE4NjU0NzZRNjYxLjMxMjUsMzYgNjY4LjM4MzU2NzgxMTg2NTUsMzZMNzM5Ljk2ODc1LDM2IiBpZD0ibXktc3ZnLUxfVl9YXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMTIxLjk5NDY0NDE2NTAzOTA2IDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9WX1hfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TmpReExqTXhNalVzSW5raU9qWTRMalkyTmpZMk5qWTJOalkyTmpZNWZTeDdJbmdpT2pZMk1TNHpNVEkxTENKNUlqbzJPQzQyTmpZMk5qWTJOalkyTmpZMk9YMHNleUo0SWpvMk5qRXVNekV5TlN3aWVTSTZNelo5TEhzaWVDSTZOelF6TGprMk9EYzFMQ0o1SWpvek5uMWQiIGRhdGEtbG9vaz0ibmVvIiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luKSIvPjxwYXRoIGQ9Ik02NDEuMzEyNSw5MS4zMzMzMzMzMzMzMzMzNEw2NTQuMjQxNDMyMTg4MTM0NSw5MS4zMzMzMzMzMzMzMzMzNFE2NjEuMzEyNSw5MS4zMzMzMzMzMzMzMzMzNCA2NjEuMzEyNSw5OC40MDQ0MDExNDUxOTg4Mkw2NjEuMzEyNSwxMTYuOTI4OTMyMTg4MTM0NTFRNjYxLjMxMjUsMTIzLjk5OTk5OTk5OTk5OTk5IDY2OC4zODM1Njc4MTE4NjU1LDEyMy45OTk5OTk5OTk5OTk5OUw3MzkuOTY4NzUsMTIzLjk5OTk5OTk5OTk5OTk5IiBpZD0ibXktc3ZnLUxfVl9SXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMTIxLjk5NDY0NDE2NTAzOTA2IDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9WX1JfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TmpReExqTXhNalVzSW5raU9qa3hMak16TXpNek16TXpNek16TXpNMGZTeDdJbmdpT2pZMk1TNHpNVEkxTENKNUlqbzVNUzR6TXpNek16TXpNek16TXpNek5IMHNleUo0SWpvMk5qRXVNekV5TlN3aWVTSTZNVEl6TGprNU9UazVPVGs1T1RrNU9UazVmU3g3SW5naU9qYzBNeTQ1TmpnM05Td2llU0k2TVRJekxqazVPVGs1T1RrNU9UazVPVGs1ZlYwPSIgZGF0YS1sb29rPSJuZW8iIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZC1tYXJnaW4pIi8+PHBhdGggZD0iTTM5Ny4zMjI5MTY2NjY2NjY2MywxNzkuMzMzMzMzMzMzMzMzMzFMNDE1LjU4NTE4MjE4ODEzNDUsMTc5LjMzMzMzMzMzMzMzMzMxUTQyMi42NTYyNSwxNzkuMzMzMzMzMzMzMzMzMzEgNDIyLjY1NjI1LDE4Ni40MDQ0MDExNDUxOTg4TDQyMi42NTYyNSwyNDguOTI4OTMyMTg4MTM0NTJRNDIyLjY1NjI1LDI1NiA0MjkuNzI3MzE3ODExODY1NSwyNTZMNTAxLjMxMjUsMjU2IiBpZD0ibXktc3ZnLUxfU19DXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMTcxLjMyNzk3MjQxMjEwOTM4IDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9TX0NfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TXprM0xqTXlNamt4TmpZMk5qWTJOall6TENKNUlqb3hOemt1TXpNek16TXpNek16TXpNek16RjlMSHNpZUNJNk5ESXlMalkxTmpJMUxDSjVJam94TnprdU16TXpNek16TXpNek16TXpNekY5TEhzaWVDSTZOREl5TGpZMU5qSTFMQ0o1SWpveU5UWjlMSHNpZUNJNk5UQTFMak14TWpVc0lua2lPakkxTm4xZCIgZGF0YS1sb29rPSJuZW8iIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZC1tYXJnaW4pIi8+PHBhdGggZD0iTTY0MS4zMTI1LDI1Mi42NjY2NjY2NjY2NjY2Nkw2NTQuMjQxNDMyMTg4MTM0NSwyNTIuNjY2NjY2NjY2NjY2NjZRNjYxLjMxMjUsMjUyLjY2NjY2NjY2NjY2NjY2IDY2MS4zMTI1LDI0NS41OTU1OTg4NTQ4MDExOEw2NjEuMzEyNSwyMTkuMDcxMDY3ODExODY1NDhRNjYxLjMxMjUsMjEyIDY2OC4zODM1Njc4MTE4NjU1LDIxMkw3MzkuOTY4NzUsMjEyIiBpZD0ibXktc3ZnLUxfQ19VXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMTI5Ljk5NDY0NDE2NTAzOTA2IDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9DX1VfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TmpReExqTXhNalVzSW5raU9qSTFNaTQyTmpZMk5qWTJOalkyTmpZMk5uMHNleUo0SWpvMk5qRXVNekV5TlN3aWVTSTZNalV5TGpZMk5qWTJOalkyTmpZMk5qWTJmU3g3SW5naU9qWTJNUzR6TVRJMUxDSjVJam95TVRKOUxIc2llQ0k2TnpRekxqazJPRGMxTENKNUlqb3lNVEo5WFE9PSIgZGF0YS1sb29rPSJuZW8iIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZC1tYXJnaW4pIi8+PHBhdGggZD0iTTY0MS4zMTI1LDI1OS4zMzMzMzMzMzMzMzMzTDY1NC4yNDE0MzIxODgxMzQ1LDI1OS4zMzMzMzMzMzMzMzMzUTY2MS4zMTI1LDI1OS4zMzMzMzMzMzMzMzMzIDY2MS4zMTI1LDI2Ni40MDQ0MDExNDUxOTg4TDY2MS4zMTI1LDI5Mi45Mjg5MzIxODgxMzQ1UTY2MS4zMTI1LDMwMCA2NjguMzgzNTY3ODExODY1NSwzMDBMNzM5Ljk2ODc1LDMwMCIgaWQ9Im15LXN2Zy1MX0NfV18wIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIiBzdHlsZT0ic3Ryb2tlLWRhc2hhcnJheTogMCAwIDEyOS45OTQ2Mjg5MDYyNSA0OyBzdHJva2UtZGFzaG9mZnNldDogMDs7IiBkYXRhLWVkZ2U9InRydWUiIGRhdGEtZXQ9ImVkZ2UiIGRhdGEtaWQ9IkxfQ19XXzAiIGRhdGEtcG9pbnRzPSJXM3NpZUNJNk5qUXhMak14TWpVc0lua2lPakkxT1M0ek16TXpNek16TXpNek16TXpmU3g3SW5naU9qWTJNUzR6TVRJMUxDSjVJam95TlRrdU16TXpNek16TXpNek16TXpNMzBzZXlKNElqbzJOakV1TXpFeU5Td2llU0k2TXpBd2ZTeDdJbmdpT2pjME15NDVOamczTlN3aWVTSTZNekF3ZlYwPSIgZGF0YS1sb29rPSJuZW8iIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZC1tYXJnaW4pIi8+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWxzIj48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTkuMzI4MTI1LCA2My41KSI+PGcgY2xhc3M9ImxhYmVsIiBkYXRhLWlkPSJMX0RfTl8wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTEuMzI4MTI1LCAtMTIpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjIuNjU2MjUiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIGNsYXNzPSJsYWJlbEJrZyIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlLWNlbGw7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMjAwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjxwPlllczwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTk5LjMyODEyNSwgMTcxLjUpIj48ZyBjbGFzcz0ibGFiZWwiIGRhdGEtaWQ9IkxfRF9TXzAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC05LjM5ODQzNzUsIC0xMikiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxOC43OTY4NzUiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIGNsYXNzPSJsYWJlbEJrZyIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlLWNlbGw7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMjAwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjxwPk5vPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NTMuOTg0Mzc1LCA3OS40OTk5OTk5OTk5OTk5NykiPjxnIGNsYXNzPSJsYWJlbCIgZGF0YS1pZD0iTF9TX1ZfMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTExLjMyODEyNSwgLTEyKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjIyLjY1NjI1IiBoZWlnaHQ9IjI0Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBjbGFzcz0ibGFiZWxCa2ciIHN0eWxlPSJkaXNwbGF5OiB0YWJsZS1jZWxsOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDIwMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48cD5ZZXM8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5Mi42NDA2MjUsIDM1LjUpIj48ZyBjbGFzcz0ibGFiZWwiIGRhdGEtaWQ9IkxfVl9YXzAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMS4zMjgxMjUsIC0xMikiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIyMi42NTYyNSIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgY2xhc3M9ImxhYmVsQmtnIiBzdHlsZT0iZGlzcGxheTogdGFibGUtY2VsbDsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAyMDBweDsgdGV4dC1hbGlnbjogY2VudGVyOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PHA+WWVzPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OTIuNjQwNjI1LCAxMjMuNDk5OTk5OTk5OTk5OTkpIj48ZyBjbGFzcz0ibGFiZWwiIGRhdGEtaWQ9IkxfVl9SXzAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC05LjM5ODQzNzUsIC0xMikiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxOC43OTY4NzUiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIGNsYXNzPSJsYWJlbEJrZyIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlLWNlbGw7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMjAwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjxwPk5vPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NTMuOTg0Mzc1LCAyNTUuNSkiPjxnIGNsYXNzPSJsYWJlbCIgZGF0YS1pZD0iTF9TX0NfMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTkuMzk4NDM3NSwgLTEyKSI+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjE4Ljc5Njg3NSIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgY2xhc3M9ImxhYmVsQmtnIiBzdHlsZT0iZGlzcGxheTogdGFibGUtY2VsbDsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAyMDBweDsgdGV4dC1hbGlnbjogY2VudGVyOyI+PHNwYW4gY2xhc3M9ImVkZ2VMYWJlbCI+PHA+Tm88L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5Mi42NDA2MjUsIDIxMS41KSI+PGcgY2xhc3M9ImxhYmVsIiBkYXRhLWlkPSJMX0NfVV8wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTEuMzI4MTI1LCAtMTIpIj48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMjIuNjU2MjUiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIGNsYXNzPSJsYWJlbEJrZyIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlLWNlbGw7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMjAwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjxwPlllczwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjkyLjY0MDYyNSwgMjk5LjUpIj48ZyBjbGFzcz0ibGFiZWwiIGRhdGEtaWQ9IkxfQ19XXzAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC05LjM5ODQzNzUsIC0xMikiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxOC43OTY4NzUiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIGNsYXNzPSJsYWJlbEJrZyIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlLWNlbGw7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMjAwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjxwPk5vPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PGcgY2xhc3M9Im5vZGVzIj48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IiBpZD0ibXktc3ZnLWZsb3djaGFydC1ELTAiIGRhdGEtbG9vaz0ibmVvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCwgMTE3Ljk5OTk5OTk5OTk5OTk5KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgcng9IjUiIHJ5PSI1IiB4PSItNjgiIHk9Ii0zMiIgd2lkdGg9IjEzNiIgaGVpZ2h0PSI2NCIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLCAtMjQpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSI0OCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxMjBweDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxwPkRFQUNUSVZBVEU8YnIgLz5kdWU/PC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IiBpZD0ibXktc3ZnLWZsb3djaGFydC1OLTEiIGRhdGEtbG9vaz0ibmVvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYuNjU2MjUsIDY0KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgeD0iLTc2IiB5PSItMzYiIHdpZHRoPSIxNTIiIGhlaWdodD0iNzIiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCwgLTI0KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNDgiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiB0YWJsZTsgd2hpdGUtc3BhY2U6IGJyZWFrLXNwYWNlczsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAxMjBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB3aWR0aDogMTIwcHg7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48cD5TdGFydCBERUFDVElWQVRFPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IiBpZD0ibXktc3ZnLWZsb3djaGFydC1TLTMiIGRhdGEtbG9vaz0ibmVvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjkuMzIyOTE2NjY2NjY2NjMsIDE3MikiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSI1IiByeT0iNSIgeD0iLTY4IiB5PSItMzIiIHdpZHRoPSIxMzYiIGhlaWdodD0iNjQiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCwgLTI0KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNDgiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiB0YWJsZTsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAxMjBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB3aWR0aDogMTIwcHg7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48cD5BQ1RJVkFURSBhbmQ8YnIgLz5SRUxFQVNFIGR1ZT88L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LVYtNSIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU3My4zMTI1LCA4MCkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHJ4PSI1IiByeT0iNSIgeD0iLTY4IiB5PSItNDQiIHdpZHRoPSIxMzYiIGhlaWdodD0iODgiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCwgLTM2KSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiB0YWJsZTsgd2hpdGUtc3BhY2U6IGJyZWFrLXNwYWNlczsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAxMjBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB3aWR0aDogMTIwcHg7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48cD5EZWxpdmVyeSBrbm93bjxiciAvPnRvIGJlIGltcG9zc2libGU/PC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IiBpZD0ibXktc3ZnLWZsb3djaGFydC1YLTciIGRhdGEtbG9vaz0ibmVvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MTkuOTY4NzUsIDM2KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgeD0iLTc2IiB5PSItMjQiIHdpZHRoPSIxNTIiIGhlaWdodD0iNDgiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCwgLTEyKSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiB0YWJsZTsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAxMjBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB3aWR0aDogMTIwcHg7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48cD5DYW5jZWwgYm90aDwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtUi05IiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODE5Ljk2ODc1LCAxMjMuOTk5OTk5OTk5OTk5OTkpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiB4PSItNzYiIHk9Ii0yNCIgd2lkdGg9IjE1MiIgaGVpZ2h0PSI0OCIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLCAtMTIpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxMjBweDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxwPlN0YXJ0IGJvdGg8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQiIGlkPSJteS1zdmctZmxvd2NoYXJ0LUMtMTEiIGRhdGEtbG9vaz0ibmVvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NzMuMzEyNSwgMjU2KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgcng9IjUiIHJ5PSI1IiB4PSItNjgiIHk9Ii0yMCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSI0MCIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLCAtMTIpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxMjBweDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxwPkNIQU5HRSBkdWU/PC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IiBpZD0ibXktc3ZnLWZsb3djaGFydC1VLTEzIiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODE5Ljk2ODc1LCAyMTIpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iIiB4PSItNzYiIHk9Ii0yNCIgd2lkdGg9IjE1MiIgaGVpZ2h0PSI0OCIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLCAtMTIpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIyNCI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxMjBweDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxwPlN0YXJ0IENIQU5HRTwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtVy0xNSIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgxOS45Njg3NSwgMzAwKSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgeD0iLTc2IiB5PSItMjQiIHdpZHRoPSIxNTIiIGhlaWdodD0iNDgiLz48ZyBjbGFzcz0ibGFiZWwiIHN0eWxlPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCwgLTEyKSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMjQiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJkaXNwbGF5OiB0YWJsZTsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgbGluZS1oZWlnaHQ6IDEuNTsgbWF4LXdpZHRoOiAxMjBweDsgdGV4dC1hbGlnbjogY2VudGVyOyB3aWR0aDogMTIwcHg7Ij48c3BhbiBjbGFzcz0ibm9kZUxhYmVsIj48cD5XYWl0PC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48L2c+PC9nPjwvZz48ZGVmcz48ZmlsdGVyIGlkPSJteS1zdmctZHJvcC1zaGFkb3ciIGhlaWdodD0iMTMwJSIgd2lkdGg9IjEzMCUiPjxmZURyb3BTaGFkb3cgZHg9IjQiIGR5PSI0IiBzdGREZXZpYXRpb249IjAiIGZsb29kLW9wYWNpdHk9IjAuMDYiIGZsb29kLWNvbG9yPSIjMDAwMDAwIi8+PC9maWx0ZXI+PC9kZWZzPjxkZWZzPjxmaWx0ZXIgaWQ9Im15LXN2Zy1kcm9wLXNoYWRvdy1zbWFsbCIgaGVpZ2h0PSIxNTAlIiB3aWR0aD0iMTUwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMiIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMCIgZmxvb2Qtb3BhY2l0eT0iMC4wNiIgZmxvb2QtY29sb3I9IiMwMDAwMDAiLz48L2ZpbHRlcj48L2RlZnM+PC9zdmc+" alt="diagram" /></p>
+<p><a href="spec/subscriptions.html#ending-delivery">Subscription-end
+handling</a> is the same as for customer notice. For a failed
+disconnect, see <a href="spec/takeovers.html#failure-and-recovery">failure and
+recovery</a>.</p>
+<h2 id="read-one-access-consistently">Read one access consistently</h2>
+<p>For the <a href="spec/accesses.html#orders-and-subscriptions-on-one-access">provisioning
+snapshot</a>, the CO reads visibility, both record sets and their tags
+in one consistent read. It does not join delayed stream copies. Test a
+termination racing this read: the SP must not see the pending
+termination with the subscription missing.</p>
+<h2 id="record-actual-delivery">Record actual delivery</h2>
+<p>The CO moves an order from <code>RECEIVED</code> to
+<code>IN_PROGRESS</code> when work starts, after <code>notBefore</code>.
+A cancellation happens before work starts, a failure after. Both carry a
+<a href="common/order-outcomes.html">reason</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Successful operation</th>
+<th>Record on the <a href="spec/subscriptions.html#publishing-delivery">subscription</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACTIVATE</td>
+<td>Create it. Copy both SP references and the agreed terms. Record
+<code>activatedAt</code>, activation fee and first period. Only now set
+<code>subscriptionId</code> on the ACTIVATE.</td>
+</tr>
+<tr>
+<td>CHANGE</td>
+<td>Start a new service period at the actual change. Keep the ID, state
+and activation fee.</td>
+</tr>
+<tr>
+<td>SUSPEND or RESUME</td>
+<td>Change the state. No new price period.</td>
+</tr>
+<tr>
+<td>DEACTIVATE or RELEASE</td>
+<td>Set <code>ENDED</code> and actual <code>endedAt</code>. Free the
+service slot, not a pending activation booking.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Make the result readable by subscription GET before
+publishing order success.</strong> The <a href="common/streams.html#streams-are-independent">streams are
+independent</a>, so an SP that sees <code>DONE_SUCCESS</code> first
+reads the subscription by ID. The CO keeps the individual record of an
+ended subscription until billing retention permits purge.</p>
+<p><a href="spec/accesses.html#removed-accesses">Physical removal of an
+access</a> comes before takeover handling. The CO ends its live
+subscriptions without inventing orders, and publishes the tombstone and
+each affected record. Losing visibility for one SP is not removal.</p>
+<h2 id="run-the-portal">Run the portal</h2>
+<p>The wholesale service, the retail product and the checkout session
+are separate. A customer who selects a product has not placed an
+order.</p>
+<ol type="1">
+<li><strong>Accept immutable <a href="spec/products.html#rules">products</a>.</strong> A replay returns
+the same value and ID. Retiring a service or removing it from a
+catalogue withdraws the SP&#39;s products for it, one tombstone each.</li>
+<li><strong>Make checkout reachable before activation.</strong> Allow
+HTTPS on port 443 to the <a href="spec_sp/web_portal.html#network-access">configured checkout
+hostname</a> only. Check all resolved destinations at configuration and
+enforcement. Test from the restricted network.</li>
+<li><strong>Recheck the selection at handover.</strong> Require the
+configured checkout, the exact product, an eligible access and open
+retail and wholesale windows. If the selection is gone, the customer
+chooses again. <a href="spec_sp/web_portal.html#rules">Sign the full
+selection</a> and the access, with no customer identity.</li>
+<li><strong>Rotate signing keys.</strong> Follow the <a href="spec/portal_keys.html#rotation">rotation rules for the JSON Web
+Key Set (JWKS)</a>.</li>
+<li><strong>Wait for the SP&#39;s order.</strong> Checkout handles identity,
+credit and agreement, even if the CO hosts it. The browser POST is not
+consent. The CO accepts an ordinary ACTIVATE under the wholesale rules
+of that time, with no portal token.</li>
+</ol>
+<h2 id="work-with-the-sp-on-faults">Work with the SP on faults</h2>
+<p>A fibre cut affects three SPs: the CO opens <strong>three <a href="spec/tickets.html#rules">tickets</a></strong>, each with that SP&#39;s
+accesses and nothing of the others.</p>
+<table>
+<thead>
+<tr>
+<th>Who opens the ticket and why</th>
+<th>Initial status</th>
+<th>Responsible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SP reports a fault</td>
+<td>OPEN</td>
+<td>CO</td>
+</tr>
+<tr>
+<td>CO asks the SP to investigate</td>
+<td>OPEN</td>
+<td>SP</td>
+</tr>
+<tr>
+<td>CO announces work already underway</td>
+<td>IN_PROGRESS</td>
+<td>CO</td>
+</tr>
+</tbody>
+</table>
+<p>The CO assigns a permanent <code>ticketId</code>. The opener can
+close at any time. The other party must wait until the opener has been
+responsible for 72 elapsed hours without writing. Writes from the CO’s
+support system follow the same <a href="spec/tickets.html#rules">history
+rules</a> as writes from the SP. A <code>CLOSED</code> ticket rejects
+every PATCH with <code>409 TICKET_CLOSED</code>. Each new entry gets a
+new tag and a stream publication. Ticket creation and comment POSTs
+deduplicate by key, and PATCH uses <code>If-Match</code>.</p>
+<p>For <a href="spec/dhcplookup.html">DHCP lookup</a>, the CO reads the
+JSON body without binding a key and matches relay identifiers as bytes.
+It never guesses which customer was involved. Each byte uses two
+hexadecimal digits in the JSON body: test the longest identifiers the
+relays send through the SP client and each HTTP gateway, and never
+truncate an ID.</p>
+<h2 id="close-a-billing-month">Close a billing month</h2>
+<p><strong>Can an SP reproduce the wholesale charges from the service
+and subscription streams alone?</strong> If not, a billing input is
+missing. Examples are the original order, a private tariff table and a
+publication timestamp.</p>
+<ul>
+<li>Charge activation once per subscription. A CHANGE on 12 September
+starts the new period as the old one ends, with no second fee.
+Suspension does not stop recurring charges.</li>
+<li>Use <a href="common/charges.html#delivery-periods">actual delivery
+intervals</a>. Charge neither SP for a gap in a takeover. A general rate
+change updates the catalogue, not each subscription.</li>
+<li><a href="common/charges.html#monthly-calculation">Prorate by elapsed
+time</a> per Europe/Stockholm calendar month. Round once.</li>
+</ul>
+<p>The CO publishes all inputs before it confirms month close outside
+the API. It keeps each complete month reproducible for <a href="common/charges.html#reconciliation">60 elapsed days</a>. When
+pruning, it keeps the actual start and the last period, and publishes a
+shortened representation with a fresh tag. Rebates and service level
+agreement (SLA) credits stay separate.</p>
+<h2 id="go-live-checklist">Go-live checklist</h2>
+<p>Run these checks with two SP accounts and observe each account&#39;s HTTP
+replies and streams separately.</p>
+<ul class="task-list">
+<li><label><input type="checkbox"></input><strong>Cut over live data.</strong>
+Restore actual activation dates, fees, delivery periods and rates. Test
+the calculation with the <a href="common/charges.html#test-vectors">charge vectors</a>, then
+reconcile the first complete month with the SP.</label></li>
+<li><label><input type="checkbox"></input><strong>Race two writers.</strong>
+Delay a tombstone transaction while another update commits. Verify that
+no issued position can skip the removal. Repeat after compaction and a
+restart.</label></li>
+<li><label><input type="checkbox"></input><strong>Revoke and restore
+access.</strong> Check the tombstone and fresh replacement. Retry an old
+position through a cache. Verify another SP&#39;s unchanged view gets
+neither update.</label></li>
+<li><label><input type="checkbox"></input><strong>Race each create or append
+POST.</strong> Hold the first request open after it claims its key.
+Repeat with equal and different valid bodies: both get 409
+REQUEST_IN_PROGRESS. After acceptance check replay and 422 respectively.
+Repeat after rejection: the key must still be free.</label></li>
+<li><label><input type="checkbox"></input><strong>Lose a keyed POST
+reply.</strong> Edit the order, withdraw the product or close the ticket
+before retry. Check current order and ticket versions, no duplicate
+comment and no product republication.</label></li>
+<li><label><input type="checkbox"></input><strong>Send a no-op PATCH in each
+state.</strong> Include required ticket author fields. With a current
+tag expect 200 and no publication only in writable states. Repeat with a
+stale tag: 412 if writable, otherwise 409.</label></li>
+<li><label><input type="checkbox"></input><strong>Lose a 201 reply.</strong>
+Retry after the offer closes. Confirm one order, one subscription and
+one activation fee.</label></li>
+<li><label><input type="checkbox"></input><strong>Race two broadband
+orders</strong> at different speeds on the same access. Check
+replacement before work starts and protection once it starts. Internet
+Protocol television (IPTV) must stay untouched.</label></li>
+<li><label><input type="checkbox"></input><strong>Break delivery before a CO
+release.</strong> Verify both orders are cancelled and old service stays
+live. Repeat with the losing SP&#39;s own notice: the termination must still
+run.</label></li>
+<li><label><input type="checkbox"></input><strong>Fail each
+disconnect.</strong> Failed notice leaves both orders waiting. Failed
+RELEASE fails both. Check the old service stays live. Test objection,
+withdrawal and access removal.</label></li>
+<li><label><input type="checkbox"></input><strong>Exercise admission and
+scheduling.</strong> Try both policies against pending and live service.
+Run CHANGE with only RELEASE due. Test both switch dates due and a tie
+with notice.</label></li>
+<li><label><input type="checkbox"></input><strong>Delay the subscription
+stream.</strong> As soon as order success is visible, read the
+subscription by ID.</label></li>
+<li><label><input type="checkbox"></input><strong>Replay a ticket
+comment</strong> and race a stale edit against a support agent&#39;s write.
+Check the history and tag, not only the status code.</label></li>
+<li><label><input type="checkbox"></input><strong>For portal sales</strong>,
+rotate keys with an outstanding handover, withdraw an offer during
+selection and abandon checkout. Confirm the portal creates no
+provisioning order.</label></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Portal verification keys · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="portal-verification-keys">Portal verification keys</h1>
+<p>A communication operator (CO) issuer that supports the
+<code>PORTAL_SALES</code> <a href="../README.html#capabilities">capability</a> publishes its public
+keys at <code>/portal/keys</code> under the <a href="../README.html#base-url">configured CO base</a>. All service
+providers (SPs) use the same key set for that issuer. Only the issuer
+holds the signing keys. A CO that does not support
+<code>PORTAL_SALES</code> returns <code>404 PATH_NOT_FOUND</code>.</p>
+<p><a href="#get-portalkeys">GET /portal/keys</a> · <a href="#rules">Rules</a> · <a href="#fields">Fields</a></p>
+<h2 id="get-portalkeys">GET /portal/keys</h2>
+<p>The request uses HTTPS without credentials or query parameters. The
+response is a public <a href="https://www.rfc-editor.org/rfc/rfc7517#section-5">JSON Web Key
+Set</a>.</p>
+<h3 id="example-with-overlapping-algorithms">Example with overlapping
+algorithms</h3>
+<p>The example contains the verification key for both <a href="../spec_sp/web_portal.html#signed-examples">signed
+examples</a>.</p>
+<!-- onapi:portalKeys example -->
+
+<div class="http-request" data-curl="curl --include --request &#39;GET&#39; &#39;https://co.example/onapi/3/portal/keys&#39;">
+
+<pre class="http"><code>GET /onapi/3/portal/keys HTTP/1.1
+Host: co.example</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+ETag: &quot;k1&quot;
+Cache-Control: public, max-age=300, must-revalidate
+Content-Type: application/jwk-set+json
+Content-Length: 3381
+
+{
+  &quot;keys&quot;: [
+    {
+      &quot;kid&quot;: &quot;demo-pq&quot;,
+      &quot;use&quot;: &quot;sig&quot;,
+      &quot;kty&quot;: &quot;AKP&quot;,
+      &quot;alg&quot;: &quot;ML-DSA-65&quot;,
+      &quot;pub&quot;: &quot;Zal9eC1UH5L6V4y4b-QcUIJUerPw_0wy0DC5W7oT1KgQm5jAFqdSgoeL07y9oJYPSt2FoBgb5GVb7rNigeP0M_kUz5PAGXD8mvSdiIfz7bodBCWcJbaIx7T3Uc3s38btXf86clh6bZKjuLBmBAWEXTr_LmRMElNUml_VjpHWTFtAqONu1eX5ywTJzk2AMIF9mZBt0C4BjIhj0A4tFIKSNkoEXTYAYdv8pNpBstMgAJX_MZt17YwO2v6jQNafiq2GyFcxQedZXMbuBr6FALuHJEE1WEYHfSxB5yu7DWQEwfcvxx8nn5wbotagqyvTXaEGAdbVLZ8Dz2_BcAWc_euZEfaRQDRCB06LwHmZxl7ChDRifwEcE1gweLzKB4Iaq9J5Wmz6puJwoyQpY1BKn69ETEdRh66Oyhl3QcpfF89qJJk_AIpSEeGq0hLpD7xSoIBlFJpFlxc8_MrJ0os22ahtLlwCNwqLlpnXTK7CyDXUae5w-YuWK-4VRHfy48sykIPmsep46V9Yalp1TFlTrll7s9bicGrYBV6WYbyHBwNfPu58nNZKJ-IoNAVsOisT3bkQ9KbU2kTQj-eZX6jwQu-rzGtRPB-4shE3f7VK6hLw35-S9RpVKnD5zukc8Dy7f1ywsQifVT9gUsMOLJ8TkKRgDEYsdycpRXTcn32adYnP-CNJjKQPUSHJSo1j6-FR7f9PC_iuSYF5P_kxkaAqFDbGnta4LtGcF8N7I7FGEkU7zTx5uQNUV6u93PUq0yOetxNCtyJPUqzYH9LoFWxPyj_cBa-97CxcIIa8fXjgbAZxXGQsiZd2x4UAIq06LwTF_cjQA2izyS8aafuDO7Zo4M3XmSDw8kRIqAepEthqv9jmi80dW0mDTOFg4SOtz5ktCcVaTKGn3pXQV_4--CDVj3Vl9cTkJV8N6ovtb0AwJu-cZ0-q63BYizehhCQqHQ2Balh5tmB4SIylzsQL_C4geZ4xow49a1O8JuOcsxKCVvlCuQgJ3xzOiox_Vw5ACh_S0pzrawkDuDjqykXGnAtFDG08rJts82kqlQVIEHnHNMmR-3IDiJH_BojF5gZS0RIDqxEv2UoZd7llXRCD6xAw-TtlpSUEWLflMS-7gGc8LXSsedeYH-o8hK5hri5CF3v9dGs2__IT9ZYritZbd-AvoDPsplAbQPFy3W4BWJWbvdf0VhSdQk4QSQamNV61pUQBmBRDVxdYanApAENGb9NX-63IVf0nX6psGC-RyzRhzipRwg229fjdVvjI_GuYlWdelDAdpY_Y763VL56QjMsKO0eprN2itlm_lPOWUy6L-rpbQEnrfYZ__fQ-NnytH_x2TXlmsNZy_UU_utTBOhJUZsnwDRpO9zEjIulKZWZET7iDIO8-tcgWnXuPYaW1xyaE_7L3KRdoH7fTu3b3eIdVKBCQBeJMNloxq25fkcBLHueSkOeHthP7LcZqWX1LBgh453Z1-2Oje0MaXDQ4UUaX7PblFd1AailJ6gimV2jKiJEa5daIpFMPxX42wKMd_FxqxFfOnio_WUWZbD6W_xcjv49OyitYfiVUS_9Q3a0G2v1qpXj4lcjncPiFqdZFfjisW9UUQ5iYeKTzRGnJ3Qt02o7bvCvp2bC-gCnU_uLVSx4RUSQG5zx_0XuGVKR97gIvetO8u6Of9D6nw4T51yFP_Mq5DFkNKzj4WXZnrzysXY82rmRAzHRbLUYR4LliJYYRVXC9lBCm_nGx7C9XQC4oPcfuKCjDnWW0abSDHjpsmR1hm7vPhph3uMxkukP7PPY4wM8YKftrD1N1MKdtLtZIfHK5HpaI5-nVT6KIma_-6wUS8rFkMhbicadtO8CCtkiNDQ3vdf3chTxrY30H0osCetclY9CQmhlcgIrtlH1qi1b4syj5Fk5dK1XXb8xwgYZ6fdUwYI5GUUJCUbJd6V2SlNLCAhbKe2RXPGZDJsCfMRVP-jwE3HmtsOkWsyqXVQVl7iAFwgLjucj6CtuK-y5bBTaa-lvGrUN4GlN2IR-t3Vi-DZ3KdcjnmxWSuOGbl_I_Rgu8rod7ORbhYk-kOPh5jex0GXbgQ-xN2GLfZkZHWDzR7D45DLxbInWkR4YTe7p-4cSCdV24fzMqV24PITK6pj-uz08rdT1KmEtdUNJdvm9psuy2CtBDyyR7UDwJkkxndKQsEBR9bjZZDzbR-Dm97h-q77MB4XzackS5zxKwjlSGDQm-UDSljJZvPHvL1vyd2HNkrp0vrjTZz0phIcLDe2fDPKp6TGRDtgEtcY-4Xfq-1Icp9iDJnkTb8KfyQE2Xpv7ShYwEF6gC01l-hIBMYKVJisoKR-lvPCTr-mb5qLrzzQH8YC_u6patSC0jww4O4yeccYQMgqtklv_UywwbObDZoWtmau4sqQXYTABRSfHnJyNjppxPw5lffKtdMe8w8k8hISEr80i14nSt9PvnEhvOOs8Gk86fFnArdFECLI1xtyBqK4lJiB8npViFFDZFKbMG5gs3xnO3hlBPO2xR7f0EisyF_Cx1JNwqGdJTrP_gnMj2BN6GhjZmfk6XORses0KfzMjgjmrBYFL4_PASXy0dCmmW5mm73nRzevB8uFcPOGo&quot;
+    },
+    {
+      &quot;kid&quot;: &quot;demo&quot;,
+      &quot;kty&quot;: &quot;RSA&quot;,
+      &quot;use&quot;: &quot;sig&quot;,
+      &quot;alg&quot;: &quot;RS256&quot;,
+      &quot;n&quot;: &quot;mfuI1b5V6OL3wEj1ShtbrnxMk8q_gDmic0GNStl8cDQSnxAt6PZIbo8v9tuGSB66WOMLung1fJbF-lemjvouX_EjnQ643fBaf7VFst7f9cfnIkozaA7NQuksnMy98qei87Gl-4Z4Xnex-7k824s7M-kQdGfLqkJODiWD0qk1aN0XXCZaDMxh_Iu46AFggzkM89XC-TNiduYmJ3u7Eynboq8OedJE8yjsxnzcY0SyVFoGXCa01OBrEYy_cd4wVKyr-G10kJLsryJPoUZq4MY5ZmHsfSDxkDwNXu67ZFhfq3mGyGICy2buhi25ByAAjX7H2MUzq2lk3EJ7bxTV0oOZr4n5PUVGrorbtx-HgSExJfZqNKkKFDvbZ8PX_NLnsveTTxVUlPXf4akRIQ44pTQ7gAiK4GmjOuPxmWEPrLZrGMBOJao25eFQnsjgc3KMue78JHsoFfoTVWASB25cljXz4FHxnBSuYjdBXy8AI17E6c9x2nPWgn5M3CxX7QSA7211&quot;,
+      &quot;e&quot;: &quot;AQAB&quot;
+    }
+  ]
+}</code></pre>
+<!-- /onapi -->
+
+<h2 id="rules">Rules</h2>
+<h3 id="trust-and-refresh">Trust and refresh</h3>
+<p><strong>The SP trusts a key only if its own trusted CO base URL
+served it.</strong> At onboarding the SP binds the expected issuer to
+that HTTPS base URL. It appends <code>/portal/keys</code> to the base,
+preserving its path prefix. It never derives the URL from a token,
+follows redirects or sends provisioning credentials.</p>
+<p>The SP caches a validated set per issuer for at most 300 seconds,
+accounting for HTTP response age. It may <a href="../common/caching.html#checking-for-changes">revalidate</a> that
+set using <code>If-None-Match</code> with the saved tag.</p>
+<table>
+<thead>
+<tr>
+<th>Key response</th>
+<th>SP action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not successful</td>
+<td>Does not replace the set</td>
+</tr>
+<tr>
+<td>Invalid key, duplicate member or ambiguous ID</td>
+<td>Invalidates the whole response</td>
+</tr>
+<tr>
+<td>Valid, unique key IDs</td>
+<td>Replaces the whole set, even when empty</td>
+</tr>
+<tr>
+<td>304</td>
+<td>Renews freshness only for the matching validated set of that
+issuer</td>
+</tr>
+</tbody>
+</table>
+<p>When a handover arrives, the SP selects the exact <code>kid</code>
+within the expected issuer. It never tries another issuer or another
+key.</p>
+<table>
+<thead>
+<tr>
+<th>Handover <code>kid</code></th>
+<th>SP action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Known</td>
+<td>Uses the key</td>
+</tr>
+<tr>
+<td>Unknown, cache fresh</td>
+<td>Revalidates once, combining concurrent refreshes, at most one per
+issuer per minute</td>
+</tr>
+<tr>
+<td>Still unknown after refresh</td>
+<td>Rejects the handover</td>
+</tr>
+</tbody>
+</table>
+<p>For this refresh the SP sends <code>Cache-Control: no-cache</code> so
+a cache between the SP and the CO cannot reuse a fresh copy. The SP
+includes the tag of the saved set if it has one. In the example the CO
+confirms that the set is unchanged, so the unknown key is still absent
+and the SP rejects the handover.</p>
+<!-- onapi:portalKeys refresh -->
+
+<div class="http-request" data-curl="curl --include --request &#39;GET&#39; --header &#39;If-None-Match: &quot;k1&quot;&#39; --header &#39;Cache-Control: no-cache&#39; &#39;https://co.example/onapi/3/portal/keys&#39;">
+
+<pre class="http"><code>GET /onapi/3/portal/keys HTTP/1.1
+Host: co.example
+If-None-Match: &quot;k1&quot;
+Cache-Control: no-cache</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 304 Not Modified
+ETag: &quot;k1&quot;
+Cache-Control: public, max-age=300, must-revalidate</code></pre>
+<!-- /onapi -->
+
+<p>If refresh fails, the SP uses only a previously validated,
+still-fresh matching key. Without one it rejects the handover. Finding a
+key is one step in <a href="../spec_sp/web_portal.html#verification">verifying the signature,
+claims and replay protection</a>.</p>
+<h3 id="rotation">Rotation</h3>
+<p>The CO publishes the new public key with a fresh <code>kid</code> at
+least five minutes before signing with it. It keeps the old key
+published for at least five minutes after its last signature. Handovers
+already issued can then finish redemption. The CO never reuses an ID for
+different key material.</p>
+<p>On compromise, the CO stops signing and removes the affected key
+immediately. It publishes an empty <code>keys</code> array if no trusted
+keys remain. An SP may still accept a cached copy until its five-minute
+freshness limit.</p>
+<h2 id="fields">Fields</h2>
+<p>The set contains public keys only. Each entry has exactly one of the
+forms below. ML-DSA-65 is preferred (<a href="https://www.rfc-editor.org/rfc/rfc9964">RFC 9964</a>). RSA keys
+for RS256 verification are allowed only under the <a href="../common/cryptography.html">transition policy</a>.</p>
+<!-- onapi:fields PortalKeySet -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keys</code></td>
+<td><a href="../common/dataformats.html#portalpublickey">PortalPublicKey</a>[]</td>
+<td>Always set</td>
+<td>All currently trusted portal verification keys for one issuer,
+independent of SP.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h3 id="ml-dsa-65">ML-DSA-65</h3>
+<!-- onapi:fields MlDsaPortalKey -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kid</code></td>
+<td><a href="../common/dataformats.html#portalkeyid">PortalKeyId</a></td>
+<td>Always set</td>
+<td>Unique within this issuer. Never reuse for another key.</td>
+</tr>
+<tr>
+<td><code>use</code></td>
+<td><a href="../common/dataformats.html#portalkeyuse">PortalKeyUse</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kty</code></td>
+<td><a href="../common/dataformats.html#algorithmkeytype">AlgorithmKeyType</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>alg</code></td>
+<td><a href="../common/dataformats.html#mldsaalgorithm">MlDsaAlgorithm</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pub</code></td>
+<td><a href="../common/dataformats.html#mldsa65publicvalue">MlDsa65PublicValue</a></td>
+<td>Always set</td>
+<td>Raw 1952-byte ML-DSA-65 public key in unpadded base64url.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h3 id="transitional-rsa">Transitional RSA</h3>
+<!-- onapi:fields RsaPortalKey -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kid</code></td>
+<td><a href="../common/dataformats.html#portalkeyid">PortalKeyId</a></td>
+<td>Always set</td>
+<td>Unique within this issuer. Never reuse for another key.</td>
+</tr>
+<tr>
+<td><code>kty</code></td>
+<td><a href="../common/dataformats.html#portalkeytype">PortalKeyType</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>use</code></td>
+<td><a href="../common/dataformats.html#portalkeyuse">PortalKeyUse</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>alg</code></td>
+<td><a href="../common/dataformats.html#portalalgorithm">PortalAlgorithm</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td><a href="../common/dataformats.html#portalmodulus">PortalModulus</a></td>
+<td>Always set</td>
+<td>RSA modulus, at least 2048 bits.</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td><a href="../common/dataformats.html#portalexponent">PortalExponent</a></td>
+<td>Always set</td>
+<td>RSA public exponent 65537 (AQAB).</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+</body>
+</html>

@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Web portal handover · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="web-portal-handover">Web portal handover</h1>
+<p>A communication operator (CO) portal sends the customer&#39;s browser to
+a service provider (SP) checkout so the customer can buy a service on an
+access. <strong>The CO signs what it offered, not who the customer
+is.</strong></p>
+<p><a href="#checkout-configuration">Checkout configuration</a> · <a href="#browser-post">Browser POST</a> · <a href="#signed-examples">Signed examples</a> · <a href="#verification">Verification</a> · <a href="#rules">Rules</a> · <a href="#fields">Fields</a></p>
+<p>The SP can run checkout and its business support system (BSS) itself
+or delegate either to a provider, including the CO. A hosted checkout
+handles customer records for the SP, separately from wholesale
+provisioning.</p>
+<p>For every portal sale, the CO hands the browser and the signed
+selection to the SP&#39;s checkout. The customer identifies themselves and
+answers questions there. Even if the CO hosts both pages, it collects
+customer details as the SP&#39;s delegate.</p>
+<h2 id="why-checkout-comes-first">Why checkout comes first</h2>
+<p><strong>The goal is immediate activation when the service is
+ready.</strong> The SP needs to know the subscriber as well as the
+access. It needs the customer information required to enter the
+agreement and meet its legal obligations, and possibly a credit
+decision. For example, Sweden&#39;s <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2022482-om-elektronisk-kommunikation_sfs-2022-482/">Electronic
+Communications Act, chapter 9, sections 24–25</a> requires registration
+and an identity check before prepaid internet access.</p>
+<h2 id="purchase">Purchase</h2>
+<p>The CO signs the customer&#39;s selection. Checkout verifies the offer
+and the SP obtains the customer&#39;s agreement. Only then does the SP&#39;s BSS
+place an order.</p>
+<h2 id="access-only">Access only</h2>
+<p>For diagnostics or general signup without a selected product, the CO
+signs the access ID and customer device MAC instead of a product. The
+access-only handover conveys no offer and is not proof of customer
+identity or entitlement. The SP checks entitlement separately before
+disclosing details.</p>
+<h2 id="checkout-configuration">Checkout configuration</h2>
+<p>The SP manages one <a href="../common/dataformats.html#portalconfiguration">PortalConfiguration</a>
+on the <strong>CO&#39;s</strong> base using its ordinary API credentials.
+The configuration covers every product and access-only visit, including
+delegated checkout. The CO and SP agree the issuer, trusted CO base URL
+and SP audience outside the API. Changing the destination never changes
+that trust relationship.</p>
+<p>To change the setting, the SP:</p>
+<ol type="1">
+<li>Reads the current setting with GET.</li>
+<li>Sends the strong ETag of that response in <a href="../common/mutations.html#preventing-lost-updates"><code>If-Match</code></a>
+on the PUT. The first configuration and disabling also need the
+tag.</li>
+<li>Reads the setting again before another change. A successful PUT
+returns 204 without an ETag.</li>
+</ol>
+<h3 id="put---configure-or-replace">PUT - configure or replace</h3>
+<p><code>PUT /portal/configuration</code> sets the full <a href="../common/dataformats.html#checkouturl">CheckoutUrl</a>. The CO
+applies the setting and <a href="#network-access">network access</a>
+together, without approval. <code>204 No Content</code> means the new
+setting is effective for all new handovers. To check that checkout
+works, the SP uses the <a href="#interactive-test">interactive
+test</a>.</p>
+<!-- onapi:putPortalConfiguration configure -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;PUT&#39; --header &#39;If-Match: &quot;p1&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;checkoutUrl&quot;: &quot;https://sp.example/onapi/3/portal/checkout&quot;
+}&#39; &#39;https://co.example/onapi/3/portal/configuration&#39;">
+
+<pre class="http"><code>PUT /onapi/3/portal/configuration HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-Match: &quot;p1&quot;
+Content-Type: application/json
+Content-Length: 65
+
+{
+  &quot;checkoutUrl&quot;: &quot;https://sp.example/onapi/3/portal/checkout&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 204 No Content
+Cache-Control: no-store</code></pre>
+<!-- /onapi -->
+
+<p>An invalid URL, prohibited destination or extra field returns <a href="../common/responses.html"><code>400 VALIDATION_ERROR</code></a>.
+The CO rejects the whole change and keeps the previous setting and
+network access. After a lost reply, follow the <a href="../common/mutations.html#retrying-an-edit">shared retry
+procedure</a>. Never forward a handover already sent to the old checkout
+to its replacement. A host change can interrupt an open checkout.</p>
+<h3 id="get---read">GET - read</h3>
+<p><code>GET /portal/configuration</code> returns the authenticated SP&#39;s
+current setting, never another SP&#39;s.</p>
+<!-- onapi:getPortalConfiguration configured -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/portal/configuration&#39;">
+
+<pre class="http"><code>GET /onapi/3/portal/configuration HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+ETag: &quot;p2&quot;
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 65
+
+{
+  &quot;checkoutUrl&quot;: &quot;https://sp.example/onapi/3/portal/checkout&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<p>Initially checkout is disabled. Even then, GET returns 200 with the
+current strong ETag.</p>
+<!-- onapi:getPortalConfiguration disabled -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/portal/configuration&#39;">
+
+<pre class="http"><code>GET /onapi/3/portal/configuration HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+ETag: &quot;p1&quot;
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 22
+
+{
+  &quot;disabled&quot;: true
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="put---disable">PUT - disable</h3>
+<p>To stop new handovers, including tests, the SP replaces the
+configuration with <code>{&quot;disabled&quot;:true}</code>. Neither replacement
+nor disabling changes products or publishes product stream entries.</p>
+<!-- onapi:putPortalConfiguration disable -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;PUT&#39; --header &#39;If-Match: &quot;p2&quot;&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;disabled&quot;: true
+}&#39; &#39;https://co.example/onapi/3/portal/configuration&#39;">
+
+<pre class="http"><code>PUT /onapi/3/portal/configuration HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+If-Match: &quot;p2&quot;
+Content-Type: application/json
+Content-Length: 22
+
+{
+  &quot;disabled&quot;: true
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 204 No Content
+Cache-Control: no-store</code></pre>
+<!-- /onapi -->
+
+<h3 id="network-access">Network access</h3>
+<p><strong>On the closed access network, the CO opens only the
+configured hostname for this purpose.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permitted traffic</td>
+<td>HTTPS on port 443 to the <strong>exact configured hostname</strong>,
+even before service activation</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>Persistent for all customers, independent of visits, sessions, token
+expiry and ordering windows</td>
+</tr>
+<tr>
+<td>Other hosts</td>
+<td>No other host, subdomain or shared-IP neighbour inherits
+permission</td>
+</tr>
+<tr>
+<td>Replacement or disablement</td>
+<td>The CO removes the old permission, unless another configuration
+still needs it</td>
+</tr>
+<tr>
+<td>Prohibited destinations</td>
+<td>The CO must exclude internal, private, loopback, link-local,
+reserved and other non-public destinations</td>
+</tr>
+<tr>
+<td>Checking</td>
+<td>The CO checks all IPv4 and IPv6 destinations, including DNS aliases,
+at configuration and when enforcing access</td>
+</tr>
+<tr>
+<td>DNS changes to a prohibited address</td>
+<td>The CO blocks it</td>
+</tr>
+<tr>
+<td>Enforcement fails</td>
+<td>The CO never grants broader access</td>
+</tr>
+</tbody>
+</table>
+<p>Checkout must be self-contained on that origin. Checkout serves
+pages, scripts, fonts, images, API requests and redirects there. The SP
+uses a dedicated checkout host, not a general browsing proxy.
+Integrations that need another host must run server-side, not in the
+customer&#39;s browser.</p>
+<h3 id="interactive-test">Interactive test</h3>
+<p>The CO portal lets the SP test its configured checkout from a browser
+on the same restricted network as an unprovisioned customer. The test
+needs no product or customer record. The CO signs a fresh <a href="../common/dataformats.html#testhandover">TestHandover</a> with
+<code>test: true</code>, <strong>without</strong> an access ID, product
+or MAC. The test uses the normal <a href="#browser-post">browser
+POST</a> and <a href="#verification">verification</a>, not a server-side
+probe or a separate test URL.</p>
+<p>After verification, checkout returns the usual 303 to a same-origin
+test page. The test page loads the normal checkout assets and shows the
+tester whether they loaded. During a test, checkout never opens a
+purchase session, collects customer details, starts an agreement or
+places an order. Checkout rejects a mixed test and purchase or
+access-only payload with a bodyless 400. A test changes no configuration
+and activates nothing. <code>PUT</code> already enables checkout.</p>
+<h2 id="browser-post">Browser POST</h2>
+<p>The CO sends handovers only while the SP has <a href="#checkout-configuration">configured checkout</a>. The checkout
+route is <code>POST /portal/checkout</code> on the SP&#39;s or delegate&#39;s <a href="../README.html#base-url">versioned base</a>. The SP retrieves the
+CO&#39;s <a href="../spec/portal_keys.html">public verification keys</a>
+from <code>GET /portal/keys</code> on the CO&#39;s base.</p>
+<p>The customer&#39;s browser submits exactly one form field,
+<code>handover</code>, as
+<code>application/x-www-form-urlencoded</code>, with no Basic
+credentials or query parameters. The browser posts directly to the
+configured URL, without a routing redirect. The checkout URL starts with
+<code>https://</code>, and the checkout endpoint rejects plain HTTP
+without redirecting (<a href="../common/cryptography.html#transport">transport</a>). On failure,
+neither party falls back to the legacy GET link and shared-secret
+hash.</p>
+<p>The signature does not encrypt the payload, so both parties keep
+tokens out of URLs, logs and caches.</p>
+<h2 id="signed-examples">Signed examples</h2>
+<p>The examples are for tests only. To verify them, use 12:00 UTC on 1
+July 2027 as the current time, key ID <code>demo-pq</code> and the
+example <a href="../spec/portal_keys.html">JSON Web Key Set
+(JWKS)</a>.</p>
+<!-- onapi:portalHandover purchase -->
+
+<details>
+<summary>Purchase handover · signed POST request</summary>
+
+<div class="http-request" data-curl="curl --include --request &#39;POST&#39; --header &#39;Content-Type: application/x-www-form-urlencoded&#39; --data-binary &#39;handover=eyJhbGciOiJNTC1EU0EtNjUiLCJ0eXAiOiJvbmFwaS1oYW5kb3Zlcitqd3QiLCJraWQiOiJkZW1vLXBxIn0.eyJpc3MiOiJleGFtcGxlLW5ldHdvcmsiLCJhdWQiOiJleGFtcGxlLXNwIiwiaWF0IjoxODE0NDQzMjAwLCJleHAiOjE4MTQ0NDM1MDAsImp0aSI6IjIyOTE2NDAwYWM5OTQ5NmFiZWNmYmVkNDcyNmJkY2UzIiwiYWNjZXNzSWQiOiJBQkNEMTIzNCIsInByb2R1Y3QiOnsicHJvZHVjdElkIjoiUDcwMSIsInNlcnZpY2VJZCI6IkJCLTEwMDAtMTAwMCIsIm5hbWUiOiJCcm9hZGJhbmQgMTAwMCIsImRlc2NyaXB0aW9uIjoiSGlnaC1zcGVlZCBicm9hZGJhbmQgd2l0aCB1bmxpbWl0ZWQgZGF0YSIsIm9yZGVyYWJsZUZyb20iOiIyMDI3LTA2LTAxVDAwOjAwOjAwKzAyOjAwIiwib3JkZXJhYmxlVW50aWwiOiIyMDI3LTA5LTAxVDAwOjAwOjAwKzAyOjAwIiwicHJpY2UiOnsiYWN0aXZhdGlvbkZlZSI6IjAuMDAiLCJtb250aGx5RmVlIjoiNDk5LjAwIiwiY29tbWl0bWVudE1vbnRocyI6NiwicHJpY2VHdWFyYW50ZWVNb250aHMiOjEyLCJpbnRyb2R1Y3RvcnlGZWVzIjpbeyJtb250aHMiOjIsImFtb3VudCI6IjI5OS4wMCJ9XX19fQ.NPIZ_CDlsGsGDl0DMtYj3j1x2cdL8xefV46U0WiFJovA6bK5rrmXGmdju4xXzdizYpTM49hEGZQ9XR8F3F1amUSQ-WzZpnKoT-_sSl5uuYUJhISAHVOUwCqoX5L7FAaN9TnU-jEDJAHkciQGSTbkP-LHN3jBdz79BrHeLpn0e8w9OJHY3-QRny9KT4DHTk6KSCt4o0Y9Xrvzl64H3zTeSdQSjZ1MUmFXkoh4l8oK_m1DOTXD_yz1A_sDbHqYYkEuE8BxZu5nWv37xr0f2E6QHTUFM0vMdQ9f8GTni425WzCR0JqUplpo6mTIrarCQ8rKXwJUJVWO_sO1kmyyou-hzq9jlmCGjRvF-sCP2QLJem4KFL9R0o_k0A7Q662b3Cc5FOivMytr83d5s4yiO48_ZsRxTKAKU-GHahOEabbvdR-M_Iha6WDXiyjX82RKfhFSdtWfzQUFhXg3mNHLEIvp_RenC61qtDeMYTo30uR99eivNe9dBHvctfRPd-PNwHyTYODuCKdgS-byVsUKHip9fUXms7ZwUsiWCzQf-VGF8DFThIPq4XDil7Gf0wsnaekbPfLCD8SL1Pf5x1H0o77YYbSz97aOKL8eUqpqem7cC-T9MezzL32rHSU6TPLAsdUiOXN1J-nSqCYJ9gxTBIs6N3GX6kCD3xwFoVUxkJzkjFs1CGtfZEQz_Lixk93Pt2ZxOIdQJH9nS1cBm4JEpvuTnZVOyq9az5PfCb32QyIWDPPdS-MkVWT2P3gbxHWlGCK9ARMeASyOOW4KW6W-XnlIJ4NlaUZ4CPT3guR4OzLKEGNi9LUSRQ7ddSsUwYpUmRGVne_2m8NL4DAcl14pbKoov79RgirA48raR-hg6GZV4e3bs_2vh8eJkhI5o_U-wmv7YGeUIp4T3Dv-B-QFk0HBY9zy3LRyHsVCqhylUcPOF5b8xWy3evZc6CYw1nPhGu1nohJYpNpX8oDMY81hjNxychwmdn7i_DZ_k9sm8WcIbBGMef3Z1bnWGjOnIMBo4HmtAMJ9IGe87jorwitrJYLN6HXDl-LGRuPJjC_mxtCmquJ2_DTkEmFRXYNIRmaBH1McaZPj4_d69WT_d0jR9m04aOAUg4zCJkdqLmSSP4hAuxwOpG2j1iojcRSwJqng7ms-FxUXCrlBM5qogR1iVbvxuRH9UGj1CmANjkIIxhHEuKN4p9CqfpNdZ2qC2Y-tXCyx3pnJtHVXD0MXdrhAnb1lZAxGNqYF6xV8e-9X52gMz7gi0JpTJpZ6D_b3GHIKxYM8M3oKRfZ8PaGD0ox16Dz5x5nJ97q3KcUsXi1GBKwSw56VqX9qPu4ZGB4M8M3pLNWf5-6tRuo5J4QlBsv7AxUUuHDJgNo1UtpVkUbf-uux3P21Rn0ArNnJs2L_M-bIEJxzcZZvPr-k3o89SSMwe7yKa8RQ7Yxx4gNNKxCnpFMxXnXLtQgZ2p2MfrZLGtq7Rb5dTGhXWFtdPGBZik2P6NOXDnlOH8m2CT8ipuf7qokLZxmSBKWU8g5f6VY7-qUS5Xt1Izc0ZGnUlVvl7CBu1gNEaZV0L13do_ZdWvU1XUdo_8UkWAhxTt_EuIiB6_kzberWLboTiKCyp0_zjD1azad_FQFAtLuQTBOx7i5zpBpDc8gHXlqzvWFO1Oav5DC5bRn_rRngRGz7QzmsBpkEwzv_sKE2T3tRhVoLHxaMMEozIh2AhuDuDY_yjWJhlnsr58FMufzKJyk_18mag3inNMqwfbk8_WZy8xyki_KzrmHUT7kACbWU5d4yC25AUp6FOBkxltpbNSU_hhltI_rK6odnAqc-lPttfDwH4OUcsUZxoCTKUZ59PFD5UhrEl0QFUTjG8ZP95Nonp7fivx6AeG8niSW4jCNwwTrRxCCw630EErNTm1Dt2XQm7zBc_7OYIoCbhKADpsuLGjvqWvBrjpbO59LBFYCaH5p7QteKKMAk0R2_I1yx6tZNEebMUIzx2ipZx5voRrI2QYp7Wh70S_UTIT3z0AkRykEPBQUIN0CchwBxNNRPCwtvRj724EY3thsXEzWmXG1LkHBT55dPHoNo_fhw9H61nJoGtfbN-evqbrikdOy4pINLEVEkVMPK8x4tjOcWCyCgYZXXItROebMpon6e5HDJaG3HyKUzlfHhjOYqNHtKF9ftiljH7I6j4LkVOaKmLxrHK_Qg5CugCy9tICu2rtO9lAP0sy_a25jzRNMjiunASjxmRMr8UHhhhGrLnYWTIaHcanhq7ATIuQG8sN4qAGkxpT9e2BCy0ZI1pNXxJMGtk3daXmmBjECOSVjUkYfmxvodzt4-tw5HhqPAYGZxojJVi2u9XF6HF4S_gsZt081AuN9CsRoAYvsQS-z0OetdFyyuKKqxUKzt9d5YenQcKjLPhGhE-G6ZXV8SSyg_Xcu6Qtdeg2wK3TtCVVfVuO0EnoozQxTSo-W7V3Zk4GrBvniSdBMhWvISRuejrY32_M_PFIwvhUbWbWE_P-0VhC2ZPkMkVXQGV_396xGbfmRwN23zO58pSh2sy2exjbcoDF8VZ_q0g-guRoyZfkoVlnHryexfdiwyh3JOaNvpnEcKv_L-qq-HqvlidGmuj7Zx7atWdjgRXNYz-qyVpnwJUOPpXhIWNCr08_-N0taRItFZpTb3afutOJG7UmNqYGX0j-OP9n7t_2kFkgnDTiKEBtKwZwhMOBYdOjqy45Lsy55fyEu2U_UnVw4EALyWshY5WH7KoPFAY8PE0_8F18P0TQaoWX5Q5y1qARXz6UmijJPcANGPytKJKOndH6wyl8TqIusKOiw43hi2xc1SVM1QExQ7At9Yclg8dVH5t8YcNq8MBb_w1wE6A2HZfowClkXYO9eI9dtN5xOVq0kf_VyT4tM3lr16BD_sECT72c4skd65vh3JuK3ADo8lACmXZxqKq4PrryHFOLahrE_hNl-qOYxiFII6MLAX5R_qVxIYDBtQfVLKv4QT73JSCrixcxowh6I0GklKbfEuQG7dhC7uB6dAwVmQX3mrBFvaBaQtV-Flb6jjnRaYRbAzdb_-f_Kb11R2rH4gaEyB7bcSlf2gC72tzNspkIlgHu9hwz14Giplt6aUqlM2zBBq2csAM6Q_-cYDgPJU1q0dEcQ6cKB6Ff4hmxLOpetashRW_MPC6r94sPuiX7Qt7pyVndkn_Il-JeC6DpxzIk0dsgMJKMYEmglXtjwBCOuQCCEI5eEkK_ebmHIDGr_f8V5VRPrOBmQyF0cbV0LvGBhkySMfoSUXjkXuqLOaccD_-A_ZTVoiLiYwE1wb2AFc9K70hLlyrPbuWgF12z3wbuwYCUobSbfKkjTxQWSBLOENG_6JmCJPbqazIwZNcXlr8U9br-gQoc6U14XbsR6bLQ30EkNu7_JHwH9sKxJqpk2vz88z9aAbV9oBTS8oiDZsAnxnnUIkCEMORygI0vvIuqz1PpRkvuOYOcb6jSlWtY18rDBToCTxcy0iNuuI7CtvAY7XBrG2DUSm7s2vvLwW6jbRVkX-uDMNTpkVGgQAj_XqNwp1atBXMb6ugvAekHKdf3v8TKYeUboZMBnanbRa2ON6JhXGmeACXQR6OV3SvgUOgD8mx9lxhYKA5OyEtNSmfUkxdrJjN_vTwJzYqcTWZ1f0uVuD3LH91oLJuF3OjmVAd7E_gdTASETuR1heNxBqOtvNlE7RGyl-7hpM8SHLCxv9OEuCp-Pv9HkvQJ6cF9zK4FxIm15gvLdG28t27fYSltVOziqIngAlDC_IigHYGU9RM1Pk0k5_P69fpWC8mmVjVNKnEqz6mn1CdntKkyP5-yCcuzXgN-BLb37Ntssmq0IgtVUA6UGRuXemwhYdU5-ReIjxX2ERQEDpREkG3qPdc_3jzpKmw6-HaoAzHUunBlV0c1qXVXyVef5hxuWT6p8KC8yFHRCfERjxOnXcb_d8PgTdUYnWW-bzsvvGZCdm0sPjY4Q1Jlye3RTYuCsL5oyCddlZJ9XlAJis6c25fMYViiSRrMoG3t9-RhCk_TG8JHiP8DolmtwAjtVjkigQjZZEvYmdgzPSY5aAuIAk8RLeKvOAZIKm4XEVPYMfeeP2O1eCi6aeqdzNEiHZ_4wl3Na_aIWfUijkbpy8Gyvdmn_JcNMQoid-zU2aAqGBmb70JpuMSvFvdAa0ak5mGn900keiS3DaYLFRhvrnUdD1PEfbmqNoZSO9namaGKyicX2875lY6aplsq-KK4w5RQVDdtsKeMAg3Uiq0FzgU_gHyN-6XrKZmI0CxFUrAU8j2X8f2k2VjM82OnypFTDSybUYvahki17ukzbJVFZODACDjDut4Ng7jQJC5KkxPWFmvL7THsnS2w4TGC1OXYqjvBB1htv0Mz9dlM9IbG5vAAAAAAAAAAAAAAAAAAAAAAAAAAAABwsUGR4i&#39; &#39;https://sp.example/onapi/3/portal/checkout&#39;">
+
+<pre class="http"><code>POST /onapi/3/portal/checkout HTTP/1.1
+Host: sp.example
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 5204
+
+handover=eyJhbGciOiJNTC1EU0EtNjUiLCJ0eXAiOiJvbmFwaS1oYW5kb3Zlcitqd3QiLCJraWQiOiJkZW1vLXBxIn0.eyJpc3MiOiJleGFtcGxlLW5ldHdvcmsiLCJhdWQiOiJleGFtcGxlLXNwIiwiaWF0IjoxODE0NDQzMjAwLCJleHAiOjE4MTQ0NDM1MDAsImp0aSI6IjIyOTE2NDAwYWM5OTQ5NmFiZWNmYmVkNDcyNmJkY2UzIiwiYWNjZXNzSWQiOiJBQkNEMTIzNCIsInByb2R1Y3QiOnsicHJvZHVjdElkIjoiUDcwMSIsInNlcnZpY2VJZCI6IkJCLTEwMDAtMTAwMCIsIm5hbWUiOiJCcm9hZGJhbmQgMTAwMCIsImRlc2NyaXB0aW9uIjoiSGlnaC1zcGVlZCBicm9hZGJhbmQgd2l0aCB1bmxpbWl0ZWQgZGF0YSIsIm9yZGVyYWJsZUZyb20iOiIyMDI3LTA2LTAxVDAwOjAwOjAwKzAyOjAwIiwib3JkZXJhYmxlVW50aWwiOiIyMDI3LTA5LTAxVDAwOjAwOjAwKzAyOjAwIiwicHJpY2UiOnsiYWN0aXZhdGlvbkZlZSI6IjAuMDAiLCJtb250aGx5RmVlIjoiNDk5LjAwIiwiY29tbWl0bWVudE1vbnRocyI6NiwicHJpY2VHdWFyYW50ZWVNb250aHMiOjEyLCJpbnRyb2R1Y3RvcnlGZWVzIjpbeyJtb250aHMiOjIsImFtb3VudCI6IjI5OS4wMCJ9XX19fQ.NPIZ_CDlsGsGDl0DMtYj3j1x2cdL8xefV46U0WiFJovA6bK5rrmXGmdju4xXzdizYpTM49hEGZQ9XR8F3F1amUSQ-WzZpnKoT-_sSl5uuYUJhISAHVOUwCqoX5L7FAaN9TnU-jEDJAHkciQGSTbkP-LHN3jBdz79BrHeLpn0e8w9OJHY3-QRny9KT4DHTk6KSCt4o0Y9Xrvzl64H3zTeSdQSjZ1MUmFXkoh4l8oK_m1DOTXD_yz1A_sDbHqYYkEuE8BxZu5nWv37xr0f2E6QHTUFM0vMdQ9f8GTni425WzCR0JqUplpo6mTIrarCQ8rKXwJUJVWO_sO1kmyyou-hzq9jlmCGjRvF-sCP2QLJem4KFL9R0o_k0A7Q662b3Cc5FOivMytr83d5s4yiO48_ZsRxTKAKU-GHahOEabbvdR-M_Iha6WDXiyjX82RKfhFSdtWfzQUFhXg3mNHLEIvp_RenC61qtDeMYTo30uR99eivNe9dBHvctfRPd-PNwHyTYODuCKdgS-byVsUKHip9fUXms7ZwUsiWCzQf-VGF8DFThIPq4XDil7Gf0wsnaekbPfLCD8SL1Pf5x1H0o77YYbSz97aOKL8eUqpqem7cC-T9MezzL32rHSU6TPLAsdUiOXN1J-nSqCYJ9gxTBIs6N3GX6kCD3xwFoVUxkJzkjFs1CGtfZEQz_Lixk93Pt2ZxOIdQJH9nS1cBm4JEpvuTnZVOyq9az5PfCb32QyIWDPPdS-MkVWT2P3gbxHWlGCK9ARMeASyOOW4KW6W-XnlIJ4NlaUZ4CPT3guR4OzLKEGNi9LUSRQ7ddSsUwYpUmRGVne_2m8NL4DAcl14pbKoov79RgirA48raR-hg6GZV4e3bs_2vh8eJkhI5o_U-wmv7YGeUIp4T3Dv-B-QFk0HBY9zy3LRyHsVCqhylUcPOF5b8xWy3evZc6CYw1nPhGu1nohJYpNpX8oDMY81hjNxychwmdn7i_DZ_k9sm8WcIbBGMef3Z1bnWGjOnIMBo4HmtAMJ9IGe87jorwitrJYLN6HXDl-LGRuPJjC_mxtCmquJ2_DTkEmFRXYNIRmaBH1McaZPj4_d69WT_d0jR9m04aOAUg4zCJkdqLmSSP4hAuxwOpG2j1iojcRSwJqng7ms-FxUXCrlBM5qogR1iVbvxuRH9UGj1CmANjkIIxhHEuKN4p9CqfpNdZ2qC2Y-tXCyx3pnJtHVXD0MXdrhAnb1lZAxGNqYF6xV8e-9X52gMz7gi0JpTJpZ6D_b3GHIKxYM8M3oKRfZ8PaGD0ox16Dz5x5nJ97q3KcUsXi1GBKwSw56VqX9qPu4ZGB4M8M3pLNWf5-6tRuo5J4QlBsv7AxUUuHDJgNo1UtpVkUbf-uux3P21Rn0ArNnJs2L_M-bIEJxzcZZvPr-k3o89SSMwe7yKa8RQ7Yxx4gNNKxCnpFMxXnXLtQgZ2p2MfrZLGtq7Rb5dTGhXWFtdPGBZik2P6NOXDnlOH8m2CT8ipuf7qokLZxmSBKWU8g5f6VY7-qUS5Xt1Izc0ZGnUlVvl7CBu1gNEaZV0L13do_ZdWvU1XUdo_8UkWAhxTt_EuIiB6_kzberWLboTiKCyp0_zjD1azad_FQFAtLuQTBOx7i5zpBpDc8gHXlqzvWFO1Oav5DC5bRn_rRngRGz7QzmsBpkEwzv_sKE2T3tRhVoLHxaMMEozIh2AhuDuDY_yjWJhlnsr58FMufzKJyk_18mag3inNMqwfbk8_WZy8xyki_KzrmHUT7kACbWU5d4yC25AUp6FOBkxltpbNSU_hhltI_rK6odnAqc-lPttfDwH4OUcsUZxoCTKUZ59PFD5UhrEl0QFUTjG8ZP95Nonp7fivx6AeG8niSW4jCNwwTrRxCCw630EErNTm1Dt2XQm7zBc_7OYIoCbhKADpsuLGjvqWvBrjpbO59LBFYCaH5p7QteKKMAk0R2_I1yx6tZNEebMUIzx2ipZx5voRrI2QYp7Wh70S_UTIT3z0AkRykEPBQUIN0CchwBxNNRPCwtvRj724EY3thsXEzWmXG1LkHBT55dPHoNo_fhw9H61nJoGtfbN-evqbrikdOy4pINLEVEkVMPK8x4tjOcWCyCgYZXXItROebMpon6e5HDJaG3HyKUzlfHhjOYqNHtKF9ftiljH7I6j4LkVOaKmLxrHK_Qg5CugCy9tICu2rtO9lAP0sy_a25jzRNMjiunASjxmRMr8UHhhhGrLnYWTIaHcanhq7ATIuQG8sN4qAGkxpT9e2BCy0ZI1pNXxJMGtk3daXmmBjECOSVjUkYfmxvodzt4-tw5HhqPAYGZxojJVi2u9XF6HF4S_gsZt081AuN9CsRoAYvsQS-z0OetdFyyuKKqxUKzt9d5YenQcKjLPhGhE-G6ZXV8SSyg_Xcu6Qtdeg2wK3TtCVVfVuO0EnoozQxTSo-W7V3Zk4GrBvniSdBMhWvISRuejrY32_M_PFIwvhUbWbWE_P-0VhC2ZPkMkVXQGV_396xGbfmRwN23zO58pSh2sy2exjbcoDF8VZ_q0g-guRoyZfkoVlnHryexfdiwyh3JOaNvpnEcKv_L-qq-HqvlidGmuj7Zx7atWdjgRXNYz-qyVpnwJUOPpXhIWNCr08_-N0taRItFZpTb3afutOJG7UmNqYGX0j-OP9n7t_2kFkgnDTiKEBtKwZwhMOBYdOjqy45Lsy55fyEu2U_UnVw4EALyWshY5WH7KoPFAY8PE0_8F18P0TQaoWX5Q5y1qARXz6UmijJPcANGPytKJKOndH6wyl8TqIusKOiw43hi2xc1SVM1QExQ7At9Yclg8dVH5t8YcNq8MBb_w1wE6A2HZfowClkXYO9eI9dtN5xOVq0kf_VyT4tM3lr16BD_sECT72c4skd65vh3JuK3ADo8lACmXZxqKq4PrryHFOLahrE_hNl-qOYxiFII6MLAX5R_qVxIYDBtQfVLKv4QT73JSCrixcxowh6I0GklKbfEuQG7dhC7uB6dAwVmQX3mrBFvaBaQtV-Flb6jjnRaYRbAzdb_-f_Kb11R2rH4gaEyB7bcSlf2gC72tzNspkIlgHu9hwz14Giplt6aUqlM2zBBq2csAM6Q_-cYDgPJU1q0dEcQ6cKB6Ff4hmxLOpetashRW_MPC6r94sPuiX7Qt7pyVndkn_Il-JeC6DpxzIk0dsgMJKMYEmglXtjwBCOuQCCEI5eEkK_ebmHIDGr_f8V5VRPrOBmQyF0cbV0LvGBhkySMfoSUXjkXuqLOaccD_-A_ZTVoiLiYwE1wb2AFc9K70hLlyrPbuWgF12z3wbuwYCUobSbfKkjTxQWSBLOENG_6JmCJPbqazIwZNcXlr8U9br-gQoc6U14XbsR6bLQ30EkNu7_JHwH9sKxJqpk2vz88z9aAbV9oBTS8oiDZsAnxnnUIkCEMORygI0vvIuqz1PpRkvuOYOcb6jSlWtY18rDBToCTxcy0iNuuI7CtvAY7XBrG2DUSm7s2vvLwW6jbRVkX-uDMNTpkVGgQAj_XqNwp1atBXMb6ugvAekHKdf3v8TKYeUboZMBnanbRa2ON6JhXGmeACXQR6OV3SvgUOgD8mx9lxhYKA5OyEtNSmfUkxdrJjN_vTwJzYqcTWZ1f0uVuD3LH91oLJuF3OjmVAd7E_gdTASETuR1heNxBqOtvNlE7RGyl-7hpM8SHLCxv9OEuCp-Pv9HkvQJ6cF9zK4FxIm15gvLdG28t27fYSltVOziqIngAlDC_IigHYGU9RM1Pk0k5_P69fpWC8mmVjVNKnEqz6mn1CdntKkyP5-yCcuzXgN-BLb37Ntssmq0IgtVUA6UGRuXemwhYdU5-ReIjxX2ERQEDpREkG3qPdc_3jzpKmw6-HaoAzHUunBlV0c1qXVXyVef5hxuWT6p8KC8yFHRCfERjxOnXcb_d8PgTdUYnWW-bzsvvGZCdm0sPjY4Q1Jlye3RTYuCsL5oyCddlZJ9XlAJis6c25fMYViiSRrMoG3t9-RhCk_TG8JHiP8DolmtwAjtVjkigQjZZEvYmdgzPSY5aAuIAk8RLeKvOAZIKm4XEVPYMfeeP2O1eCi6aeqdzNEiHZ_4wl3Na_aIWfUijkbpy8Gyvdmn_JcNMQoid-zU2aAqGBmb70JpuMSvFvdAa0ak5mGn900keiS3DaYLFRhvrnUdD1PEfbmqNoZSO9namaGKyicX2875lY6aplsq-KK4w5RQVDdtsKeMAg3Uiq0FzgU_gHyN-6XrKZmI0CxFUrAU8j2X8f2k2VjM82OnypFTDSybUYvahki17ukzbJVFZODACDjDut4Ng7jQJC5KkxPWFmvL7THsnS2w4TGC1OXYqjvBB1htv0Mz9dlM9IbG5vAAAAAAAAAAAAAAAAAAAAAAAAAAAABwsUGR4i</code></pre>
+</div>
+
+</details>
+
+<pre class="http"><code>HTTP/1.1 303 See Other
+Cache-Control: no-store
+Location: https://sp.example/checkout</code></pre>
+<!-- /onapi -->
+
+<!-- onapi:portalHandover access -->
+
+<details>
+<summary>Access-only handover · signed POST request</summary>
+
+<div class="http-request" data-curl="curl --include --request &#39;POST&#39; --header &#39;Content-Type: application/x-www-form-urlencoded&#39; --data-binary &#39;handover=eyJhbGciOiJNTC1EU0EtNjUiLCJ0eXAiOiJvbmFwaS1oYW5kb3Zlcitqd3QiLCJraWQiOiJkZW1vLXBxIn0.eyJpc3MiOiJleGFtcGxlLW5ldHdvcmsiLCJhdWQiOiJleGFtcGxlLXNwIiwiaWF0IjoxODE0NDQzMjAwLCJleHAiOjE4MTQ0NDM1MDAsImp0aSI6ImQ4Y2QxM2Y2NDZkMDRhYzY4NjZkYjJmNzQ5NTUyNmFkIiwiYWNjZXNzSWQiOiJBQkNEMTIzNCIsIm1hYyI6IkFBOkJCOkNDOkREOkVFOkZGIn0.iWMEwgtiqNDVmjps_IqWGp9jyPXH-c6NOjutpR57uBCRl50shPJ61uktaWrEjD4amZNzvambjgsKmKz58Yj0pRSvrocsXGC1niO06we1b75gBClCsaiFxS4L3yQMoQob_lXP2WPHoNZjgCLx_CWfi7RQcJQqPqYzG0UseSCN3Mqhv6lCcGO1Q2_ncFTNNR2q5iLVmPU592Q7EY9L1itIyEXCUIwNSoP5jSvQfWj5R6JkRhry4UL_D8Kr1sh0aCmzWiyLR2sKOW4e0ArEJ37z8G9bUCUPG1jLXThB1p8YGTJFtxgYY8f1Yvf2mp82MMkhclnnzSeOw0sbwT2_WG0_2QxAZOesJhESH9uGp-wJUp45Si3NM9Q-IckFul7BxesEQ55GY4djqIshBSrCgHZufQqsJjQVFn154gHTKg7GwZg0ozNiZdv8fAnGhbTqf_vRWrgHnLKGWUOW0uwGCmn5Z_NZxzZrHBRb8L5ZQrrshL-bTohFpVR_7gF63sKNSSN7zoDtNH_rhrBtxDzyGW1uL6NwbYZR8BCsf-Br6ojx6551e7m7sTZNluUnVpkgTAwua9fNnjyyteqKKRpI18jRmb9JN81TChzebbT5ZUmTSlJpIyzIwVSXiF6Yp1UGGA6T8UDtsn32eEfPBeJig1xh-2wDMhM4Z8PxJoG73BQYz0reFxiOceTGbwnNBxJB2JuXr4G_s3O9XuxyyYZIiNdXSybpXndHYVpcxHofGzeIv2mamEkaH0aDi-Ld2DO7JlTxWiGcbcPOotQR_jQkj3baDRErwvZbXIrgPhX4TuqZRLPfB4XLTD-gsb2C6AZdE4OmBrw_ZPLJYjFeRHsR1p1bywte8Fsb_DAh194xKCsqUcPwO9yWhBpzEv_Vp4W7Be4EeYfJnLePL485q-ndWOs-YtDeRkFuF35a0THaedpyt2UrAvMteyoR8vQHroFm5lkBSuLSTpBm1QE7yN3kmMqEDetH7vEnlELSlNGb5CNVARJ-r4Ue3OSn6cghkpzXCOcJIkwMkVdbQnYRlMqrSYW7hxlStQKxKSR5R-JMccEMi79WU7cMvU0VBoenE9Sle6lUGiq24_rxVdwmh0KIv3ftVjVsINguaXP9ZP5qFNGvaIDFDY8HMhXYkYbmax8Fcv9Q_P8j5fG_yCRqmJKjqzbcpRJEcSc6gszmC85we-4VhadsjMU43CigICerTGD9KJ2NNF6YgaRl_5UooIUPxLnBof7A3_-N5t8kzQhVd5gN2JZMu233KyujOcsg4cn5wdh5yxVnRM00pe__NWTV9hUDo8C2OFJ7RFXG1vKI5PUnKjuPEVdJOFKWqQ61qudt_48yVEr7G72wxx8OssRSQ_YE1rfbt8nmMXoY1yZQpFYsyXIafBMVy0gLXchFk0oEHCjCuiig3ZEScENU2mgPSGXQNiSlbMPRXCsF_u78ja9C1Pv3cS0f539lu6FGaahAJpCOOSBoCyQ5654bcmdFjeik5bNHOWBpyU6wf60tEe2RmBFLCNUHOhs0LyP-R4MBv4rC8re98sNeXCb-z7hB53HKLi-cyNjFHwZZLQGe6xkBhLcgNubusu0RWGRPESJe7EMR9o4oqFlsRTqrcuDMvuE8F5XGyv3gvzOytLr_1tfWP9M0iJ7sikYg3BF_WOubmJxYGrcdWqSgGhFA0oommHZwHL40tR_M9e2diVT5ramBeQfOmu71r0Si_FcvJBQyS5mjd3DdHRK-DZIU8jOg7HQAVI-75I2t6KiablW8pa0vyDW7gaLJOFrn9tKDSKdJZaKbdtQ_PXIvp-DjrhAQmf1ckK6HVa7OD7wfL50Ryu2c61XJrdujKHfOLwk1n8EWyKfRYAcJ4wrdvjvETc2WbysUmWcAbDycqqdXEHAl1JwcljH51A9lvAYm2Jqom4yfdliNEKgIDpvYnD3Q0p6yiL4D4d9rqBs6nHqPHP-39oFJRkj-kUDuWkgunD4oWd_7XDrsQ-FZyaVHefSw0-KCESV_nEBDH28q11zov_PhP1qhOBfvtgXAz1MLJ7ULRmvnpxmHWdBE-yWL1m0c8foZ2H2lN5BZfvo8T9NADyFXxjMHc7JxJUWjAPE11_RdCKH9ck00fKoAJabWIyHBws82kcZyiJyffgeoEi7St7oEfPyOd9zwx-IFJFQy-du9CDo__ktGKFpZo905M383AXNh_-6r1xCDWV7sb4_zJJRl4gjq0wytZ3sfc6fAvWYD-NZvWG12yQFtpwA32A2mTGUbL3uJ0wRnfhT23ccDOiT_J_b_TZc9VuZwvJllJKM6F9HYgdhdcxte8jxqVJiB4eJCv_5dfD1mpU51wFcfjl_D6TKiDnkXsJqxhNFGJWZbAzfugJQf566AC-wovEJhJV5pML-Wl4_XaNp7BT5csxo4TPWtq2ZP4mWRPvwg3KKCRPlpEWEX8S7eCLFienrhGKFzUgd5ILfM4hcNJZqwvtOnwg6b5lVK_12mAwpjsfqQfhJIZ6rnkHrba1SpXUq9Q1FKtmml5VHTRGEuagFKrAe1jKGqU-P9uD0XdO6N3nkhrXaYvwk6vgxeCpVmmOyXUYWwj6zdpN334MS4qOC3mMw9Kf75V6Z9K5frObFmnFBbflGs1biSLkizOo8IEFRevnByYd8lP2GMta00bdNMxCOYDlhYxvYtHRGxGMFVGqfLTL9nNApCTfiCYXAkg9Cm-0N_rlbstk9ed80b-elYnKSXZM93q8QGOg39UEeX_kw4VZ9lJZn129gCMpQq4h7wpv5uUzIaZH5YBNJjFKHuW66PHVVAbCLtarHxVglUQi5RAr9RvCgpcCVlVPPYWKucVCMHMNkb0CoeEaM-baVruFbr7S-DWbQGmIctIjz322ohmdYsG6TrBwCQ4bYdHtDIHSWXRMDDn8dCL4pzMYSp-Fg-LOHz1glUn61SgUGUKyY-64n6u9FY0MLYoLBkoCf734RrGtcGiLUZ3TR_tj0s6PWhLHqzY5u-l_W_-Y7aN2Sq6348lUdXV2boGn2Tzqt1607kAzVKnnSG4UiU1y2y5PyfDMOuwjcjmAfapoontBbghEe8gJQEGQEVofcjjFFOHgbxhq3jwPohh4TC8xjet5Nlf--MWgtkMyZUR3FiAXaYdCpvewKjCkiRdGrNjLpCctZNEDhCt_ZwXbvTL_jIoDOGz6yv6tQ2YOXISBYXtjDVLZuIFWvPdUjQMcnKN-H20BtGjEisqSMH_txs8m7nrBHXH0wB2Epa36j6T5Smuq0I-Mh-bADdH7CVGmXQcv8hNhcB7JM0jexglAZt1Y1HsfoJVk4ysunEXaIMxSUvCZCFMCfpsMziDMCDPLBssRx9l6kBy0FrHIUIcL687m4LQAsNMKSRw4kH-4lAuYhTvOlCgplJudEH7rI4ZUOnj0feL-CRNVRNm2bwi0cxMuAUaqDZnmP3lkShMgaY8U9yg4DplEA4Ny8xZ3xNikHDa48_IkSS6hur7bVAXIyFy6Bqb8A6KTpYRirES33euwxANfK9nwcVTEvs75d8Iay2EOdOwJHHbYsVQm6Q96Q66u9Wvg6FoBMxNEXk8dkOWLB0X2GJM1VvMr4ltMCVEuHkRaINPmKwqMmCxaxLaZnZH3OTurKN-p5-KUhefsdqiYmULj8E3iOIDTK61JFHF4fgYtFWCprnM9mwpFs0Qw0D-4EIItZkf3GY7mW1YN6dIUwp8xQuG9S3BhxBukepx8qZZO8Q5ZbuLQHLaf8_4_3GHjCeuVLUZq85BveIX3y0tjxLbgRUVjGI_gLIbIH1RouSH8G7WdOsl22LWlZo_ofgy7PRl9udnl_3e7ta9Iyy9W7sE-LajIiZzUuHjCU4rqqnKOqU3l5jpXpWNzH2VeCJeFrGUKeYT71h7IgnEaC45dltoC6W7vKoNPXSFvj3ZbtUh4UzLvtT34R6qgtIFjHKwliaS3KrwjcQ9I4Q40ib3zu81O-weV0lehRkgYLjR1nOCyGnv-5p9Z5ChdlHTWCjFtlukHjMF4uZ59c1mpytpn4u30pVVW45FdnP_NcCVP0CTWC0N9n8alaAsbhZlG6rwf0g4exY-eAMcfJLS9QPmx7RLArdsMGPZ-FG3ep1ZoP0-kCYEmUVrLp-UI_c2fJ0ZLJOpW11daXqdv0ajAWspaVUf_5e67qxsvehZo2Qf4j_PXYzdkSYBE2hlucsiNh_tyFS3EHQ7lKO_foT5YEYo5TXz0rTeHVVxMyrkPdsH0JRMs2vf16knuCi7KWMtO8oStOguQeycE8EUlhX1VNwAdcrjsTYxIS8KpY49MHqNKaZwH0-sJxh1rj_poKKaaHNQ5QDqIHkZAV4djACG4L1HbEDK293hZCowPT1RZ3H9zVip6_K2dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAYQFBob&#39; &#39;https://sp.example/onapi/3/portal/checkout&#39;">
+
+<pre class="http"><code>POST /onapi/3/portal/checkout HTTP/1.1
+Host: sp.example
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 4729
+
+handover=eyJhbGciOiJNTC1EU0EtNjUiLCJ0eXAiOiJvbmFwaS1oYW5kb3Zlcitqd3QiLCJraWQiOiJkZW1vLXBxIn0.eyJpc3MiOiJleGFtcGxlLW5ldHdvcmsiLCJhdWQiOiJleGFtcGxlLXNwIiwiaWF0IjoxODE0NDQzMjAwLCJleHAiOjE4MTQ0NDM1MDAsImp0aSI6ImQ4Y2QxM2Y2NDZkMDRhYzY4NjZkYjJmNzQ5NTUyNmFkIiwiYWNjZXNzSWQiOiJBQkNEMTIzNCIsIm1hYyI6IkFBOkJCOkNDOkREOkVFOkZGIn0.iWMEwgtiqNDVmjps_IqWGp9jyPXH-c6NOjutpR57uBCRl50shPJ61uktaWrEjD4amZNzvambjgsKmKz58Yj0pRSvrocsXGC1niO06we1b75gBClCsaiFxS4L3yQMoQob_lXP2WPHoNZjgCLx_CWfi7RQcJQqPqYzG0UseSCN3Mqhv6lCcGO1Q2_ncFTNNR2q5iLVmPU592Q7EY9L1itIyEXCUIwNSoP5jSvQfWj5R6JkRhry4UL_D8Kr1sh0aCmzWiyLR2sKOW4e0ArEJ37z8G9bUCUPG1jLXThB1p8YGTJFtxgYY8f1Yvf2mp82MMkhclnnzSeOw0sbwT2_WG0_2QxAZOesJhESH9uGp-wJUp45Si3NM9Q-IckFul7BxesEQ55GY4djqIshBSrCgHZufQqsJjQVFn154gHTKg7GwZg0ozNiZdv8fAnGhbTqf_vRWrgHnLKGWUOW0uwGCmn5Z_NZxzZrHBRb8L5ZQrrshL-bTohFpVR_7gF63sKNSSN7zoDtNH_rhrBtxDzyGW1uL6NwbYZR8BCsf-Br6ojx6551e7m7sTZNluUnVpkgTAwua9fNnjyyteqKKRpI18jRmb9JN81TChzebbT5ZUmTSlJpIyzIwVSXiF6Yp1UGGA6T8UDtsn32eEfPBeJig1xh-2wDMhM4Z8PxJoG73BQYz0reFxiOceTGbwnNBxJB2JuXr4G_s3O9XuxyyYZIiNdXSybpXndHYVpcxHofGzeIv2mamEkaH0aDi-Ld2DO7JlTxWiGcbcPOotQR_jQkj3baDRErwvZbXIrgPhX4TuqZRLPfB4XLTD-gsb2C6AZdE4OmBrw_ZPLJYjFeRHsR1p1bywte8Fsb_DAh194xKCsqUcPwO9yWhBpzEv_Vp4W7Be4EeYfJnLePL485q-ndWOs-YtDeRkFuF35a0THaedpyt2UrAvMteyoR8vQHroFm5lkBSuLSTpBm1QE7yN3kmMqEDetH7vEnlELSlNGb5CNVARJ-r4Ue3OSn6cghkpzXCOcJIkwMkVdbQnYRlMqrSYW7hxlStQKxKSR5R-JMccEMi79WU7cMvU0VBoenE9Sle6lUGiq24_rxVdwmh0KIv3ftVjVsINguaXP9ZP5qFNGvaIDFDY8HMhXYkYbmax8Fcv9Q_P8j5fG_yCRqmJKjqzbcpRJEcSc6gszmC85we-4VhadsjMU43CigICerTGD9KJ2NNF6YgaRl_5UooIUPxLnBof7A3_-N5t8kzQhVd5gN2JZMu233KyujOcsg4cn5wdh5yxVnRM00pe__NWTV9hUDo8C2OFJ7RFXG1vKI5PUnKjuPEVdJOFKWqQ61qudt_48yVEr7G72wxx8OssRSQ_YE1rfbt8nmMXoY1yZQpFYsyXIafBMVy0gLXchFk0oEHCjCuiig3ZEScENU2mgPSGXQNiSlbMPRXCsF_u78ja9C1Pv3cS0f539lu6FGaahAJpCOOSBoCyQ5654bcmdFjeik5bNHOWBpyU6wf60tEe2RmBFLCNUHOhs0LyP-R4MBv4rC8re98sNeXCb-z7hB53HKLi-cyNjFHwZZLQGe6xkBhLcgNubusu0RWGRPESJe7EMR9o4oqFlsRTqrcuDMvuE8F5XGyv3gvzOytLr_1tfWP9M0iJ7sikYg3BF_WOubmJxYGrcdWqSgGhFA0oommHZwHL40tR_M9e2diVT5ramBeQfOmu71r0Si_FcvJBQyS5mjd3DdHRK-DZIU8jOg7HQAVI-75I2t6KiablW8pa0vyDW7gaLJOFrn9tKDSKdJZaKbdtQ_PXIvp-DjrhAQmf1ckK6HVa7OD7wfL50Ryu2c61XJrdujKHfOLwk1n8EWyKfRYAcJ4wrdvjvETc2WbysUmWcAbDycqqdXEHAl1JwcljH51A9lvAYm2Jqom4yfdliNEKgIDpvYnD3Q0p6yiL4D4d9rqBs6nHqPHP-39oFJRkj-kUDuWkgunD4oWd_7XDrsQ-FZyaVHefSw0-KCESV_nEBDH28q11zov_PhP1qhOBfvtgXAz1MLJ7ULRmvnpxmHWdBE-yWL1m0c8foZ2H2lN5BZfvo8T9NADyFXxjMHc7JxJUWjAPE11_RdCKH9ck00fKoAJabWIyHBws82kcZyiJyffgeoEi7St7oEfPyOd9zwx-IFJFQy-du9CDo__ktGKFpZo905M383AXNh_-6r1xCDWV7sb4_zJJRl4gjq0wytZ3sfc6fAvWYD-NZvWG12yQFtpwA32A2mTGUbL3uJ0wRnfhT23ccDOiT_J_b_TZc9VuZwvJllJKM6F9HYgdhdcxte8jxqVJiB4eJCv_5dfD1mpU51wFcfjl_D6TKiDnkXsJqxhNFGJWZbAzfugJQf566AC-wovEJhJV5pML-Wl4_XaNp7BT5csxo4TPWtq2ZP4mWRPvwg3KKCRPlpEWEX8S7eCLFienrhGKFzUgd5ILfM4hcNJZqwvtOnwg6b5lVK_12mAwpjsfqQfhJIZ6rnkHrba1SpXUq9Q1FKtmml5VHTRGEuagFKrAe1jKGqU-P9uD0XdO6N3nkhrXaYvwk6vgxeCpVmmOyXUYWwj6zdpN334MS4qOC3mMw9Kf75V6Z9K5frObFmnFBbflGs1biSLkizOo8IEFRevnByYd8lP2GMta00bdNMxCOYDlhYxvYtHRGxGMFVGqfLTL9nNApCTfiCYXAkg9Cm-0N_rlbstk9ed80b-elYnKSXZM93q8QGOg39UEeX_kw4VZ9lJZn129gCMpQq4h7wpv5uUzIaZH5YBNJjFKHuW66PHVVAbCLtarHxVglUQi5RAr9RvCgpcCVlVPPYWKucVCMHMNkb0CoeEaM-baVruFbr7S-DWbQGmIctIjz322ohmdYsG6TrBwCQ4bYdHtDIHSWXRMDDn8dCL4pzMYSp-Fg-LOHz1glUn61SgUGUKyY-64n6u9FY0MLYoLBkoCf734RrGtcGiLUZ3TR_tj0s6PWhLHqzY5u-l_W_-Y7aN2Sq6348lUdXV2boGn2Tzqt1607kAzVKnnSG4UiU1y2y5PyfDMOuwjcjmAfapoontBbghEe8gJQEGQEVofcjjFFOHgbxhq3jwPohh4TC8xjet5Nlf--MWgtkMyZUR3FiAXaYdCpvewKjCkiRdGrNjLpCctZNEDhCt_ZwXbvTL_jIoDOGz6yv6tQ2YOXISBYXtjDVLZuIFWvPdUjQMcnKN-H20BtGjEisqSMH_txs8m7nrBHXH0wB2Epa36j6T5Smuq0I-Mh-bADdH7CVGmXQcv8hNhcB7JM0jexglAZt1Y1HsfoJVk4ysunEXaIMxSUvCZCFMCfpsMziDMCDPLBssRx9l6kBy0FrHIUIcL687m4LQAsNMKSRw4kH-4lAuYhTvOlCgplJudEH7rI4ZUOnj0feL-CRNVRNm2bwi0cxMuAUaqDZnmP3lkShMgaY8U9yg4DplEA4Ny8xZ3xNikHDa48_IkSS6hur7bVAXIyFy6Bqb8A6KTpYRirES33euwxANfK9nwcVTEvs75d8Iay2EOdOwJHHbYsVQm6Q96Q66u9Wvg6FoBMxNEXk8dkOWLB0X2GJM1VvMr4ltMCVEuHkRaINPmKwqMmCxaxLaZnZH3OTurKN-p5-KUhefsdqiYmULj8E3iOIDTK61JFHF4fgYtFWCprnM9mwpFs0Qw0D-4EIItZkf3GY7mW1YN6dIUwp8xQuG9S3BhxBukepx8qZZO8Q5ZbuLQHLaf8_4_3GHjCeuVLUZq85BveIX3y0tjxLbgRUVjGI_gLIbIH1RouSH8G7WdOsl22LWlZo_ofgy7PRl9udnl_3e7ta9Iyy9W7sE-LajIiZzUuHjCU4rqqnKOqU3l5jpXpWNzH2VeCJeFrGUKeYT71h7IgnEaC45dltoC6W7vKoNPXSFvj3ZbtUh4UzLvtT34R6qgtIFjHKwliaS3KrwjcQ9I4Q40ib3zu81O-weV0lehRkgYLjR1nOCyGnv-5p9Z5ChdlHTWCjFtlukHjMF4uZ59c1mpytpn4u30pVVW45FdnP_NcCVP0CTWC0N9n8alaAsbhZlG6rwf0g4exY-eAMcfJLS9QPmx7RLArdsMGPZ-FG3ep1ZoP0-kCYEmUVrLp-UI_c2fJ0ZLJOpW11daXqdv0ajAWspaVUf_5e67qxsvehZo2Qf4j_PXYzdkSYBE2hlucsiNh_tyFS3EHQ7lKO_foT5YEYo5TXz0rTeHVVxMyrkPdsH0JRMs2vf16knuCi7KWMtO8oStOguQeycE8EUlhX1VNwAdcrjsTYxIS8KpY49MHqNKaZwH0-sJxh1rj_poKKaaHNQ5QDqIHkZAV4djACG4L1HbEDK293hZCowPT1RZ3H9zVip6_K2dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAYQFBob</code></pre>
+</div>
+
+</details>
+
+<pre class="http"><code>HTTP/1.1 303 See Other
+Cache-Control: no-store
+Location: https://sp.example/checkout</code></pre>
+<!-- /onapi -->
+
+<h2 id="verification">Verification</h2>
+<p>Checkout accepts a handover only after the following checks:</p>
+<ol type="1">
+<li>It requires
+<code>Content-Type: application/x-www-form-urlencoded</code>, no query
+parameters, exactly one <code>handover</code> form field and exactly the
+<a href="#fields">signed fields</a> for the selected form. It rejects
+malformed encodings, duplicate JSON members, extra fields and
+nulls.</li>
+<li>It selects the key by <code>kid</code> from the <a href="../spec/portal_keys.html#trust-and-refresh">expected issuer&#39;s
+JWKS</a>, never from the token. The algorithm must match the <a href="../common/cryptography.html">configured policy</a>, JSON Web Key
+(JWK) <code>alg</code> and key type. Checkout rejects any other
+algorithm or token type.</li>
+<li>It verifies the signature over the original encoded header and
+payload.</li>
+<li>It matches <code>iss</code> to the configured CO/network and
+<code>aud</code> to the intended SP exactly. Access IDs are scoped to
+the issuer. A shared checkout must isolate SP tenants.</li>
+<li>It requires <code>exp = iat + 300</code> and
+<code>iat ≤ now &lt; exp</code> in UTC seconds.</li>
+<li>It consumes each issuer and <code>jti</code> pair atomically, once
+across all checkout instances, retaining it until expiry.</li>
+</ol>
+<p>For a purchase or access-only visit, successful verification creates
+a fresh session bound to the verified context. Checkout returns
+<code>303 See Other</code> to a clean local HTTPS URL. An invalid or
+replayed handover gets <code>400 Bad Request</code> without a body or a
+session. Both responses carry <code>Cache-Control: no-store</code>.</p>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>SP, purchase:</strong> Checkout shows the signed terms. The
+SP or its delegate identifies the customer (for example with BankID),
+does its acceptance checks, such as a credit assessment, and obtains
+agreement. The CO signature is neither a customer signature nor
+authority to use the access.</li>
+<li><strong>SP, signed terms:</strong> The SP decides how long to honour
+them. <strong>30 minutes from issue is recommended.</strong> The
+five-minute handover lifetime limits entry to checkout, not completion.
+A new offer, withdrawal or retail window closing does not edit the
+signed snapshot. The SP then honours the snapshot, stops checkout, or
+obtains fresh agreement to a newly available offer. The SP never
+silently substitutes the latest listing.</li>
+<li><strong>SP, order:</strong> Only after acceptance does the BSS send
+an ordinary <a href="../spec/orders.html#post">ACTIVATE</a> as the SP,
+with the access, <code>product.serviceId</code> as
+<code>serviceId</code> and both SP references. The BSS keeps
+<code>productId</code> for its own records and does not send it on
+ACTIVATE. The BSS sets <a href="../spec/orders.html#activationpolicy">ALLOW_TAKEOVER</a> only when
+the customer authorised displacement. A signed handover does not grant
+that authority.</li>
+<li><strong>SP, no order:</strong> A failed check or abandoned checkout
+places no order. The token, retail price, identity evidence and credit
+decision stay out of provisioning.</li>
+<li><strong>SP, delay:</strong> If a takeover, installation or manual
+review takes time, the SP tells the customer what remains and what
+happens next.</li>
+<li><strong>CO, signing:</strong> The CO identifies the access and shows
+the SP&#39;s <a href="../spec/products.html">retail product</a>. At handover
+it checks the selected <code>productId</code>, access eligibility and
+both ordering windows. If the product is no longer on sale, the customer
+selects again. Another product for the same <code>serviceId</code> is
+not a substitute. The CO signs the complete product, including both IDs,
+the retail name, terms and any ordering bounds.</li>
+<li><strong>CO, keys and content:</strong> The CO follows the <a href="../spec/portal_keys.html#rotation">rotation rules</a>. No handover
+contains customer identity fields. A device MAC is required for an
+access-only handover and forbidden for purchases and tests.</li>
+<li><strong>CO, receiving the order:</strong> The CO checks the ordinary
+wholesale rules at order acceptance, including the service ordering
+window and delivery rules. The signed offer does not override them or
+lock wholesale prices. The CO reports a rejection through the ordinary
+order response, even when it also hosts checkout for the SP.</li>
+</ul>
+<h2 id="fields">Fields</h2>
+<p>The <code>handover</code> value is a compact signed JSON Web Token
+(JWT, <a href="https://www.rfc-editor.org/rfc/rfc7519">RFC 7519</a>),
+which is a JSON Web Signature (JWS, <a href="https://www.rfc-editor.org/rfc/rfc7515">RFC 7515</a>). Its <a href="../common/dataformats.html#portalprotectedheader">PortalProtectedHeader</a>
+contains only:</p>
+<ul>
+<li><code>alg</code> = <code>ML-DSA-65</code> (preferred, <a href="https://www.rfc-editor.org/rfc/rfc9964">RFC 9964</a>) or
+<code>RS256</code> (transition only);</li>
+<li><code>typ</code> = <code>onapi-handover+jwt</code>;</li>
+<li><code>kid</code> (<a href="../common/dataformats.html#portalkeyid">PortalKeyId</a>).</li>
+</ul>
+<h3 id="purchase-claims">Purchase claims</h3>
+<!-- onapi:fields PurchaseHandover -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iss</code></td>
+<td><a href="../common/dataformats.html#portalissuer">PortalIssuer</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td><a href="../common/dataformats.html#portalaudience">PortalAudience</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>iat</code></td>
+<td><a href="../common/dataformats.html#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td><a href="../common/dataformats.html#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jti</code></td>
+<td><a href="../common/dataformats.html#handoverid">HandoverId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="../common/dataformats.html#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>product</code></td>
+<td><a href="../common/dataformats.html#product">Product</a></td>
+<td>Always set</td>
+<td>Exact retail listing selected by the customer.</td>
+</tr>
+<tr>
+<td><code>product.productId</code></td>
+<td><a href="../common/dataformats.html#productid">ProductId</a></td>
+<td>Always set</td>
+<td>Permanent ID assigned by the CO on publication.</td>
+</tr>
+<tr>
+<td><code>product.serviceId</code></td>
+<td><a href="../common/dataformats.html#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td>Wholesale offering in the CO&#39;s catalogue. Several products can refer
+to it.</td>
+</tr>
+<tr>
+<td><code>product.name</code></td>
+<td><a href="../common/dataformats.html#productname">ProductName</a></td>
+<td>Always set</td>
+<td>Retail display name chosen by the SP, independent of the wholesale
+name.</td>
+</tr>
+<tr>
+<td><code>product.description</code></td>
+<td><a href="../common/dataformats.html#productdescription">ProductDescription</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>product.orderableFrom</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Inclusive start of ordering. Omit for no lower bound.</td>
+</tr>
+<tr>
+<td><code>product.orderableUntil</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Exclusive end of ordering. Omit for no upper bound.</td>
+</tr>
+<tr>
+<td><code>product.price</code></td>
+<td><a href="../common/dataformats.html#retailprice">RetailPrice</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>product.price.activationFee</code></td>
+<td><a href="../common/dataformats.html#retailamount">RetailAmount</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>product.price.monthlyFee</code></td>
+<td><a href="../common/dataformats.html#retailamount">RetailAmount</a></td>
+<td>Always set</td>
+<td>Ordinary monthly rate after any introductory periods.</td>
+</tr>
+<tr>
+<td><code>product.price.commitmentMonths</code></td>
+<td><a href="../common/dataformats.html#termmonths">TermMonths</a></td>
+<td>Always set</td>
+<td>Months from service start. Zero means no commitment.</td>
+</tr>
+<tr>
+<td><code>product.price.priceGuaranteeMonths</code></td>
+<td><a href="../common/dataformats.html#termmonths">TermMonths</a></td>
+<td>Always set</td>
+<td>Calendar months from service start. Zero means no protection.</td>
+</tr>
+<tr>
+<td><code>product.price.introductoryFees</code></td>
+<td><a href="../common/dataformats.html#retailintroductoryfee">RetailIntroductoryFee</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>Consecutive fixed monthly fees starting at service start. Omit for
+no introductory period.</td>
+</tr>
+<tr>
+<td><code>product.price.introductoryFees.months</code></td>
+<td><a href="../common/dataformats.html#introductorymonths">IntroductoryMonths</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>product.price.introductoryFees.amount</code></td>
+<td><a href="../common/dataformats.html#retailamount">RetailAmount</a></td>
+<td>Always set</td>
+<td>Final monthly amount charged during this phase, not a discount.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<!-- onapi:PurchaseHandover purchase -->
+
+<div class="sourceCode" id="cb13"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;iss&quot;</span><span class="fu">:</span> <span class="st">&quot;example-network&quot;</span><span class="fu">,</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;aud&quot;</span><span class="fu">:</span> <span class="st">&quot;example-sp&quot;</span><span class="fu">,</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;iat&quot;</span><span class="fu">:</span> <span class="dv">1814443200</span><span class="fu">,</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;exp&quot;</span><span class="fu">:</span> <span class="dv">1814443500</span><span class="fu">,</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;jti&quot;</span><span class="fu">:</span> <span class="st">&quot;22916400ac99496abecfbed4726bdce3&quot;</span><span class="fu">,</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;accessId&quot;</span><span class="fu">:</span> <span class="st">&quot;ABCD1234&quot;</span><span class="fu">,</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;product&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;productId&quot;</span><span class="fu">:</span> <span class="st">&quot;P701&quot;</span><span class="fu">,</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;serviceId&quot;</span><span class="fu">:</span> <span class="st">&quot;BB-1000-1000&quot;</span><span class="fu">,</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Broadband 1000&quot;</span><span class="fu">,</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;High-speed broadband with unlimited data&quot;</span><span class="fu">,</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;orderableFrom&quot;</span><span class="fu">:</span> <span class="st">&quot;2027-06-01T00:00:00+02:00&quot;</span><span class="fu">,</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;orderableUntil&quot;</span><span class="fu">:</span> <span class="st">&quot;2027-09-01T00:00:00+02:00&quot;</span><span class="fu">,</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;activationFee&quot;</span><span class="fu">:</span> <span class="st">&quot;0.00&quot;</span><span class="fu">,</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;monthlyFee&quot;</span><span class="fu">:</span> <span class="st">&quot;499.00&quot;</span><span class="fu">,</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;commitmentMonths&quot;</span><span class="fu">:</span> <span class="dv">6</span><span class="fu">,</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;priceGuaranteeMonths&quot;</span><span class="fu">:</span> <span class="dv">12</span><span class="fu">,</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;introductoryFees&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;months&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;amount&quot;</span><span class="fu">:</span> <span class="st">&quot;299.00&quot;</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<h3 id="access-only-claims">Access-only claims</h3>
+<!-- onapi:fields AccessHandover -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iss</code></td>
+<td><a href="../common/dataformats.html#portalissuer">PortalIssuer</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td><a href="../common/dataformats.html#portalaudience">PortalAudience</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>iat</code></td>
+<td><a href="../common/dataformats.html#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td><a href="../common/dataformats.html#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jti</code></td>
+<td><a href="../common/dataformats.html#handoverid">HandoverId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="../common/dataformats.html#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mac</code></td>
+<td><a href="../common/dataformats.html#macaddress">MacAddress</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<!-- onapi:AccessHandover access -->
+
+<div class="sourceCode" id="cb14"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;iss&quot;</span><span class="fu">:</span> <span class="st">&quot;example-network&quot;</span><span class="fu">,</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;aud&quot;</span><span class="fu">:</span> <span class="st">&quot;example-sp&quot;</span><span class="fu">,</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;iat&quot;</span><span class="fu">:</span> <span class="dv">1814443200</span><span class="fu">,</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;exp&quot;</span><span class="fu">:</span> <span class="dv">1814443500</span><span class="fu">,</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;jti&quot;</span><span class="fu">:</span> <span class="st">&quot;d8cd13f646d04ac6866db2f7495526ad&quot;</span><span class="fu">,</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;accessId&quot;</span><span class="fu">:</span> <span class="st">&quot;ABCD1234&quot;</span><span class="fu">,</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mac&quot;</span><span class="fu">:</span> <span class="st">&quot;AA:BB:CC:DD:EE:FF&quot;</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<h3 id="interactive-test-claims">Interactive test claims</h3>
+<!-- onapi:fields TestHandover -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iss</code></td>
+<td><a href="../common/dataformats.html#portalissuer">PortalIssuer</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td><a href="../common/dataformats.html#portalaudience">PortalAudience</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>iat</code></td>
+<td><a href="../common/dataformats.html#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td><a href="../common/dataformats.html#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jti</code></td>
+<td><a href="../common/dataformats.html#handoverid">HandoverId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td><code>true</code></td>
+<td>Always set</td>
+<td>Interactive connectivity test only. Never start a purchase.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<!-- onapi:TestHandover test -->
+
+<div class="sourceCode" id="cb15"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;iss&quot;</span><span class="fu">:</span> <span class="st">&quot;example-network&quot;</span><span class="fu">,</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;aud&quot;</span><span class="fu">:</span> <span class="st">&quot;example-sp&quot;</span><span class="fu">,</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;iat&quot;</span><span class="fu">:</span> <span class="dv">1814443200</span><span class="fu">,</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;exp&quot;</span><span class="fu">:</span> <span class="dv">1814443500</span><span class="fu">,</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;jti&quot;</span><span class="fu">:</span> <span class="st">&quot;7b3c9e12a4f048d1b5c6e7f8091a2b3c&quot;</span><span class="fu">,</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;test&quot;</span><span class="fu">:</span> <span class="kw">true</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+</body>
+</html>

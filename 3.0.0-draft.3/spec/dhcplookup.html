@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DHCP lookup · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="dhcp-lookup">DHCP lookup</h1>
+<p>Dynamic Host Configuration Protocol (DHCP) lookup traces traffic to a
+customer. The service provider (SP) sometimes needs to know who used an
+address, for example to handle an abuse report. Its DHCP log shows the
+identifiers that the network of the communication operator (CO) added to
+the request. The identifiers name the switch and the port that the
+request came through (option 82 for DHCPv4, options 18 and 37 for
+DHCPv6). The SP sends the identifiers to <code>/dhcplookup</code> under
+the <a href="../README.html#base-url">configured CO base</a> and gets
+the access. Through the access, the SP finds its own subscription and
+customer.</p>
+<p><a href="#post-dhcplookup">POST /dhcplookup</a> · <a href="#fields">Fields</a></p>
+<h2 id="post-dhcplookup">POST /dhcplookup</h2>
+<p>The SP sends the identifiers from the DHCP request in an <a href="../common/dataformats.html#lookuprequest">application/json
+body</a>, each as the relay&#39;s bytes in <a href="../common/dataformats.html#dhcpbytes">hexadecimal</a>. Field names
+are case-sensitive. In the example, the remote-id
+<code>HOO-L0-AS-A</code> and circuit-id
+<code>GigabitEthernet2/0/21</code> point to one access.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>DHCP source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ipv4CircuitId</code></td>
+<td><a href="../common/dataformats.html#ipv4circuitid">Ipv4CircuitId</a></td>
+<td>Option 82 sub-option 1</td>
+</tr>
+<tr>
+<td><code>ipv4RemoteId</code></td>
+<td><a href="../common/dataformats.html#ipv4remoteid">Ipv4RemoteId</a></td>
+<td>Option 82 sub-option 2</td>
+</tr>
+<tr>
+<td><code>ipv6InterfaceId</code></td>
+<td><a href="../common/dataformats.html#ipv6interfaceid">Ipv6InterfaceId</a></td>
+<td>DHCPv6 option 18</td>
+</tr>
+<tr>
+<td><code>ipv6RemoteId</code></td>
+<td><a href="../common/dataformats.html#ipv6remoteid">Ipv6RemoteId</a></td>
+<td>DHCPv6 option 37</td>
+</tr>
+</tbody>
+</table>
+<p>The SP sends at least one field and no query parameters. The <a href="../common/dataformats.html#json-writes">JSON input rules</a>
+apply. The identifiers go in the body because a relay identifier can
+exceed the URL length that the network accepts.</p>
+<p>The lookup is a read. The SP does not send
+<code>Idempotency-Key</code>; the CO ignores it. A retry reads the
+current mapping, which can change. On success the CO returns 200 with
+<code>Cache-Control: no-store</code>.</p>
+<p>The CO searches only accesses visible to the authenticated SP. An
+access matches when every supplied identifier matches. The response
+names the access that the identifiers point to now. <a href="#fields"><code>lastSeenAt</code></a> says when the CO last
+observed them for that access in its network.</p>
+<!-- onapi:lookup example -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;ipv4CircuitId&quot;: &quot;4769676162697445746865726E6574322F302F3231&quot;,
+  &quot;ipv4RemoteId&quot;: &quot;484F4F2D4C302D41532D41&quot;
+}&#39; &#39;https://co.example/onapi/3/dhcplookup&#39;">
+
+<pre class="http"><code>POST /onapi/3/dhcplookup HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Content-Type: application/json
+Content-Length: 111
+
+{
+  &quot;ipv4CircuitId&quot;: &quot;4769676162697445746865726E6574322F302F3231&quot;,
+  &quot;ipv4RemoteId&quot;: &quot;484F4F2D4C302D41532D41&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 97
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;lastSeenAt&quot;: &quot;2026-12-17T08:12:00+01:00&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h3 id="errors">Errors</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reason</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td><code>VALIDATION_ERROR</code></td>
+<td>No identifier supplied, unknown or repeated field, query parameter,
+or invalid value</td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>ONAPI_RESOURCE_NOT_FOUND</code></td>
+<td>No visible access matches</td>
+</tr>
+<tr>
+<td>409</td>
+<td><code>AMBIGUOUS_MATCH</code></td>
+<td>More than one visible access matches</td>
+</tr>
+</tbody>
+</table>
+<p>On <code>AMBIGUOUS_MATCH</code>, the SP adds more identifiers from
+the same DHCP request.</p>
+<!-- onapi:lookup ambiguous -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;POST&#39; --header &#39;Content-Type: application/json&#39; --data-binary &#39;{
+  &quot;ipv4RemoteId&quot;: &quot;484F4F2D4C302D41532D41&quot;
+}&#39; &#39;https://co.example/onapi/3/dhcplookup&#39;">
+
+<pre class="http"><code>POST /onapi/3/dhcplookup HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v
+Content-Type: application/json
+Content-Length: 46
+
+{
+  &quot;ipv4RemoteId&quot;: &quot;484F4F2D4C302D41532D41&quot;
+}</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 409 Conflict
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 33
+
+{
+  &quot;reason&quot;: &quot;AMBIGUOUS_MATCH&quot;
+}</code></pre>
+<!-- /onapi -->
+
+<h2 id="fields">Fields</h2>
+<!-- onapi:fields Lookup -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="../common/dataformats.html#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lastSeenAt</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>When the CO last observed these identifiers for this access in its
+network.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+</body>
+</html>

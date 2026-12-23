@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Accesses · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="accesses">Accesses</h1>
+<p>An access identifies a location where the communication operator (CO)
+can provide services. Each listed service has a delivery outlook. The <a href="services.html">catalogue</a> supplies the ordering terms and
+price.</p>
+<p><a href="#operations">Operations</a> · <a href="#rules">Rules</a> ·
+<a href="#fields">Fields</a></p>
+<h2 id="operations">Operations</h2>
+<h3 id="get">GET</h3>
+<h4 id="access-stream">Access stream</h4>
+<p><code>GET /onapi/3/accesses</code> returns the <a href="../common/streams.html">stream</a> of accesses visible to the
+service provider (SP).</p>
+<!-- onapi:streamAccess page -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/accesses?after=c-00&amp;limit=100&amp;wait=20&#39;">
+
+<pre class="http"><code>GET /onapi/3/accesses?after=c-00&amp;limit=100&amp;wait=20 HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/x-ndjson
+Content-Length: 877
+
+{&quot;position&quot;:&quot;c-01&quot;,&quot;etag&quot;:&quot;a1&quot;,&quot;value&quot;:{&quot;accessId&quot;:&quot;8732c2f065e2490babce820e94b1011a&quot;,&quot;legacyAccessId&quot;:&quot;KGXF49861&quot;,&quot;streetName&quot;:&quot;Testvägen&quot;,&quot;streetNumber&quot;:&quot;100&quot;,&quot;streetLittera&quot;:&quot;&quot;,&quot;postalCode&quot;:&quot;10000&quot;,&quot;city&quot;:&quot;Ankeborg&quot;,&quot;premisesType&quot;:&quot;MDU_APARTMENT&quot;,&quot;mduApartmentNumber&quot;:&quot;1001&quot;,&quot;mduDistinguisher&quot;:&quot;12121212&quot;,&quot;outlet&quot;:&quot;A-11-14&quot;,&quot;population&quot;:&quot;Hemsöhem&quot;,&quot;services&quot;:[{&quot;serviceId&quot;:&quot;BB-1000-100&quot;},{&quot;serviceId&quot;:&quot;BB-1000-1000&quot;},{&quot;serviceId&quot;:&quot;BB-100-100&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;AVAILABLE&quot;,&quot;availableFrom&quot;:&quot;2027-03-01T00:00:00+01:00&quot;}},{&quot;serviceId&quot;:&quot;BB-10-10&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;AVAILABLE&quot;,&quot;withdrawalAt&quot;:&quot;2028-01-01T00:00:00+01:00&quot;}},{&quot;serviceId&quot;:&quot;IPTV&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;UNAVAILABLE&quot;}},{&quot;serviceId&quot;:&quot;VOIP&quot;,&quot;availability&quot;:{&quot;state&quot;:&quot;PLANNED&quot;,&quot;expectedAvailableAt&quot;:&quot;2027-03-01T00:00:00+01:00&quot;}}]}}
+{&quot;position&quot;:&quot;c-02&quot;,&quot;removed&quot;:&quot;A002&quot;}
+{&quot;position&quot;:&quot;c-02&quot;,&quot;upToDate&quot;:true}</code></pre>
+<!-- /onapi -->
+
+<p>Each item has a <a href="../common/streams.html#position">position</a>. An item has either
+an <a href="../common/streams.html#etag">etag</a> with the <a href="#single-access">single access</a> in <code>value</code>, or a <a href="../common/streams.html#removed">removed</a> field that contains
+the <code>accessId</code> string of an access that leaves the SP&#39;s
+view.</p>
+<p>The logical key is <code>accessId</code>, unique within the CO. The
+<a href="#example-data-from-a-single-access-response">example below</a>
+shows the first item&#39;s <code>value</code> object in full.</p>
+<h4 id="single-access">Single access</h4>
+<p>The response is the same JSON object as the stream&#39;s
+<code>value</code> field. A missing or inaccessible access returns
+<code>404 Not Found</code> with reason
+<code>ONAPI_RESOURCE_NOT_FOUND</code>.</p>
+<h4 id="example-data-from-a-single-access-response">Example data from a
+single access response</h4>
+<p>For a <a href="../common/caching.html#checking-for-changes">conditional GET</a>,
+the SP sends the saved <code>ETag</code> in
+<code>If-None-Match</code>.</p>
+<!-- onapi:getAccess example -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/accesses/8732c2f065e2490babce820e94b1011a&#39;">
+
+<pre class="http"><code>GET /onapi/3/accesses/8732c2f065e2490babce820e94b1011a HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: private, no-cache
+ETag: &quot;a1&quot;
+Content-Type: application/json
+Content-Length: 1057
+
+{
+  &quot;accessId&quot;: &quot;8732c2f065e2490babce820e94b1011a&quot;,
+  &quot;legacyAccessId&quot;: &quot;KGXF49861&quot;,
+  &quot;streetName&quot;: &quot;Testvägen&quot;,
+  &quot;streetNumber&quot;: &quot;100&quot;,
+  &quot;streetLittera&quot;: &quot;&quot;,
+  &quot;postalCode&quot;: &quot;10000&quot;,
+  &quot;city&quot;: &quot;Ankeborg&quot;,
+  &quot;premisesType&quot;: &quot;MDU_APARTMENT&quot;,
+  &quot;mduApartmentNumber&quot;: &quot;1001&quot;,
+  &quot;mduDistinguisher&quot;: &quot;12121212&quot;,
+  &quot;outlet&quot;: &quot;A-11-14&quot;,
+  &quot;population&quot;: &quot;Hemsöhem&quot;,
+  &quot;services&quot;: [
+    {
+      &quot;serviceId&quot;: &quot;BB-1000-100&quot;
+    },
+    {
+      &quot;serviceId&quot;: &quot;BB-1000-1000&quot;
+    },
+    {
+      &quot;serviceId&quot;: &quot;BB-100-100&quot;,
+      &quot;availability&quot;: {
+        &quot;state&quot;: &quot;AVAILABLE&quot;,
+        &quot;availableFrom&quot;: &quot;2027-03-01T00:00:00+01:00&quot;
+      }
+    },
+    {
+      &quot;serviceId&quot;: &quot;BB-10-10&quot;,
+      &quot;availability&quot;: {
+        &quot;state&quot;: &quot;AVAILABLE&quot;,
+        &quot;withdrawalAt&quot;: &quot;2028-01-01T00:00:00+01:00&quot;
+      }
+    },
+    {
+      &quot;serviceId&quot;: &quot;IPTV&quot;,
+      &quot;availability&quot;: {
+        &quot;state&quot;: &quot;UNAVAILABLE&quot;
+      }
+    },
+    {
+      &quot;serviceId&quot;: &quot;VOIP&quot;,
+      &quot;availability&quot;: {
+        &quot;state&quot;: &quot;PLANNED&quot;,
+        &quot;expectedAvailableAt&quot;: &quot;2027-03-01T00:00:00+01:00&quot;
+      }
+    }
+  ]
+}</code></pre>
+<!-- /onapi -->
+
+<h4 id="orders-and-subscriptions-on-one-access">Orders and subscriptions
+on one access</h4>
+<p><code>GET /accesses/{accessId}/provisioning</code> shows what the
+calling SP has on one access now. It returns a <a href="../common/dataformats.html#provisioningsnapshot">provisioning
+snapshot</a> as JSON and requires the <code>ORDERS</code> capability.
+The snapshot has two arrays:</p>
+<ul>
+<li><code>orders</code>: pending orders (RECEIVED or IN_PROGRESS).</li>
+<li><code>subscriptions</code>: live subscriptions (ACTIVATED or
+SUSPENDED).</li>
+</ul>
+<p>Both arrays reflect the same committed point in time. Each entry
+contains the full <a href="../common/caching.html#reading-from-streams">value and revision
+tag</a>. Entries may come in any order. An array is <code>[]</code> when
+nothing matches. The response uses <code>no-store</code> and has no ETag
+of its own.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The SP sends a query parameter</td>
+<td>400 VALIDATION_ERROR</td>
+</tr>
+<tr>
+<td>Missing, removed or hidden access</td>
+<td>404 ONAPI_RESOURCE_NOT_FOUND</td>
+</tr>
+</tbody>
+</table>
+<p>A waiting subscription order always has a live target in this
+snapshot. A running SUSPEND or RESUME can outlast its <a href="subscriptions.html#ending-delivery">target subscription</a>. In
+that case the order remains but the subscription is absent.</p>
+<p>An order leaves the snapshot when it ends. The SP reads its <a href="orders.html#single-order">individual GET</a> or the <a href="orders.html#order-stream">order stream</a> to learn the outcome.
+Absence does not mean success.</p>
+<p>For example, a pending termination and its live subscription appear
+together:</p>
+<!-- onapi:getProvisioning example -->
+
+<div class="http-request" data-curl="curl --include --user &#39;demo:demo&#39; --request &#39;GET&#39; &#39;https://co.example/onapi/3/accesses/A1002/provisioning&#39;">
+
+<pre class="http"><code>GET /onapi/3/accesses/A1002/provisioning HTTP/1.1
+Host: co.example
+Authorization: Basic ZGVtbzpkZW1v</code></pre>
+</div>
+
+<pre class="http"><code>HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 1123
+
+{
+  &quot;orders&quot;: [
+    {
+      &quot;etag&quot;: &quot;n1&quot;,
+      &quot;value&quot;: {
+        &quot;orderId&quot;: &quot;N1&quot;,
+        &quot;accessId&quot;: &quot;A1002&quot;,
+        &quot;subscriptionId&quot;: &quot;8b2ad40b4ffd45e5b48425f57821a7eb&quot;,
+        &quot;operation&quot;: &quot;DEACTIVATE&quot;,
+        &quot;state&quot;: &quot;RECEIVED&quot;
+      }
+    }
+  ],
+  &quot;subscriptions&quot;: [
+    {
+      &quot;etag&quot;: &quot;s1&quot;,
+      &quot;value&quot;: {
+        &quot;accessId&quot;: &quot;A1002&quot;,
+        &quot;subscriptionId&quot;: &quot;8b2ad40b4ffd45e5b48425f57821a7eb&quot;,
+        &quot;spReference&quot;: &quot;WloKMvmArcCFiV679uhWpAAtNgyvHxma&quot;,
+        &quot;spSubscriptionId&quot;: &quot;b49797aaed934642bc8ae136b87ed12b&quot;,
+        &quot;state&quot;: &quot;ACTIVATED&quot;,
+        &quot;activatedAt&quot;: &quot;2019-01-03T00:00:00+01:00&quot;,
+        &quot;activationFee&quot;: &quot;250.00&quot;,
+        &quot;periods&quot;: [
+          {
+            &quot;serviceId&quot;: &quot;BB-1000-1000&quot;,
+            &quot;startedAt&quot;: &quot;2019-01-03T00:00:00+01:00&quot;,
+            &quot;guarantee&quot;: {
+              &quot;until&quot;: &quot;2020-01-03T00:00:00+01:00&quot;,
+              &quot;monthlyCeiling&quot;: &quot;199.00&quot;
+            },
+            &quot;introductoryFees&quot;: [
+              {
+                &quot;until&quot;: &quot;2019-04-03T00:00:00+02:00&quot;,
+                &quot;amount&quot;: &quot;0.00&quot;
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}</code></pre>
+<!-- /onapi -->
+
+<h2 id="rules">Rules</h2>
+<ul>
+<li>The SP keeps a local copy of the <a href="#access-stream">access
+stream</a>, keyed by <code>accessId</code>. Several apartments can share
+a street address, so the SP matches the customer&#39;s address with the
+apartment number, distinguisher and outlet. For the current record, the
+SP reads the <a href="#single-access">single access</a>.</li>
+<li>The SP sees only its own <a href="#orders-and-subscriptions-on-one-access">orders and
+subscriptions</a> on the access, so an empty snapshot says nothing about
+another SP. If another SP already supplies the service, only an ACTIVATE
+with <a href="orders.html#activationpolicy">ALLOW_TAKEOVER</a> can start
+a switch.</li>
+<li>The SP looks up each listed <code>serviceId</code> in the catalogue.
+It checks the <a href="services.html#ordering-window">ordering
+window</a> when taking the order and <a href="#servicesavailability">availability</a> for the intended delivery
+date.</li>
+<li>The SP applies <code>availableFrom</code> and
+<code>withdrawalAt</code> locally when each time passes, without a
+stream item. A <code>PLANNED</code> service stays <code>PLANNED</code>
+when <code>expectedAvailableAt</code> passes. The SP treats delivery as
+available only once the CO publishes the commitment.</li>
+<li>The SP can order a <code>PLANNED</code> service in advance. Every
+order goes through normal validation, also for an <code>AVAILABLE</code>
+service.</li>
+<li>The CO publishes the full value of each changed access. If the same
+listing changes on several accesses, the CO publishes every affected
+access. The <a href="../CO-GUIDE.html#publish-committed-changes-in-order">CO guide</a>
+shows one implementation. The CO keeps the tombstone of a <a href="#removed-accesses">removed access</a> for the <a href="../common/streams.html#retention">common retention
+period</a>.</li>
+<li>The CO lists the services it offers on each access by
+<code>serviceId</code>. Where the price depends on the access, the CO
+lists the <a href="services.html#access-specific-prices">applicable
+offer</a>. The delivery outlook describes technical capability,
+independently of another SP&#39;s subscription.</li>
+<li>Removing an offering stops new selections. Accepted orders and live
+subscriptions continue under their own rules.</li>
+</ul>
+<h3 id="delivery-outlook">Delivery outlook</h3>
+<p><strong>The state says what the CO can deliver. The date field says
+whether the CO commits to it.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Publish</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deliverable now</td>
+<td><code>AVAILABLE</code>, plus <code>withdrawalAt</code> if delivery
+will end</td>
+<td>Delivery until <code>withdrawalAt</code></td>
+</tr>
+<tr>
+<td>Deliverable from a future date</td>
+<td><code>AVAILABLE</code> with <code>availableFrom</code></td>
+<td>The CO commits to deliver from that date</td>
+</tr>
+<tr>
+<td>Planned</td>
+<td><code>PLANNED</code>, plus <code>expectedAvailableAt</code> if the
+CO has an estimate</td>
+<td>The date is an estimate. Delivery is possible only once the CO
+publishes <code>AVAILABLE</code></td>
+</tr>
+<tr>
+<td>Not deliverable, not planned</td>
+<td><code>UNAVAILABLE</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>When availability changes, the CO publishes a new object in the <a href="#access-stream">access stream</a>. It sets or clears the dates to
+match the state. It publishes a postponement or cancellation before the
+scheduled boundary takes effect. To cancel a withdrawal, it removes
+<code>withdrawalAt</code>. A new plan must not inherit an expired
+interval.</li>
+<li>A later access record replaces the entire listing. An omitted
+<code>availability</code> replaces any previous plan for that service; a
+missing <strong>service</strong> means the SP can no longer select it. A
+listed service without <code>availability</code> is deliverable now with
+no announced withdrawal.</li>
+<li>An equipment lead time may explain an estimate without setting a
+firm earliest date. The CO uses <a href="../common/errors.html#reason-too-early">TOO_EARLY</a> only when it
+knows such a bound.</li>
+</ul>
+<h3 id="removed-accesses">Removed accesses</h3>
+<p>An access can leave <a href="../common/streams.html#changes-in-visibility">one SP&#39;s view</a>
+without removal. That SP receives a tombstone, and the access may
+reappear later under the same ID.</p>
+<p>The CO removes an access when nothing can be ordered on or delivered
+to it any more, for example because the building is demolished. Removal
+is final: the CO never uses the <code>accessId</code> again. In <a href="../README.html#atomic-decisions">one atomic decision</a>, the
+CO:</p>
+<ul>
+<li>ends every live subscription without an order, and publishes ENDED
+and the actual end time in the <a href="subscriptions.html#subscription-stream">subscription
+stream</a>;</li>
+<li>cancels every order on the access that is still
+<code>RECEIVED</code> (<code>CANCELLED</code>, reason
+<code>ACCESS_REMOVED</code>), including any <a href="takeovers.html#starting-a-takeover">takeover</a> order still
+waiting for its linked release;</li>
+<li>answers a GET of the access with <code>404 Not Found</code> and
+publishes a tombstone in the <a href="#access-stream">access
+stream</a>.</li>
+</ul>
+<p>An order already <code>IN_PROGRESS</code> ends in
+<code>DONE_FAILED</code> with reason <code>ACCESS_REMOVED</code>.</p>
+<p>For a <strong>new order</strong>, the CO rejects the request
+according to the resource it names:</p>
+<ul>
+<li>ACTIVATE on the removed <code>accessId</code>:
+<code>400 ACCESS_NOT_FOUND</code>.</li>
+<li>CHANGE, DEACTIVATE, SUSPEND or RESUME:
+<code>409 SUBSCRIPTION_ENDED</code> while retained for the SP, otherwise
+<code>400 SUBSCRIPTION_NOT_FOUND</code>.</li>
+</ul>
+<p><a href="orders.html#post">Replaying an accepted POST</a> still
+returns the existing order.</p>
+<h3 id="migrating-service-availability">Migrating service
+availability</h3>
+<p>The CO maps the facts behind the old JSON values. The old fields:</p>
+<ul>
+<li>2.4 uses <code>connection</code>, <code>available</code> and
+<code>disconnection</code>, with dates, <code>YES</code>/<code>NO</code>
+and an empty disconnection value.</li>
+<li>2.5 uses <code>connectionDateTime</code>,
+<code>availableDateTime</code> and <code>disconnectionDateTime</code>.
+It suggests placeholder dates for unknown connection dates and an empty
+availability value for an unknown date.</li>
+<li>2.6 keeps those meanings in the services endpoint.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Source information, verified against the CO&#39;s current data</th>
+<th>New representation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The CO can deliver now, including old <code>available: &quot;YES&quot;</code>
+when still true</td>
+<td>Omit <code>availability</code> unless a withdrawal is scheduled</td>
+</tr>
+<tr>
+<td>The CO commits to a future launch</td>
+<td>Set <code>AVAILABLE</code> with <code>availableFrom</code></td>
+</tr>
+<tr>
+<td>The CO cannot deliver now but has a delivery plan with a genuine
+estimated date</td>
+<td>Set <code>PLANNED</code> with <code>expectedAvailableAt</code></td>
+</tr>
+<tr>
+<td>The CO cannot deliver now but has a delivery plan whose date is
+unknown</td>
+<td>Set <code>PLANNED</code> without an estimate</td>
+</tr>
+<tr>
+<td>The CO cannot deliver now and has no delivery plan</td>
+<td>Set <code>UNAVAILABLE</code></td>
+</tr>
+<tr>
+<td>A confirmed withdrawal in
+<code>disconnection</code>/<code>disconnectionDateTime</code></td>
+<td>Add <code>withdrawalAt</code> to AVAILABLE or PLANNED only if
+binding</td>
+</tr>
+<tr>
+<td>A historical first-connection date</td>
+<td>Discard</td>
+</tr>
+<tr>
+<td>No announced withdrawal, including an old empty disconnection</td>
+<td>Omit <code>withdrawalAt</code></td>
+</tr>
+</tbody>
+</table>
+<p>Before applying the table:</p>
+<ul>
+<li>A past connection or availability timestamp does not prove current
+deliverability. Confirm the current state, including whether a
+withdrawal happened; do not convert dates by comparing them with today&#39;s
+date.</li>
+<li>A future technical connection date may supply
+<code>expectedAvailableAt</code> only if it represents the current
+delivery plan and delivery is not yet possible. A later
+equipment-readiness estimate must also be accounted for.</li>
+<li>An old availability date caused only by another provider&#39;s pending
+cancellation is not a technical delivery estimate. Determine capability
+independently; the takeover orders coordinate release and
+activation.</li>
+<li>Recognise placeholders using the producer&#39;s documented conventions,
+not a rule that every date in 1990 or 3030 is fake. A recognised
+placeholder must not be copied as a real date. Old <code>1970</code>
+examples are not a universal rule either. Obtain the actual plan status
+from the CO.</li>
+<li>Empty availability, old <code>NO</code>, contradictory fields, and
+placeholders do not generally distinguish an undated plan from no plan.
+Resolve these from source data before publishing; do not guess
+UNAVAILABLE or introduce an UNKNOWN state.</li>
+<li>Verify overdue withdrawals against the source system. Do not copy
+tentative or obsolete dates into binding bounds.</li>
+<li>Convert genuine date-only values using the source system&#39;s
+documented time zone and time-of-day convention into <a href="../common/dataformats.html#timestamp">Timestamp</a>. If that
+convention is unknown, resolve it with the producer; do not invent
+midnight UTC. Preserve genuine timestamps&#39; instants and supply the
+required offset.</li>
+</ul>
+<h2 id="fields">Fields</h2>
+<!-- onapi:fields Access -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="../common/dataformats.html#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>legacyAccessId</code></td>
+<td><a href="../common/dataformats.html#accessid">AccessId</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>streetName</code></td>
+<td><a href="../common/dataformats.html#streetname">StreetName</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>streetNumber</code></td>
+<td><a href="../common/dataformats.html#streetnumber">StreetNumber</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>streetLittera</code></td>
+<td><a href="../common/dataformats.html#streetlittera">StreetLittera</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>postalCode</code></td>
+<td><a href="../common/dataformats.html#postalcode">PostalCode</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td><a href="../common/dataformats.html#city">City</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>premisesType</code></td>
+<td><a href="../common/dataformats.html#premisestype">PremisesType</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mduApartmentNumber</code></td>
+<td><a href="../common/dataformats.html#apartmentnumber">ApartmentNumber</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mduDistinguisher</code></td>
+<td><a href="../common/dataformats.html#apartmentdistinguisher">ApartmentDistinguisher</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>outlet</code></td>
+<td><a href="../common/dataformats.html#outlet">Outlet</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>population</code></td>
+<td><a href="../common/dataformats.html#population">Population</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>services</code></td>
+<td><a href="../common/dataformats.html#offering">Offering</a>[]</td>
+<td>Always set</td>
+<td>Unique by serviceId.</td>
+</tr>
+<tr>
+<td><code>services.serviceId</code></td>
+<td><a href="../common/dataformats.html#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>services.availability</code></td>
+<td><a href="../common/dataformats.html#serviceavailability">ServiceAvailability</a></td>
+<td>Omitted when not applicable</td>
+<td>Omission means AVAILABLE without time bounds.</td>
+</tr>
+<tr>
+<td><code>services.availability.state</code></td>
+<td><a href="../common/dataformats.html#serviceavailabilitystate">ServiceAvailabilityState</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>services.availability.availableFrom</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>AVAILABLE only. Binding start, inclusive. Omit for no lower
+bound.</td>
+</tr>
+<tr>
+<td><code>services.availability.expectedAvailableAt</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>PLANNED only. Estimate, not a commitment. Omit if the date is
+unknown.</td>
+</tr>
+<tr>
+<td><code>services.availability.withdrawalAt</code></td>
+<td><a href="../common/dataformats.html#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>AVAILABLE or PLANNED only. Binding end, exclusive. Omit for no upper
+bound.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<p><a href="../common/dataformats.html#empty-values-and-coalescing">Empty
+values and coalescing</a> defines how to treat null, missing and empty
+values. Some optional address fields have a type that permits
+<code>&quot;&quot;</code>: <code>streetNumber</code>, <code>streetLittera</code>,
+<code>mduDistinguisher</code>, <code>outlet</code> and
+<code>population</code>. For these fields, omission means the value is
+unknown or not applicable. <code>&quot;&quot;</code> confirms that the attribute
+is absent (for example, an address with no street littera).</p>
+<h3 id="accessid">accessId</h3>
+<p>Identifies a single access. The key for fetching a single access and
+ordering services.</p>
+<h3 id="legacyaccessid">legacyAccessId</h3>
+<p>For accesses migrated from another CO, the access-id the previous CO
+used, when the new CO knows it.</p>
+<h3 id="streetname">streetName</h3>
+<p>Street name for the address where the access resides.</p>
+<h3 id="streetnumber">streetNumber</h3>
+<p>Street number of the address where the access resides.</p>
+<h3 id="streetlittera">streetLittera</h3>
+<p>Street littera or entrance. In &quot;Kungsgatan 10G&quot;, the street littera
+is &quot;G&quot;. In &quot;Lantvägen 550-70&quot;, it is empty.</p>
+<h3 id="postalcode">postalCode</h3>
+<p><a href="../common/dataformats.html#postalcode">PostalCode</a></p>
+<h3 id="city">city</h3>
+<p>Postal city</p>
+<h3 id="premisestype">premisesType</h3>
+<p>Premises type describes the type of building/premises of the
+access.</p>
+<h3 id="mduapartmentnumber">mduApartmentNumber</h3>
+<p>Distinguishes individual apartments in apartment buildings that share
+a single postal address.</p>
+<ul>
+<li>Always set when <code>premisesType</code> is
+<code>MDU_APARTMENT</code> and <code>mduDistinguisher</code> is omitted
+or empty</li>
+</ul>
+<h3 id="mdudistinguisher">mduDistinguisher</h3>
+<p>Alternative to mduApartmentNumber. Distinguishes individual
+apartments in an apartment building that shares a single postal
+address.</p>
+<ul>
+<li>Always set and non-empty when <code>premisesType</code> is
+<code>MDU_APARTMENT</code> and <code>mduApartmentNumber</code> is
+omitted</li>
+</ul>
+<h3 id="outlet">outlet</h3>
+<p>Identifies the port in the apartment or house. The port typically has
+a label with this value. If set, it should be unique per address.</p>
+<h3 id="population">population</h3>
+<p>Describes a subset of all accesses. Groups accesses for commercial or
+technical purposes. Prices come from the <a href="services.html#access-specific-prices">catalogue</a>.</p>
+<h3 id="services">services</h3>
+<p>Each entry contains <code>serviceId</code> and, when needed,
+<code>availability</code>. Each service ID must occur at most once per
+access. Entries may appear in any order.</p>
+<h3 id="servicesserviceid">services/serviceId</h3>
+<p>The ID of the <a href="services.html#service-identity">catalogue
+offering</a>. Orders use this ID.</p>
+<h3 id="servicesavailability">services/availability</h3>
+<p>The <a href="#rules">delivery outlook</a> for this service on this
+access, not a reservation or guarantee of order acceptance. The CO omits
+the object for <code>AVAILABLE</code> without time bounds. Receivers
+interpret a missing or null object on a <strong>listed</strong> service
+that way. Inside the object, <code>state</code> is required.</p>
+<ul>
+<li><code>AVAILABLE</code>: delivery from <code>availableFrom</code>
+(inclusive) until <code>withdrawalAt</code> (exclusive). Either bound
+may be absent. Outside the interval delivery is unavailable even though
+the published state is <code>AVAILABLE</code>.</li>
+<li><code>PLANNED</code>: delivery is planned but not yet possible. The
+optional <code>expectedAvailableAt</code> is an estimate. A supplied
+<code>withdrawalAt</code> remains binding.</li>
+<li><code>UNAVAILABLE</code>: delivery is not possible and there is no
+plan.</li>
+</ul>
+</body>
+</html>

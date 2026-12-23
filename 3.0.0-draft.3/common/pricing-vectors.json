@@ -1,0 +1,219 @@
+[
+  {
+    "name": "Return to the same service: combine both partial amounts before rounding",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-06-01T00:00:00+02:00",
+        "endedAt": "2027-06-11T00:00:00+02:00",
+        "monthlyFee": "0.01"
+      },
+      {
+        "subscriptionId": "S",
+        "serviceId": "B",
+        "startedAt": "2027-06-11T00:00:00+02:00",
+        "endedAt": "2027-06-21T00:00:00+02:00",
+        "monthlyFee": "300.00"
+      },
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-06-21T00:00:00+02:00",
+        "endedAt": "2027-07-01T00:00:00+02:00",
+        "monthlyFee": "0.01"
+      }
+    ],
+    "expected": { "S/A/2027-06": "0.01", "S/B/2027-06": "100.00" }
+  },
+  {
+    "name": "Mid-month activation in ordinary and leap February",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-02-15T00:00:00+01:00",
+        "endedAt": "2027-03-01T00:00:00+01:00",
+        "monthlyFee": "280.00"
+      },
+      {
+        "subscriptionId": "T",
+        "serviceId": "A",
+        "startedAt": "2028-02-15T00:00:00+01:00",
+        "endedAt": "2028-03-01T00:00:00+01:00",
+        "monthlyFee": "290.00"
+      }
+    ],
+    "expected": { "S/A/2027-02": "140.00", "T/A/2028-02": "150.00" }
+  },
+  {
+    "name": "CHANGE and same-day termination",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-06-01T00:00:00+02:00",
+        "endedAt": "2027-06-16T00:00:00+02:00",
+        "monthlyFee": "300.00"
+      },
+      {
+        "subscriptionId": "S",
+        "serviceId": "B",
+        "startedAt": "2027-06-16T00:00:00+02:00",
+        "endedAt": "2027-06-16T12:00:00+02:00",
+        "monthlyFee": "600.00"
+      }
+    ],
+    "expected": { "S/A/2027-06": "150.00", "S/B/2027-06": "10.00" }
+  },
+  {
+    "name": "Takeover at one instant without double billing",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-06-01T00:00:00+02:00",
+        "endedAt": "2027-06-16T12:00:00+02:00",
+        "monthlyFee": "300.00"
+      },
+      {
+        "subscriptionId": "T",
+        "serviceId": "A",
+        "startedAt": "2027-06-16T12:00:00+02:00",
+        "endedAt": "2027-07-01T00:00:00+02:00",
+        "monthlyFee": "300.00"
+      }
+    ],
+    "expected": { "S/A/2027-06": "155.00", "T/A/2027-06": "145.00" }
+  },
+  {
+    "name": "Increase during guarantee then expiry",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-05-21T00:00:00+02:00",
+        "endedAt": "2027-07-01T00:00:00+02:00",
+        "monthlyFee": "150.00",
+        "guarantee": {
+          "until": "2027-06-21T00:00:00+02:00",
+          "monthlyCeiling": "180.00"
+        },
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-06-11T00:00:00+02:00",
+            "monthlyFee": "210.00"
+          }
+        ]
+      }
+    ],
+    "expected": { "S/A/2027-05": "53.23", "S/A/2027-06": "180.00" }
+  },
+  {
+    "name": "Reduction does not reset ceiling",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-06-01T00:00:00+02:00",
+        "endedAt": "2027-07-01T00:00:00+02:00",
+        "monthlyFee": "180.00",
+        "guarantee": {
+          "until": "2027-07-01T00:00:00+02:00",
+          "monthlyCeiling": "180.00"
+        },
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-06-11T00:00:00+02:00",
+            "monthlyFee": "120.00"
+          },
+          {
+            "effectiveFrom": "2027-06-21T00:00:00+02:00",
+            "monthlyFee": "210.00"
+          }
+        ]
+      }
+    ],
+    "expected": { "S/A/2027-06": "160.00" }
+  },
+  {
+    "name": "Introductory period outlasts guarantee",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-04-01T00:00:00+02:00",
+        "endedAt": "2027-07-01T00:00:00+02:00",
+        "monthlyFee": "210.00",
+        "guarantee": {
+          "until": "2027-05-01T00:00:00+02:00",
+          "monthlyCeiling": "180.00"
+        },
+        "introductoryFees": [
+          { "until": "2027-06-01T00:00:00+02:00", "amount": "50.00" }
+        ]
+      }
+    ],
+    "expected": {
+      "S/A/2027-04": "50.00",
+      "S/A/2027-05": "50.00",
+      "S/A/2027-06": "210.00"
+    }
+  },
+  {
+    "name": "Stockholm clock changes: 23 of 743 hours and 25 of 745 hours",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-03-28T00:00:00+01:00",
+        "endedAt": "2027-03-29T00:00:00+02:00",
+        "monthlyFee": "743.00"
+      },
+      {
+        "subscriptionId": "T",
+        "serviceId": "A",
+        "startedAt": "2027-10-31T00:00:00+02:00",
+        "endedAt": "2027-11-01T00:00:00+01:00",
+        "monthlyFee": "745.00"
+      }
+    ],
+    "expected": { "S/A/2027-03": "23.00", "T/A/2027-10": "25.00" }
+  },
+  {
+    "name": "Round once: two half cents sum to one cent",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-06-01T00:00:00+02:00",
+        "endedAt": "2027-06-21T00:00:00+02:00",
+        "monthlyFee": "0.01",
+        "priceChanges": [
+          { "effectiveFrom": "2027-06-16T00:00:00+02:00", "monthlyFee": "0.03" }
+        ]
+      }
+    ],
+    "expected": { "S/A/2027-06": "0.01" }
+  },
+  {
+    "name": "Half up at exactly half a month; one tick earlier rounds down",
+    "periods": [
+      {
+        "subscriptionId": "S",
+        "serviceId": "A",
+        "startedAt": "2027-06-01T00:00:00+02:00",
+        "endedAt": "2027-06-16T00:00:00+02:00",
+        "monthlyFee": "0.01"
+      },
+      {
+        "subscriptionId": "T",
+        "serviceId": "A",
+        "startedAt": "2027-06-01T00:00:00+02:00",
+        "endedAt": "2027-06-15T23:59:59.9999+02:00",
+        "monthlyFee": "0.01"
+      }
+    ],
+    "expected": { "S/A/2027-06": "0.01", "T/A/2027-06": "0.00" }
+  }
+]

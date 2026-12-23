@@ -1,0 +1,4796 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Data formats · ON-API 3.0.0-draft.3</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light;
+--fg: #1c2024; --muted: #5e6670; --bg: #ffffff; --subtle: #f6f7f9; --border: #e2e5e9; --strong-border: #c9ced5;
+--link: #1f4e79; --link-hover: #0d3050; --link-line: rgba(31, 78, 121, .32); --accent: #1f4e79;
+--mark: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--fg: #e4e6e9; --muted: #9aa2ad; --bg: #131518; --subtle: #1b1e22; --border: #2c3137; --strong-border: #3c434b;
+--link: #9cc0e2; --link-hover: #cfe2f4; --link-line: rgba(156, 192, 226, .38); --accent: #7fa9d1;
+--mark: #4a3f12;
+}
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+max-width: 980px; margin: 0 auto; padding: 3rem 2.5rem 5rem;
+font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--fg); hyphens: none;
+text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 700px) { body { padding: 3.5rem 1.1rem 3rem; font-size: 15px; } }
+nav[aria-label="Site"] {
+display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-bottom: 1.8rem; padding-bottom: .75rem;
+border-bottom: 1px solid var(--border); font-size: .92rem;
+}
+details { margin-bottom: 1.1rem; }
+summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: .6rem; }
+::selection { background: var(--link-line); }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2.5rem 0 1rem; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 2.1rem; margin-top: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; color: var(--muted); }
+h1 + p { font-size: 1.08rem; color: var(--muted); }
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+
+#deliberate-design-choices ~ :is(h3, p):not(#deliberate-design-choices ~ h2 ~ *) {
+max-width: 74ch; margin-bottom: 0; padding-left: 1.1rem; border-left: 2px solid var(--border);
+}
+#deliberate-design-choices ~ h3:not(#deliberate-design-choices ~ h2 ~ h3) {
+margin-top: 1.7rem; font-size: 1.08rem; border-left-color: var(--accent);
+}
+#deliberate-design-choices ~ p:not(#deliberate-design-choices ~ h2 ~ p) { padding-top: .45rem; }
+#deliberate-design-choices + h3 { margin-top: 1.3rem; }
+ul, ol { padding-left: 1.5rem; }
+li + li { margin-top: .3em; }
+li::marker { color: var(--muted); }
+strong { font-weight: 650; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 2px; }
+a, a:visited {
+color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+text-decoration-thickness: 1px; text-underline-offset: .18em;
+transition: color .12s, text-decoration-color .12s;
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1 a, h2 a, h3 a, h4 a { text-decoration: none; }
+a code { color: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+code {
+font: .86em/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: .08em .32em; color: inherit;
+}
+pre {
+background: var(--subtle); border: 1px solid var(--border); border-radius: 6px;
+padding: .9rem 1.1rem; overflow-x: auto; white-space: pre; line-height: 1.5;
+}
+pre code { background: none; border: 0; padding: 0; white-space: pre; font-size: .84rem; }
+.http-request { position: relative; }
+.copy-curl {
+position: absolute; bottom: .45rem; right: .5rem;
+padding: .3rem .6rem; font: 550 .8rem/1.35 system-ui, sans-serif;
+color: var(--link); background: var(--bg); cursor: pointer;
+border: 1px solid var(--strong-border); border-radius: 5px;
+}
+.copy-curl:hover { border-color: var(--accent); }
+.copy-curl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.http-request + textarea { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+@media screen {
+.http-request pre { padding-bottom: 2.6rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+.http-request:not(:hover):not(:focus-within) .copy-curl { opacity: 0; pointer-events: none; }
+}
+blockquote {
+margin-left: 0; padding: .7rem 1.1rem; color: var(--fg);
+border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 6px 6px 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+table {
+border-collapse: separate; border-spacing: 0; display: block; width: max-content; max-width: 100%; overflow-x: auto;
+border: 1px solid var(--border); border-radius: 6px; font-size: .94rem;
+}
+th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th + th, td + td { border-left: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+thead th {
+background: var(--subtle); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+color: var(--muted); border-bottom-color: var(--strong-border);
+}
+tbody tr:hover { background: var(--subtle); }
+img { max-width: 100%; height: auto; }
+img[aria-label="diagram"] {
+display: block; margin: 1.25rem auto; padding: 1rem; box-sizing: border-box; background: var(--bg);
+border: 1px solid var(--border); border-radius: 8px;
+}
+ul.task-list { list-style: none; padding-left: 1.2rem; }
+input[type="checkbox"] { margin-right: .5em; accent-color: var(--accent); }
+
+.theme-toggle {
+position: fixed; top: .9rem; right: .9rem; z-index: 10;
+display: inline-flex; align-items: center; gap: .4rem;
+font: 500 .8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .7rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--strong-border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+@media print {
+.theme-toggle, .copy-curl { display: none; }
+body { max-width: none; padding: 0; }
+a, a:visited { color: inherit; }
+}
+</style>
+  <script>
+  // Theme switch for the site: System (default), Light or Dark. The choice is kept in localStorage and applied as
+  // data-theme on <html> before the page paints; site.css does the rest. Inlined into every rendered page by the build.
+  (function () {
+    var KEY = "onapi-theme", MODES = ["system", "light", "dark"];
+    var root = document.documentElement;
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) > 0 ? v : "system"; } catch (e) { return "system"; }
+    }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    }
+    apply(stored());
+
+    var icons = {
+      system: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.5 14h5M8 11v3"/>',
+      light: '<circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/>',
+      dark: '<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>'
+    };
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+
+    function render(button, mode) {
+      button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[mode] + "</svg>" + labels[mode];
+      button.setAttribute("aria-label", "Theme: " + labels[mode] + ". Click to change.");
+      button.title = "Theme: " + labels[mode];
+    }
+
+    function init() {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      render(button, stored());
+      button.addEventListener("click", function () {
+        var next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
+        try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        render(button, next);
+      });
+      document.body.appendChild(button);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  // The same script runs in the standalone pages and the offline book.
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const request of document.querySelectorAll(".http-request[data-curl]")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-curl";
+      button.textContent = "Copy as cURL";
+      button.setAttribute("aria-live", "polite");
+      request.append(button);
+
+      let reset;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(request.dataset.curl);
+          button.textContent = "Copied!";
+        } catch {
+          // Clipboard access may be disabled, especially for a downloaded page.
+          const field = document.createElement("textarea");
+          field.readOnly = true;
+          field.value = request.dataset.curl;
+          field.setAttribute("aria-label", "cURL command for manual copying");
+          field.addEventListener("blur", () => field.remove(), { once: true });
+          request.after(field);
+          field.focus();
+          field.select();
+          button.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy as cURL"; }, 1800);
+      });
+    }
+  });
+  </script>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../3.0.0-draft.3/contents.html">Contents</a><a href="../../api/">API reference</a></nav>
+<h1 id="data-formats">Data formats</h1>
+<p>The conventions and formatting rules for all of ON-API, and the named
+types that every field refers to.</p>
+<h2 id="conventions-and-formatting">Conventions and formatting</h2>
+<ul>
+<li>JSON follows <a href="http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf">ECMA-404</a>.
+A JSON value can be an object, array, number, string, <code>true</code>,
+<code>false</code> or <code>null</code>. Which values are valid depends
+on the field and whether the message is a request or a response.</li>
+<li>Strings use UTF-8.</li>
+<li>A value contains personal data only where the type is intended for
+it.</li>
+<li>Every field refers to a named <a href="#types">type</a>. Each type
+states its representation, its encoding, its length and its empty
+value.</li>
+</ul>
+<h3 id="field-presence">Field presence</h3>
+<p>Every field has exactly one of the following presence rules:</p>
+<table>
+<thead>
+<tr>
+<th>Presence</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Always set</td>
+<td>The field is always present with a valid value. This is a mandatory
+field of type T.</td>
+</tr>
+<tr>
+<td>Omitted when not applicable</td>
+<td>The field is either present with a valid value or left out. The
+field documentation states what it means when the field is left out.
+This is an optional field, Maybe T.</td>
+</tr>
+<tr>
+<td>Request field to act on</td>
+<td>A request contains the field. The receiver must act on it, or reject
+the request with &quot;400 Bad Request&quot; and reason
+<code>VALIDATION_ERROR</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Composite types such as <a href="#serviceavailability">ServiceAvailability</a> specify the presence
+and constraints of each member explicitly. Their state is a named
+field.</p>
+<h3 id="json-writes">JSON writes</h3>
+<p>These rules apply to JSON request bodies, including read-only
+queries. The receiver validates the JSON as sent, including nested
+objects and array items. The receiver does not supply missing values,
+discard unknown fields or convert <code>null</code> to an omission.</p>
+<table>
+<thead>
+<tr>
+<th>In the request</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A required field is missing</td>
+<td><code>400 VALIDATION_ERROR</code>, even if its type has an empty
+value</td>
+</tr>
+<tr>
+<td>An object repeats a field name, even with different JSON escapes or
+the same value</td>
+<td><code>400 VALIDATION_ERROR</code></td>
+</tr>
+<tr>
+<td><code>null</code> anywhere, including an optional field</td>
+<td><code>400 VALIDATION_ERROR</code></td>
+</tr>
+<tr>
+<td>A field is unknown or not allowed for this operation</td>
+<td><code>400 VALIDATION_ERROR</code>, even if its value matches the
+stored value</td>
+</tr>
+<tr>
+<td>A value has the wrong type, encoding or range</td>
+<td><code>400 VALIDATION_ERROR</code></td>
+</tr>
+</tbody>
+</table>
+<p>An explicit value such as <code>0</code>, <code>false</code> or
+<code>&quot;&quot;</code> is a value, not an omission. The receiver accepts it
+only where the named type and field permit it. For example,
+<code>price.commitmentMonths: 0</code> means no commitment. A missing
+<code>commitmentMonths</code> in the same product is an error.</p>
+<p>The sender may omit only <strong>optional</strong> fields. The method
+determines the effect:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Omitted optional field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST, PUT</td>
+<td>Not set</td>
+<td>An <a href="../spec/orders.html#notbefore">order</a> without
+<code>notBefore</code> has no requested delay.</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>Unchanged</td>
+<td>An <a href="../spec/orders.html#patch">order edit</a> without
+<code>notBefore</code> keeps the agreed date.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comparing-values">Comparing values</h3>
+<p><strong>Equal requests carry the same instruction, whatever their
+spelling.</strong> For a keyed POST retry, the receiver compares the
+original accepted request, not the current resource. For a PATCH, it
+compares the supplied fields with the current resource.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON formatting, object member order</td>
+<td>Ignored</td>
+</tr>
+<tr>
+<td>Field presence, string content, array order</td>
+<td>Preserved</td>
+</tr>
+<tr>
+<td>Integers</td>
+<td>By value</td>
+</tr>
+<tr>
+<td>Timestamps</td>
+<td>By instant</td>
+</tr>
+<tr>
+<td>IP addresses</td>
+<td>By family and value</td>
+</tr>
+</tbody>
+</table>
+<h3 id="empty-values-and-coalescing">Empty values and coalescing</h3>
+<p>These rules apply when reading <strong>responses and stream
+records</strong>, including the object returned by a write. <a href="#json-writes">JSON writes</a> follow their own rules.</p>
+<p>The sender always includes required fields, omits unset optional
+fields and never sends <code>null</code>. The reader treats a missing
+field and <code>null</code> alike:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>How to read a missing field or <code>null</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Required, with a defined empty value</td>
+<td>The reader uses that empty value.</td>
+</tr>
+<tr>
+<td>Required, without an empty value</td>
+<td>The representation is invalid. The reader does not invent a
+value.</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>Not set. The field definition explains what that means.</td>
+</tr>
+</tbody>
+</table>
+<p>A supplied empty value is still a value. For example, where the type
+permits it, <code>&quot;&quot;</code> is not the same as an absent optional field.
+The reader ignores unknown response fields and tolerates unfamiliar
+enumeration values (see <a href="../README.html#versioning-and-conformance">Versioning</a>).</p>
+<h3 id="encodings">Encodings</h3>
+<p>Each type defines its encoding. Different spellings can represent the
+same value. The receiver rejects values outside the type&#39;s rules. In an
+API request this gives <code>400 VALIDATION_ERROR</code>. In a <a href="../spec_sp/web_portal.html#verification">browser handover</a>, an
+invalid encoding gives 400 without a body.</p>
+<p>Lengths count characters (Unicode code points) of the JSON string
+value.</p>
+<h2 id="representations">Representations</h2>
+<p>Representations are the JSON values that types are built from. Type
+definitions refer to them.</p>
+<h3 id="json-string">JSON string</h3>
+<p>A JSON string. Encoded in UTF-8. The type states the allowed
+characters and the length.</p>
+<h3 id="json-number">JSON number</h3>
+<p>A JSON number, not enclosed in double quotes. The type states the
+allowed range and whether it allows decimals.</p>
+<h3 id="json-integer">JSON integer</h3>
+<p>A JSON number with no fractional value, within the named type&#39;s
+range. For example, <code>100</code>, <code>100.0</code> and
+<code>1e2</code> represent the same integer. Where the type allows zero,
+<code>-0</code> also means zero. The receiver does not round or truncate
+a fraction to make it an integer.</p>
+<p>A fraction, a number outside the range or a string such as
+<code>&quot;100&quot;</code> gives <code>400 VALIDATION_ERROR</code>. Bare
+<code>007</code> and <code>+7</code> are malformed JSON
+(<code>400 VALIDATION_ERROR</code>).</p>
+<h3 id="json-boolean">JSON boolean</h3>
+<p>The JSON values <code>true</code> or <code>false</code>, not enclosed
+in double quotes.</p>
+<h3 id="json-array">JSON array</h3>
+<p>A list of values of one type. The field states the type of the
+items.</p>
+<h3 id="json-object">JSON object</h3>
+<p>A value containing named fields. Names are unique within each object
+after decoding JSON escapes. The documentation of the object states its
+fields and their types.</p>
+<h2 id="types">Types</h2>
+<p>See also the <a href="#composite-reference">composite reference</a>.
+Object tables list direct members; follow a type link for its
+fields.</p>
+<p>Text is single-line UTF-8 without C0 or C1 controls or DEL. Nonempty
+text must contain at least one character outside Unicode
+<code>White_Space</code>. The nonblank rule also applies to ticket
+Markdown. Preserve surrounding whitespace; do not trim or normalize.
+Only types explicitly permitting <code>&quot;&quot;</code> accept it. Text is
+1..255 characters; EmptyText also accepts <code>&quot;&quot;</code>.</p>
+<p>The receiver enables format validation for dates and IP addresses,
+and uses Unicode mode for schema patterns. The generated table lists the
+checks on the JSON text. Where <code>x-onapi-check</code> appears, also
+enforce the named type&#39;s semantic rules below: a matching pattern alone
+does not establish a real date, a valid address or canonical bytes.
+Validate checkout origin and signatures against trusted configuration
+separately.</p>
+<h3 id="migrating-scalar-values">Migrating scalar values</h3>
+<p>Before they adopt this draft, communication operators (COs) and
+service providers (SPs) must check the following against the new
+constraints:</p>
+<ul>
+<li>stored data, including historical records and retained stream
+items</li>
+<li>outgoing requests</li>
+<li>retry keys</li>
+<li>configured portal identifiers</li>
+</ul>
+<p>They report failures by type and affected record. They correct source
+data before switching. They never truncate, round, trim, or rewrite an
+identifier to make it fit. If a permanent ID is incompatible, they block
+migration until the conflict is resolved without changing or reassigning
+the ID. They check both the ID and the display name when importing <a href="../spec/services.html#migrating-2x-services">2.x service
+names</a>.</p>
+<details>
+<summary>Wire types and constraints</summary>
+
+<!-- onapi:types -->
+
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Encoding</th>
+<th>Constraints</th>
+<th>Accepts empty string</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AccessId</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code>; not:
+<code>{&quot;enum&quot;:[&quot;.&quot;,&quot;..&quot;]}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ActivationPolicy</td>
+<td>string</td>
+<td>enum: <code>FREE_ONLY,ALLOW_TAKEOVER</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>AlgorithmKeyType</td>
+<td>string</td>
+<td>enum: <code>AKP</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ApartmentDistinguisher</td>
+<td>string</td>
+<td>maxLength: <code>255</code>; pattern:
+<code>^(?=$|[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>ApartmentNumber</td>
+<td>string</td>
+<td>pattern: <code>^[0-9]{4}$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><a id="t-badrequestreason"></a>BadRequestReason</td>
+<td>string</td>
+<td>enum:
+<code>VALIDATION_ERROR,ACCESS_NOT_FOUND,SUBSCRIPTION_NOT_FOUND,SERVICE_NOT_FOUND,SERVICE_NOT_AVAILABLE</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>CacheControl</td>
+<td>string</td>
+<td>pattern:
+<code>^[\t\x20-\x7e\x80-\xff]*[!#-~][\t\x20-\x7e\x80-\xff]*$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Capability</td>
+<td>string</td>
+<td>enum:
+<code>FEASIBILITY,ORDERS,PORTAL_SALES,TICKETS,DHCP_LOOKUP</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Cause</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>255</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>CheckoutUrl</td>
+<td>string</td>
+<td>maxLength: <code>2048</code>; pattern:
+<code>^https://(?=[^/]{1,253}/)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?[.])+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?:/(?![.]{1,2}/)[A-Za-z0-9._~-]+)*/3/portal/checkout$</code>;
+format: <code>uri</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>City</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>255</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code>; allOf:
+<code>[{&quot;pattern&quot;:&quot;\\p{L}&quot;}]</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><a id="t-conflictreason"></a>ConflictReason</td>
+<td>string</td>
+<td>enum:
+<code>AMBIGUOUS_MATCH,SUBSCRIPTION_ENDED,SERVICE_TYPE_ALREADY_ACTIVE,ALREADY_IN_EFFECT,TOO_EARLY,TAKEOVER_DATE,TAKEOVER_REQUIRED,TAKEOVER_BLOCKED,ORDER_PENDING,ORDER_NOT_MODIFIABLE,TICKET_CLOSED,TICKET_STATUS,REQUEST_IN_PROGRESS,MANUAL_REVIEW</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>DhcpBytes</td>
+<td>string</td>
+<td>maxLength: <code>131070</code>; pattern:
+<code>^([0-9A-F]{2})+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>EmailAddress</td>
+<td>string</td>
+<td>minLength: <code>5</code>; maxLength: <code>254</code>; pattern:
+<code>^[a-zA-Z0-9!#$%&amp;&#39;*+\x2f=?^_\x60{|}~-]+(?:[.][a-zA-Z0-9!#$%&amp;&#39;*+\x2f=?^_\x60{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?[.])+[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><a id="t-emptytext"></a>EmptyText</td>
+<td>string</td>
+<td>maxLength: <code>255</code>; pattern:
+<code>^(?=$|[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>EntityTag</td>
+<td>string</td>
+<td>pattern: <code>^&quot;[A-Za-z0-9_-]{1,64}&quot;$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>HandoverId</td>
+<td>string</td>
+<td>pattern: <code>^[0-9a-f]{32}$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>IdempotencyKey</td>
+<td>string</td>
+<td>pattern:
+<code>^\x22(?! *\x22)([\x20-\x21\x23-\x5b\x5d-\x7e]|\\[\x22\\]){1,1024}\x22$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><a id="t-identifier"></a>Identifier</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>IfNoneMatch</td>
+<td>string</td>
+<td>pattern:
+<code>^[ \t]*(?:\*|(?:(?:W/)?&quot;[!#-~\x80-\xff]*&quot;)?(?:[ \t]*,[ \t]*(?:(?:W/)?&quot;[!#-~\x80-\xff]*&quot;)?)*)[ \t]*$</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>IntroductoryMonths</td>
+<td>integer</td>
+<td>minimum: <code>1</code>; maximum: <code>1200</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>IpAddress</td>
+<td>string</td>
+<td>minLength: <code>2</code>; maxLength: <code>45</code>; pattern:
+<code>^[0-9A-Fa-f:.]+$</code>; anyOf:
+<code>[{&quot;format&quot;:&quot;ipv4&quot;},{&quot;format&quot;:&quot;ipv6&quot;}]</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Ipv4CircuitId</td>
+<td>string</td>
+<td>maxLength: <code>510</code>; pattern:
+<code>^([0-9A-F]{2})+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Ipv4RemoteId</td>
+<td>string</td>
+<td>maxLength: <code>510</code>; pattern:
+<code>^([0-9A-F]{2})+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Ipv6InterfaceId</td>
+<td>string</td>
+<td>maxLength: <code>131070</code>; pattern:
+<code>^([0-9A-F]{2})+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Ipv6RemoteId</td>
+<td>string</td>
+<td>maxLength: <code>131070</code>; pattern:
+<code>^([0-9A-F]{2})+$</code>; minLength: <code>10</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>MacAddress</td>
+<td>string</td>
+<td>minLength: <code>17</code>; maxLength: <code>17</code>; pattern:
+<code>^([0-9A-F]{2}:){5}[0-9A-F]{2}$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>MlDsa65PublicValue</td>
+<td>string</td>
+<td>pattern: <code>^[A-Za-z0-9_-]{2602}[AEIMQUYcgkosw048]$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>MlDsaAlgorithm</td>
+<td>string</td>
+<td>enum: <code>ML-DSA-65</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><a id="t-notfoundreason"></a>NotFoundReason</td>
+<td>string</td>
+<td>enum: <code>ONAPI_RESOURCE_NOT_FOUND,PATH_NOT_FOUND</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>string</td>
+<td>enum:
+<code>ACTIVATE,CHANGE,DEACTIVATE,RELEASE,SUSPEND,RESUME</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>OperationalState</td>
+<td>string</td>
+<td>enum: <code>ACTIVATED,SUSPENDED,ENDED</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>OrderId</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code>; not:
+<code>{&quot;enum&quot;:[&quot;.&quot;,&quot;..&quot;]}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>OrderState</td>
+<td>string</td>
+<td>enum:
+<code>RECEIVED,IN_PROGRESS,DONE_SUCCESS,DONE_FAILED,CANCELLED</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Outlet</td>
+<td>string</td>
+<td>maxLength: <code>255</code>; pattern:
+<code>^(?=$|[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Party</td>
+<td>string</td>
+<td>enum: <code>SP,CO</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Population</td>
+<td>string</td>
+<td>maxLength: <code>255</code>; pattern:
+<code>^(?=$|[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>PortalAlgorithm</td>
+<td>string</td>
+<td>enum: <code>RS256</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PortalAudience</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PortalExponent</td>
+<td>string</td>
+<td>enum: <code>AQAB</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PortalIssuer</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PortalKeyId</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PortalKeyType</td>
+<td>string</td>
+<td>enum: <code>RSA</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PortalKeyUse</td>
+<td>string</td>
+<td>enum: <code>sig</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PortalModulus</td>
+<td>string</td>
+<td>minLength: <code>342</code>; pattern: <code>^[A-Za-z0-9_-]+$</code>;
+x-onapi-check: <code>modulus</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PortalSigningAlgorithm</td>
+<td>string</td>
+<td>enum: <code>ML-DSA-65,RS256</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PortalTime</td>
+<td>integer</td>
+<td>format: <code>int64</code>; minimum: <code>0</code>; maximum:
+<code>253402300799</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PostalCode</td>
+<td>string</td>
+<td>pattern: <code>^[1-9][0-9]{4}$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>PremisesType</td>
+<td>string</td>
+<td>enum:
+<code>COMMERCIAL,MDU_APARTMENT,MDU_COMMON,MDU_TECHNICAL,PUBLIC,RESIDENTIAL_HOUSE,UNKNOWN</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ProblemType</td>
+<td>string</td>
+<td>enum: <code>NO_LINK,NO_ACCESS,QUALITY,OTHER</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ProductDescription</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>255</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ProductId</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code>; not:
+<code>{&quot;enum&quot;:[&quot;.&quot;,&quot;..&quot;]}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ProductName</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>255</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>string</td>
+<td>enum:
+<code>VALIDATION_ERROR,ACCESS_NOT_FOUND,SUBSCRIPTION_NOT_FOUND,SUBSCRIPTION_ENDED,SERVICE_NOT_FOUND,ONAPI_RESOURCE_NOT_FOUND,PATH_NOT_FOUND,SERVICE_NOT_AVAILABLE,SERVICE_TYPE_ALREADY_ACTIVE,TAKEOVER_RELEASE_FAILED,TAKEOVER_OBJECTED,TAKEOVER,TAKEOVER_WITHDRAWN,TAKEOVER_NOT_DELIVERABLE,ALREADY_IN_EFFECT,ACCESS_REMOVED,DELIVERY_FAILED,TOO_EARLY,TAKEOVER_DATE,TAKEOVER_REQUIRED,TAKEOVER_BLOCKED,POSITION_EXPIRED,ORDER_PENDING,ORDER_NOT_MODIFIABLE,TICKET_CLOSED,TICKET_STATUS,REQUEST_IN_PROGRESS,IDEMPOTENCY_KEY_REUSED,MANUAL_REVIEW,AMBIGUOUS_MATCH</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ResourcePath</td>
+<td>string</td>
+<td>maxLength: <code>255</code>; pattern:
+<code>^/(?!/)(?:[A-Za-z0-9._~!$&amp;&#39;()*+,;=:@/-]|%[0-9A-Fa-f]{2})*$</code>;
+x-onapi-check: <code>local-path</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>RetailAmount</td>
+<td>string</td>
+<td>pattern: <code>^(0|[1-9][0-9]{0,8})[.][0-9]{2}$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>RevisionTag</td>
+<td>string</td>
+<td>pattern: <code>^[A-Za-z0-9_-]{1,64}$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ServiceAvailabilityState</td>
+<td>string</td>
+<td>enum: <code>AVAILABLE,PLANNED,UNAVAILABLE</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ServiceId</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>255</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ServiceName</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>255</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ServiceSpeed</td>
+<td>integer</td>
+<td>minimum: <code>1</code>; maximum: <code>2147483647</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>ServiceType</td>
+<td>string</td>
+<td>enum: <code>BROADBAND,IPTV,TELEPHONY</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>SignedHandover</td>
+<td>string</td>
+<td>pattern:
+<code>^[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+[.][A-Za-z0-9_-]+$</code>;
+x-onapi-check: <code>compact-jws</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>SpReference</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>SpSubscriptionId</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>SpTicketId</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>SpecificationVersion</td>
+<td>string</td>
+<td>minLength: <code>5</code>; maxLength: <code>128</code>; pattern:
+<code>^3[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)(-(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)([.](0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?([+][0-9A-Za-z-]+([.][0-9A-Za-z-]+)*)?$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>StreamLimit</td>
+<td>integer</td>
+<td>format: <code>int32</code>; minimum: <code>1</code>; maximum:
+<code>2147483647</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>StreamPosition</td>
+<td>string</td>
+<td>pattern: <code>^[-0-9a-zA-Z._~]{1,255}$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>StreamUpToDate</td>
+<td>boolean</td>
+<td></td>
+<td>No</td>
+</tr>
+<tr>
+<td>StreamWait</td>
+<td>integer</td>
+<td>format: <code>int32</code>; minimum: <code>0</code>; maximum:
+<code>50</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>StreetLittera</td>
+<td>string</td>
+<td>maxLength: <code>255</code>; pattern:
+<code>^(?=$|[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>StreetName</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>255</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code>; allOf:
+<code>[{&quot;pattern&quot;:&quot;\\p{L}&quot;}]</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>StreetNumber</td>
+<td>string</td>
+<td>maxLength: <code>9</code>; pattern:
+<code>^([0-9]+|[0-9]{1,4}-[0-9]{1,4})?$</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>SubscriptionId</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code>; not:
+<code>{&quot;enum&quot;:[&quot;.&quot;,&quot;..&quot;]}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>TermMonths</td>
+<td>integer</td>
+<td>minimum: <code>0</code>; maximum: <code>1200</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><a id="t-text"></a>Text</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>255</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>TicketHeading</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>255</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x1f\x7f-\x9f]*$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>TicketId</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>36</code>; pattern:
+<code>^(?=[.-]*[A-Za-z0-9])[-0-9a-zA-Z.]+$</code>; not:
+<code>{&quot;enum&quot;:[&quot;.&quot;,&quot;..&quot;]}</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>TicketStatus</td>
+<td>string</td>
+<td>enum: <code>OPEN,IN_PROGRESS,CLOSED</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>TicketText</td>
+<td>string</td>
+<td>minLength: <code>1</code>; maxLength: <code>16384</code>; pattern:
+<code>^(?=[\s\S]*\P{White_Space})[^\x00-\x08\x0b-\x1f\x7f-\x9f]*$</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>string</td>
+<td>minLength: <code>20</code>; maxLength: <code>30</code>; pattern:
+<code>^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-5][0-9]([.][0-9]{1,4})?([Zz]|[+-][0-9]{2}:[0-9]{2})$</code>;
+format: <code>date-time</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Url</td>
+<td>string</td>
+<td>maxLength: <code>2048</code>; pattern:
+<code>^https:\/\/[^\s@/?#\\]+(\/[^\s?#\\]*)?$</code>; format:
+<code>uri</code>; x-onapi-check: <code>checkout-url</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>WholesaleAmount</td>
+<td>string</td>
+<td>pattern: <code>^(0|[1-9][0-9]{0,8})[.][0-9]{2}$</code></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+</details>
+
+<h3 id="identifiers">Identifiers</h3>
+<p>All identifier types share this encoding unless stated otherwise:</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: ASCII letters, digits, periods and hyphens, including at
+least one letter or digit. Must not contain a personal identity
+number.</li>
+<li>Length: 1..36</li>
+<li>Empty value: none</li>
+<li>Unique for the object type in the system that issues it</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>12345</li>
+<li>ADA134312</li>
+<li>79bd7c5132cd40ea8470f91e18484962</li>
+<li>58128a38-8df0-11e9-b683-526af7764f64</li>
+</ul>
+<h4 id="permanent-co-identifiers">Permanent CO identifiers</h4>
+<p>The CO assigns <code>accessId</code>, <code>ticketId</code>,
+<code>orderId</code>, <code>productId</code> and
+<code>subscriptionId</code>. Each must be unique <strong>per CO and
+resource type, across all SPs and issuing systems</strong>. The CO
+chooses the format within the <a href="#identifiers">identifier
+encoding</a>; UUIDs are optional. These five IDs occupy a single URL
+path segment, so the complete values <code>.</code> and <code>..</code>
+are invalid. A dot within an ID, as in <code>A.1</code>, is valid.</p>
+<p>The SP keeps the IDs of each CO apart. A reference that the SP sets
+does not replace the CO ID.</p>
+<p>An ID must never change or be reassigned, even after completion,
+removal or tombstone expiry. Migrations, database restores and counter
+resets must preserve this guarantee. For example, a CO restarting an
+internal counter at <code>1</code> can issue <code>v2-1</code> under a
+previously unused prefix while keeping existing IDs unchanged.</p>
+<h4 id="accessid">AccessId</h4>
+<p>Identifies a single access. The CO issues it. Used as key when
+fetching a single access or when ordering services. References: <a href="#permanent-co-identifiers">permanent CO identifiers</a>, <a href="../spec/accesses.html#accessid">accesses/accessId</a></p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="subscriptionid">SubscriptionId</h4>
+<p>The CO&#39;s ID for a single subscription. References: <a href="#permanent-co-identifiers">permanent CO identifiers</a>, <a href="../spec/subscriptions.html#subscriptionid">subscriptions/subscriptionId</a></p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="orderid">OrderId</h4>
+<p>The CO&#39;s ID for a single order. References: <a href="#permanent-co-identifiers">permanent CO identifiers</a>, <a href="../spec/orders.html#orderid">orders/orderId</a></p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="productid">ProductId</h4>
+<p>The <a href="#permanent-co-identifiers">permanent CO identifier</a>
+of one immutable <a href="../spec/products.html">retail product</a>.
+Several products may refer to the same <a href="#serviceid">ServiceId</a>.</p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="serviceid">ServiceId</h4>
+<p>The CO&#39;s permanent, opaque key for an offering in the <a href="../spec/services.html#service-identity">catalogue</a> it publishes
+for a given SP. The CO never reassigns a retired ID in that
+catalogue.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text, not the default <a href="#identifiers">identifier
+encoding</a></li>
+<li>Length: 1..255</li>
+<li>Empty value: none</li>
+</ul>
+<p>Compare the decoded strings exactly, code point for code point. Do
+not trim whitespace, change case, normalize Unicode or interpret any
+part of the ID.</p>
+<h4 id="spreference">SpReference</h4>
+<p>Reference that uniquely identifies the end customer or service in the
+SP&#39;s system.</p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="spsubscriptionid">SpSubscriptionId</h4>
+<p>The SP&#39;s ID for a single subscription.</p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="spticketid">SpTicketId</h4>
+<p>The SP&#39;s reference for a ticket.</p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="ticketid">TicketId</h4>
+<p>The <a href="#permanent-co-identifiers">permanent CO identifier</a>
+for a ticket. Permanent within the CO and never reassigned.</p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="entitytag">EntityTag</h4>
+<p>A <a href="#revisiontag">RevisionTag</a> in double quotes. The CO
+sends this <a href="caching.html#implementing-validators">strong
+validator</a> in <code>ETag</code>. The SP copies it unchanged into <a href="mutations.html#preventing-lost-updates">PATCH or PUT
+<code>If-Match</code></a>.</p>
+<ul>
+<li>Length: 3..66 characters including both quotes.</li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="cachecontrol">CacheControl</h4>
+<p>HTTP Cache-Control field value, not JSON. Use the <a href="caching.html#cache-policy">required directives</a> and <a href="https://www.rfc-editor.org/rfc/rfc9111#section-5.2">RFC 9111
+section 5.2</a> list syntax. Directive names are case-insensitive. No
+ON-API length limit. No empty value.</p>
+<h4 id="ifnonematch">IfNoneMatch</h4>
+<p>HTTP field value, not JSON. Either <code>*</code> alone or a
+comma-separated list of zero or more HTTP entity tags, with optional
+whitespace. Each tag is a double-quoted opaque byte string, optionally
+prefixed by <code>W/</code>. Senders omit empty list elements;
+recipients ignore them as specified in <a href="https://www.rfc-editor.org/rfc/rfc9110#section-5.6.1">RFC 9110
+§5.6.1</a>. See <a href="caching.html#checking-for-changes">checking for
+changes</a>.</p>
+<ul>
+<li>Length: zero or more characters. No ON-API maximum.</li>
+<li>Empty value: a zero-length field value (an empty list). It matches
+nothing.</li>
+</ul>
+<p>Omitting the header applies no such condition. Sending
+<code>If-None-Match: &quot;&quot;</code> supplies one tag whose opaque value is
+empty, not an empty list. Neither matches an ON-API <a href="#entitytag">EntityTag</a>.</p>
+<h4 id="idempotencykey">IdempotencyKey</h4>
+<p>The key that makes a request idempotent. The SP chooses it and sends
+it in the HTTP header <code>Idempotency-Key</code>. See the IETF draft
+<a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/">The
+Idempotency-Key HTTP Header Field</a>. Use the <a href="mutations.html#post-retries">same retry rules</a> for each POST
+that creates or appends.</p>
+<ul>
+<li>Representation: the value of the HTTP header
+<code>Idempotency-Key</code>, which the draft defines as a Structured
+Field String (<a href="https://www.rfc-editor.org/rfc/rfc9651#section-3.3.3">RFC 9651
+section 3.3.3</a>):
+<ul>
+<li>enclosed in double quotes (<code>&quot;</code>);</li>
+<li>only printable ASCII characters (<code>%x20-7E</code>);</li>
+<li>a <code>&quot;</code> or <code>\</code> inside the value is escaped with
+a backslash (<code>\&quot;</code> and <code>\\</code>). No other escapes are
+allowed.</li>
+</ul></li>
+<li>Content, as defined by the draft:
+<ul>
+<li>the key is opaque, and keys match only on their exact value;</li>
+<li>the key MUST be unique, and MUST NOT be reused for a request with a
+different payload;</li>
+<li>a UUID (<a href="https://www.rfc-editor.org/rfc/rfc9562">RFC
+9562</a>) or a similar random identifier is RECOMMENDED.</li>
+</ul></li>
+<li>Length: 1..1024 decoded characters, excluding the enclosing quotes
+and escape backslashes. At least one character must not be a space.
+Preserve all spaces when comparing keys.</li>
+<li>Empty value: none</li>
+</ul>
+<p>The CO ignores the key on DHCP lookup, PUT, PATCH and DELETE. For
+these operations see <a href="mutations.html#retrying-an-edit">retrying
+an edit</a>.</p>
+<p>Examples</p>
+<ul>
+<li>Idempotency-Key: &quot;3152aa9e-2535-46aa-adc9-a42a22219537&quot;</li>
+</ul>
+<h3 id="address">Address</h3>
+<h4 id="streetname">StreetName</h4>
+<p>Street name of the address.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text containing at least one Unicode letter</li>
+<li>Length: 1..255</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>Kungsgatan</li>
+</ul>
+<h4 id="streetnumber">StreetNumber</h4>
+<p>Street number of the address, or a meter&#39;s address. In &quot;Kungsgatan
+10G&quot; the street number is &quot;10&quot;. In &quot;Lantvägen 550-70&quot; it is &quot;550-70&quot;.
+See <a href="https://www.lantmateriet.se/contentassets/45acf232634c44c1a47c5ebcb7598e07/handbok_adress.pdf">Lantmäteriet&#39;s
+guide (Swedish)</a>.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: <code>^([0-9]+|[0-9]{1,4}-[0-9]{1,4})?$</code></li>
+<li>Length: 0..9</li>
+<li>Empty value: <code>&quot;&quot;</code></li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>10</li>
+<li>550-70</li>
+</ul>
+<h4 id="streetlittera">StreetLittera</h4>
+<p>Street littera or entrance. In &quot;Kungsgatan 10G&quot; the street littera is
+&quot;G&quot;. In &quot;Lantvägen 550-70&quot; it is empty.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text</li>
+<li>Length: 0..255</li>
+<li>Empty value: <code>&quot;&quot;</code></li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>G</li>
+</ul>
+<h4 id="postalcode">PostalCode</h4>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: <code>^[1-9][0-9]{4}$</code></li>
+<li>Length: 5</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>11122</li>
+</ul>
+<h4 id="city">City</h4>
+<p>Postal city.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text containing at least one Unicode letter</li>
+<li>Length: 1..255</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>Stockholm</li>
+</ul>
+<h4 id="apartmentnumber">ApartmentNumber</h4>
+<p>The official apartment number, used to distinguish between apartments
+sharing a single address. A string preserves leading zeros.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: <code>^[0-9]{4}$</code></li>
+<li>Length: 4</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>1001</li>
+<li>0102</li>
+</ul>
+<p>References</p>
+<ul>
+<li><a href="https://www.lantmateriet.se/en/real-property/Fastighetsinformation/Lagenhetsregistret/apartment-register-content/">Lantmäteriet
+Apartment number</a></li>
+</ul>
+<h4 id="apartmentdistinguisher">ApartmentDistinguisher</h4>
+<p>Alternative to <a href="#apartmentnumber">ApartmentNumber</a> used to
+distinguish between apartments sharing a single address.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text</li>
+<li>Length: 0..255</li>
+<li>Empty value: <code>&quot;&quot;</code></li>
+</ul>
+<h4 id="outlet">Outlet</h4>
+<p>Identifies the port in the apartment or house. The port typically has
+a label with this value.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text</li>
+<li>Length: 0..255</li>
+<li>Empty value: <code>&quot;&quot;</code></li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>A-11-14</li>
+</ul>
+<h4 id="population">Population</h4>
+<p>A subset of all accesses, used for grouping accesses for commercial
+or technical purposes.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text</li>
+<li>Length: 0..255</li>
+<li>Empty value: <code>&quot;&quot;</code></li>
+</ul>
+<h3 id="access-classification">Access classification</h3>
+<h4 id="premisestype">PremisesType</h4>
+<p>The type of building or premises of the access.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: one of the values below</li>
+<li>Empty value: none</li>
+</ul>
+<p><strong>Values</strong></p>
+<ul>
+<li>COMMERCIAL: Offices, stores, municipality buildings</li>
+<li>MDU_APARTMENT: Apartment in an apartment building (multi dwelling
+unit)</li>
+<li>MDU_COMMON: Common area in an apartment building (multi dwelling
+unit)</li>
+<li>MDU_TECHNICAL: Machine room or space intended for technical
+equipment</li>
+<li>PUBLIC: Location where the public has access</li>
+<li>RESIDENTIAL_HOUSE: Single family house (single dwelling unit)</li>
+<li>UNKNOWN: Unknown, preferably not used</li>
+</ul>
+<h3 id="services">Services</h3>
+<h4 id="servicename">ServiceName</h4>
+<p>The CO&#39;s wholesale display name. It can change and need not be
+unique. Use <a href="#serviceid">ServiceId</a> to refer to the
+offering.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text</li>
+<li>Length: 1..255</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>Acme 100/10</li>
+<li>Fibre 1000/1000</li>
+</ul>
+<h4 id="productname">ProductName</h4>
+<p>Retail display name. JSON string, Text, 1..255 characters. No empty
+value.</p>
+<h4 id="productdescription">ProductDescription</h4>
+<p>Optional retail description. JSON string, Text, 1..255 characters. No
+empty value.</p>
+<h4 id="retailamount">RetailAmount</h4>
+<p>End-customer amount in SEK <strong>including VAT</strong>. Same
+decimal string encoding, length and zero rules as <a href="#wholesaleamount">WholesaleAmount</a>. No empty value.</p>
+<h4 id="retailprice">RetailPrice</h4>
+<p>JSON object with the SP’s <a href="../spec/products.html#retail-terms">retail terms</a>. No empty
+value.</p>
+<!-- onapi:members RetailPrice -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>activationFee</code></td>
+<td><a href="#retailamount">RetailAmount</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>monthlyFee</code></td>
+<td><a href="#retailamount">RetailAmount</a></td>
+<td>Always set</td>
+<td>Ordinary monthly rate after any introductory periods.</td>
+</tr>
+<tr>
+<td><code>commitmentMonths</code></td>
+<td><a href="#termmonths">TermMonths</a></td>
+<td>Always set</td>
+<td>Months from service start. Zero means no commitment.</td>
+</tr>
+<tr>
+<td><code>priceGuaranteeMonths</code></td>
+<td><a href="#termmonths">TermMonths</a></td>
+<td>Always set</td>
+<td>Calendar months from service start. Zero means no protection.</td>
+</tr>
+<tr>
+<td><code>introductoryFees</code></td>
+<td><a href="#retailintroductoryfee">RetailIntroductoryFee</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>1..n items. Consecutive fixed monthly fees starting at service
+start. Omit for no introductory period.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="wholesaleamount">WholesaleAmount</h4>
+<p>Wholesale amount in SEK excluding VAT. JSON string of decimal digits,
+a point and exactly two fractional digits. No sign or leading zeros
+except the single zero before the point. 4..12 characters, from
+<code>0.00</code> through <code>999999999.99</code> per amount. No empty
+value; <code>&quot;0.00&quot;</code> means free.</p>
+<h4 id="termmonths">TermMonths</h4>
+<p><a href="#json-integer">JSON integer</a>, 0..1200 calendar months per
+term or guarantee. Zero means no term. No empty value.</p>
+<h4 id="introductorymonths">IntroductoryMonths</h4>
+<p>Positive <a href="#json-integer">JSON integer</a>, 1..1200 months per
+period. No empty value.</p>
+<h4 id="pricechange">PriceChange</h4>
+<p>JSON object with an inclusive <code>effectiveFrom</code> timestamp
+and a new ordinary monthly amount. No empty value.</p>
+<!-- onapi:members PriceChange -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>effectiveFrom</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>Inclusive. Effective ordinary rates in strictly increasing order,
+including announced future rates.</td>
+</tr>
+<tr>
+<td><code>monthlyFee</code></td>
+<td><a href="#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Replaces the ordinary monthly fee for new orders and existing
+subscriptions, subject to agreed protection.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="catalogueterms">CatalogueTerms</h4>
+<p>JSON object with the service&#39;s activation fee, guarantee and optional
+introductory schedule. No empty value. Ordinary rates are in the
+service&#39;s nonempty array of <a href="#pricechange">PriceChange</a>.</p>
+<!-- onapi:members CatalogueTerms -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>activationFee</code></td>
+<td><a href="#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>One-time fee for ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>priceGuaranteeMonths</code></td>
+<td><a href="#termmonths">TermMonths</a></td>
+<td>Always set</td>
+<td>Calendar months from service start. Zero means no protection.</td>
+</tr>
+<tr>
+<td><code>introductoryFees</code></td>
+<td><a href="#introductoryfee">IntroductoryFee</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>1..n items. Consecutive fixed monthly fees starting at service
+start. Omit for no introductory period.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="provisioningsnapshot">ProvisioningSnapshot</h4>
+<p><a href="../spec/accesses.html#orders-and-subscriptions-on-one-access">Current
+work on one access</a>. Both arrays are required. Each may be empty.
+Every value belongs to the requested access. Each order ID and each
+subscription ID occurs at most once in its array. The <a href="../spec/orders.html#pending-orders">pending order slots</a> apply
+to the snapshot. A running SUSPEND or RESUME can remain after the target
+leaves the live array.</p>
+<!-- onapi:members ProvisioningSnapshot -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orders</code></td>
+<td><a href="#pendingorderrevision">PendingOrderRevision</a>[]</td>
+<td>Always set</td>
+<td>0..n items. This SP&#39;s RECEIVED and IN_PROGRESS orders on the
+access.</td>
+</tr>
+<tr>
+<td><code>subscriptions</code></td>
+<td><a href="#livesubscriptionrevision">LiveSubscriptionRevision</a>[]</td>
+<td>Always set</td>
+<td>0..n items. This SP&#39;s ACTIVATED and SUSPENDED subscriptions at the
+same commit boundary.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="pendingorderrevision">PendingOrderRevision</h4>
+<p>One order with its <a href="caching.html#reading-from-streams">revision tag</a>. The order
+must be RECEIVED or IN_PROGRESS.</p>
+<!-- onapi:members PendingOrderRevision -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>etag</code></td>
+<td><a href="#revisiontag">RevisionTag</a></td>
+<td>Always set</td>
+<td>Strong revision tag without HTTP quotes.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><a href="#order">Order</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="livesubscriptionrevision">LiveSubscriptionRevision</h4>
+<p>One subscription with its <a href="caching.html#reading-from-streams">revision tag</a>. Only live
+subscriptions qualify.</p>
+<!-- onapi:members LiveSubscriptionRevision -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>etag</code></td>
+<td><a href="#revisiontag">RevisionTag</a></td>
+<td>Always set</td>
+<td>Strong revision tag without HTTP quotes.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><a href="#livesubscription">LiveSubscription</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="livesubscription">LiveSubscription</h4>
+<p>A complete <a href="#subscription">Subscription</a> in ACTIVATED or
+SUSPENDED state. All subscription rules apply; <code>endedAt</code> is
+forbidden. No empty value.</p>
+<!-- onapi:members LiveSubscription -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>activationFee</code></td>
+<td><a href="#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Immutable fee at activatedAt, charged once per subscriptionId. Never
+replaced by CHANGE.</td>
+</tr>
+<tr>
+<td><code>periods</code></td>
+<td><a href="#deliveryperiod">DeliveryPeriod</a>[]</td>
+<td>Always set</td>
+<td>1..n items. Delivery order, oldest first. Each start ends the
+preceding period. Keep each invoice month for 60 days after
+month-end.</td>
+</tr>
+<tr>
+<td><code>subscriptionId</code></td>
+<td><a href="#subscriptionid">SubscriptionId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><a href="#operationalstate">OperationalState</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>activatedAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>spReference</code></td>
+<td><a href="#spreference">SpReference</a></td>
+<td>Always set</td>
+<td>SP customer or service reference. On orders, ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>spSubscriptionId</code></td>
+<td><a href="#spsubscriptionid">SpSubscriptionId</a></td>
+<td>Always set</td>
+<td>SP subscription identifier. On orders, ACTIVATE only.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="priceguarantee">PriceGuarantee</h4>
+<p>A JSON object with both the exclusive end and the monthly ceiling.
+The end must be after the delivery period starts. An empty object is
+invalid.</p>
+<!-- onapi:members PriceGuarantee -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>until</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>Exclusive end, after the delivery period starts.</td>
+</tr>
+<tr>
+<td><code>monthlyCeiling</code></td>
+<td><a href="#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Maximum monthly fee during the guarantee.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="deliveryperiod">DeliveryPeriod</h4>
+<p>JSON object with a service ID, start instant and the <a href="../spec/subscriptions.html#price">agreed terms and dates</a>. Each
+<code>AgreedFee</code> object gives a monthly amount and exclusive end
+timestamp. Omit an absent schedule. No empty value. Omit
+<code>guarantee</code> if no ceiling applies. Otherwise
+<code>guarantee.until</code> must be after <code>startedAt</code>. The
+first introductory phase ends after the start; each later phase ends
+after the previous one.</p>
+<!-- onapi:members DeliveryPeriod -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>startedAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>Actual ACTIVATE or CHANGE starting this period. Terms run even while
+suspended.</td>
+</tr>
+<tr>
+<td><code>guarantee</code></td>
+<td><a href="#priceguarantee">PriceGuarantee</a></td>
+<td>Omitted when not applicable</td>
+<td>Omit when no price guarantee applies.</td>
+</tr>
+<tr>
+<td><code>introductoryFees</code></td>
+<td><a href="#agreedfee">AgreedFee</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>1..n items. Consecutive phases starting at startedAt, with strictly
+increasing end times.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="servicespeed">ServiceSpeed</h4>
+<p>Advertised speed in kilobits per second (kbit/s). One kbit/s is 1,000
+bits per second.</p>
+<ul>
+<li>Representation: <a href="#json-integer">JSON integer</a></li>
+<li>Range: 1..2147483647</li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="servicetype">ServiceType</h4>
+<p>The single kind of service delivered by a catalogue offering.
+Together with the access ID, it determines <a href="../spec/services.html#what-conflicts">which services conflict</a>
+across all SPs.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: exactly one of <code>BROADBAND</code>, <code>IPTV</code>,
+<code>TELEPHONY</code> (case-sensitive)</li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="serviceavailabilitystate">ServiceAvailabilityState</h4>
+<p>The CO&#39;s delivery commitment or plan for one service on one
+access.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: exactly one of <code>AVAILABLE</code>,
+<code>PLANNED</code>, <code>UNAVAILABLE</code></li>
+<li>Empty value: none</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AVAILABLE</td>
+<td>The CO commits to delivery capability within the specified interval.
+Without bounds, delivery is possible now.</td>
+</tr>
+<tr>
+<td>PLANNED</td>
+<td>The CO cannot deliver now, but plans delivery. The date may be
+unknown.</td>
+</tr>
+<tr>
+<td>UNAVAILABLE</td>
+<td>The CO cannot deliver now and has no delivery plan. This does not
+mean permanently unavailable.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="serviceavailability">ServiceAvailability</h4>
+<p>Delivery outlook for one listed service on one access. See <a href="../spec/accesses.html#servicesavailability">service
+availability</a> for how the CO publishes changes.</p>
+<ul>
+<li>Representation: JSON object</li>
+<li>Encoding: the fields and constraints below</li>
+<li>Length: one to three defined members</li>
+<li>Empty value: none. An omitted <code>services[].availability</code>
+means <code>AVAILABLE</code> without time bounds.</li>
+</ul>
+<!-- onapi:members ServiceAvailability -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td><a href="#serviceavailabilitystate">ServiceAvailabilityState</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>availableFrom</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>AVAILABLE only. Binding start, inclusive. Omit for no lower
+bound.</td>
+</tr>
+<tr>
+<td><code>expectedAvailableAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>PLANNED only. Estimate, not a commitment. Omit if the date is
+unknown.</td>
+</tr>
+<tr>
+<td><code>withdrawalAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>AVAILABLE or PLANNED only. Binding end, exclusive. Omit for no upper
+bound.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<p><strong>Constraints</strong></p>
+<ul>
+<li>Apply the common <a href="#empty-values-and-coalescing">field
+presence rules</a> before checking the combinations.</li>
+<li>When present, <code>availableFrom</code> or
+<code>expectedAvailableAt</code> must strictly precede any
+<code>withdrawalAt</code>. Compare instants.</li>
+<li>Delivery is possible only for AVAILABLE, at or after any start and
+strictly before any end. An estimate never enables delivery. The clock
+does not rewrite the published object.</li>
+<li>A missing or null <code>state</code> inside a supplied object makes
+the representation invalid. So does a wrong encoding, forbidden field
+combination or invalid timestamp ordering.</li>
+</ul>
+<p>Examples</p>
+<!-- onapi:ServiceAvailability availability0 -->
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;AVAILABLE&quot;</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;availableFrom&quot;</span><span class="fu">:</span> <span class="st">&quot;2027-03-01T00:00:00+01:00&quot;</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;withdrawalAt&quot;</span><span class="fu">:</span> <span class="st">&quot;2028-01-01T00:00:00+01:00&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<!-- onapi:ServiceAvailability availability1 -->
+
+<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;PLANNED&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<!-- onapi:ServiceAvailability availability2 -->
+
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;PLANNED&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;expectedAvailableAt&quot;</span><span class="fu">:</span> <span class="st">&quot;2027-03-01T00:00:00+01:00&quot;</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;withdrawalAt&quot;</span><span class="fu">:</span> <span class="st">&quot;2028-01-01T00:00:00+01:00&quot;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<!-- onapi:ServiceAvailability availability3 -->
+
+<div class="sourceCode" id="cb4"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;AVAILABLE&quot;</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;withdrawalAt&quot;</span><span class="fu">:</span> <span class="st">&quot;2028-01-01T00:00:00+01:00&quot;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<!-- onapi:ServiceAvailability availability4 -->
+
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;UNAVAILABLE&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<!-- /onapi -->
+
+<h3 id="orders">Orders</h3>
+<h4 id="operation">Operation</h4>
+<p>The type of operation that an order is to perform.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: one of the values below</li>
+<li>Empty value: none</li>
+</ul>
+<p><strong>Values</strong></p>
+<ul>
+<li>ACTIVATE: Activate a service. Creates a new subscription.</li>
+<li>RELEASE: CO-created losing side of a live switch. Never sent on
+POST.</li>
+<li>DEACTIVATE: End delivery. The subscription becomes ENDED.</li>
+<li>SUSPEND: Temporarily suspend the service. Changes the subscription
+state to SUSPENDED.</li>
+<li>RESUME: Resume a temporarily suspended service. Only for
+subscriptions in state SUSPENDED.</li>
+<li>CHANGE: Change the service of a subscription to another service of
+the same type. Allowed on ACTIVATED and SUSPENDED subscriptions; a
+suspended subscription stays suspended. Keeps the
+<code>subscriptionId</code>.</li>
+</ul>
+<p>The SP updates its references with <a href="../spec/subscriptions.html#patch">subscriptions/PATCH</a>.</p>
+<p><a href="../spec/orders.html#operation">orders/operation</a> lists
+the fields that a request requires for each operation.</p>
+<h4 id="orderstate">OrderState</h4>
+<p>The state of an order.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: one of the values below</li>
+<li>Empty value: none</li>
+</ul>
+<p><strong>Values</strong></p>
+<ul>
+<li>RECEIVED
+<ul>
+<li>The order is accepted but not started</li>
+<li>The SP can edit or cancel it with PATCH; see <a href="../spec/orders.html#changing-an-order">Changing an order</a></li>
+</ul></li>
+<li>IN_PROGRESS
+<ul>
+<li>The CO carries out the order</li>
+<li>It can no longer be changed or cancelled</li>
+</ul></li>
+<li>DONE_SUCCESS
+<ul>
+<li>The CO carried out the order. For ACTIVATE, the subscription now
+exists and the order has its <code>subscriptionId</code></li>
+</ul></li>
+<li>DONE_FAILED
+<ul>
+<li>The CO started the order but could not complete it</li>
+<li>Accompanied by a <a href="#reason">Reason</a> and, for
+human-readable details, a <a href="#cause">Cause</a></li>
+</ul></li>
+<li>CANCELLED
+<ul>
+<li>The SP cancelled the RECEIVED order with PATCH, or the CO cancelled
+it with a <a href="#reason">Reason</a></li>
+<li>The CO keeps the order and the SP can still read it</li>
+</ul></li>
+</ul>
+<p>DONE_SUCCESS, DONE_FAILED and CANCELLED are final states. <a href="../spec/orders.html#states">orders/States</a> describes the
+transitions.</p>
+<h4 id="activationpolicy">ActivationPolicy</h4>
+<p>The authority given by the SP when placing ACTIVATE. Required on
+POST.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: one of the values below</li>
+<li>Empty value: none</li>
+</ul>
+<p><strong>Values</strong></p>
+<ul>
+<li>FREE_ONLY: Do not displace another SP&#39;s pending activation or live
+service.</li>
+<li>ALLOW_TAKEOVER: Permit replacement of an eligible booking or a
+coordinated switch of live service.</li>
+</ul>
+<h4 id="resourcepath">ResourcePath</h4>
+<p>The path of a resource in ON-API, without scheme and host.</p>
+<ul>
+<li>Representation: HTTP <code>Location</code> or
+<code>Content-Location</code> header value, not JSON</li>
+<li>Encoding: an absolute path as defined by <a href="https://www.rfc-editor.org/rfc/rfc3986">RFC 3986</a> section 3.3,
+starting with a single <code>/</code>. No authority, query, fragment or
+dot segments (including percent-encoded dots). Every percent escape must
+have two hexadecimal digits.</li>
+<li>Length: 1..255</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>/onapi/3/orders/f3f26446f6e8407aae876ea8e52d7417</li>
+</ul>
+<h3 id="subscriptions">Subscriptions</h3>
+<h4 id="operationalstate">OperationalState</h4>
+<p>The operational state of a subscription.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: one of the values below</li>
+<li>Empty value: none</li>
+</ul>
+<p><strong>Values</strong></p>
+<ul>
+<li>ACTIVATED
+<ul>
+<li>Subscription is activated and service delivery is enabled</li>
+</ul></li>
+<li>SUSPENDED
+<ul>
+<li>Subscription is suspended and service delivery is blocked</li>
+</ul></li>
+<li>ENDED
+<ul>
+<li>Delivery stopped. Read-only until purge; no longer occupies a
+slot.</li>
+</ul></li>
+</ul>
+<h4 id="macaddress">MacAddress</h4>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: six pairs of uppercase hexadecimal digits separated by
+colons, <code>^([0-9A-F]{2}:){5}[0-9A-F]{2}$</code>.</li>
+<li>Length: 17</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>01:02:03:04:05:06</li>
+<li>AA:BB:CC:DD:EE:FF</li>
+</ul>
+<h3 id="streams">Streams</h3>
+<h4 id="streamposition">StreamPosition</h4>
+<p>An opaque string that identifies a place in a <a href="streams.html">stream</a>. The CO includes it on every line. The SP
+returns it unchanged in <code>after</code>. The SP never parses,
+compares or constructs positions. It uses them only with the same CO, SP
+and stream. For how long the SP may resume, see <a href="streams.html#when-to-rebuild">when to rebuild</a>.</p>
+<ul>
+<li>Representation: JSON string; as the URL query parameter
+<code>after</code>, the same characters</li>
+<li>Encoding: <code>^[-0-9a-zA-Z._~]{1,255}$</code> (unreserved URL
+characters)</li>
+<li>Length: 1..255</li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="streamuptodate">StreamUpToDate</h4>
+<p>A <a href="#json-boolean">JSON boolean</a>, exactly <code>true</code>
+or <code>false</code> (four or five ASCII characters). No empty or null
+value. See <a href="streams.html#uptodate">catch-up signalling</a>.</p>
+<h4 id="revisiontag">RevisionTag</h4>
+<p>An opaque, case-sensitive token for one resource revision. Use 1..64
+ASCII letters, digits, underscores or hyphens. Never empty or null. Do
+not infer revision order from the token.</p>
+<p>In JSON, <code>etag</code> holds the token as a string. For the HTTP
+<a href="#entitytag">EntityTag</a>, put double quotes around the token.
+For example, <code>&quot;etag&quot;:&quot;o1&quot;</code> gives
+<code>If-Match: &quot;o1&quot;</code>.</p>
+<h4 id="streamlimit">StreamLimit</h4>
+<p>The maximum number of items the SP accepts in a <a href="streams.html">stream</a> page. The CO may return fewer. If the SP
+omits it, the CO chooses the page size.</p>
+<ul>
+<li>Representation: URL query parameter <code>limit</code></li>
+<li>Encoding after URL decoding: one or more ASCII decimal digits.
+Leading zeros are allowed.</li>
+<li>Range: 1..2147483647</li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="streamwait">StreamWait</h4>
+<p>How long, in seconds, the CO may hold a request to a <a href="streams.html">stream</a> when there are no new items.</p>
+<ul>
+<li>Representation: URL query parameter <code>wait</code></li>
+<li>Encoding after URL decoding: one or more ASCII decimal digits.
+Leading zeros are allowed.</li>
+<li>Range: 0..50</li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="streamvalue">StreamValue</h4>
+<p>The full resource in a <a href="streams.html#value">stream
+item</a>.</p>
+<ul>
+<li>Representation: JSON object</li>
+<li>Encoding: the <a href="streams.html#logical-keys">full resource</a>,
+matching its individual GET body where supported</li>
+<li>Length: as defined by that resource</li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="streamremoved">StreamRemoved</h4>
+<p>The logical key leaving the SP&#39;s view, carried in a <a href="streams.html#removed">tombstone</a>.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: <a href="#accessid">AccessId</a> on the access stream, <a href="#serviceid">ServiceId</a> on the service stream, <a href="#productid">ProductId</a> on the product stream, <a href="#subscriptionid">SubscriptionId</a> on the subscription
+stream</li>
+<li>Length: 1..255 on the service stream, 1..36 on the other
+streams</li>
+<li>Empty value: none</li>
+</ul>
+<h3 id="dhcp">DHCP</h3>
+<h4 id="dhcpbytes">DhcpBytes</h4>
+<p>The value of one DHCP option or sub-option, byte for byte as the
+relay sends it, in hexadecimal. The value omits the type and length
+octets. For example, the remote-id <code>HOO-L0-AS-A</code> is
+<code>484F4F2D4C302D41532D41</code>.</p>
+<ul>
+<li>Representation: URL query parameter (ASCII string, not JSON)</li>
+<li>Encoding: uppercase hexadecimal digits, two per byte,
+<code>^([0-9A-F]{2})+$</code></li>
+<li>Length: 2..131070 characters (1..65535 bytes). The specific option
+may have tighter bounds.</li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="ipv4circuitid">Ipv4CircuitId</h4>
+<p>DHCPv4 option 82 sub-option 1, circuit-id (<a href="https://www.rfc-editor.org/rfc/rfc3046">RFC 3046</a>), as <a href="#dhcpbytes">DhcpBytes</a>. Length: 2..510 characters (1..255
+bytes).</p>
+<h4 id="ipv4remoteid">Ipv4RemoteId</h4>
+<p>DHCPv4 option 82 sub-option 2, remote-id (<a href="https://www.rfc-editor.org/rfc/rfc3046">RFC 3046</a>), as <a href="#dhcpbytes">DhcpBytes</a>. Length: 2..510 characters (1..255
+bytes).</p>
+<h4 id="ipv6interfaceid">Ipv6InterfaceId</h4>
+<p>DHCPv6 option 18, interface-id, as <a href="#dhcpbytes">DhcpBytes</a>. Length: 2..131070 characters (1..65535
+bytes). The <a href="https://www.rfc-editor.org/rfc/rfc9915">DHCPv6
+option length</a> uses two bytes and counts the entire option value.</p>
+<h4 id="ipv6remoteid">Ipv6RemoteId</h4>
+<p>DHCPv6 option 37, remote-id (<a href="https://www.rfc-editor.org/rfc/rfc4649">RFC 4649</a>), as <a href="#dhcpbytes">DhcpBytes</a>, including the leading 4-byte enterprise
+number and at least one remote-ID byte. Length: 10..131070 uppercase
+hexadecimal characters (5..65535 bytes). No empty value.</p>
+<h3 id="tickets">Tickets</h3>
+<h4 id="ticketheading">TicketHeading</h4>
+<p>A one-line summary of the ticket.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text</li>
+<li>Length: 1..255</li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="tickettext">TicketText</h4>
+<p>A ticket description or comment, written in Markdown.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: <a href="https://spec.commonmark.org/">CommonMark</a>
+without extensions, as UTF-8 text. Line feed and tab are the only
+control characters.</li>
+<li>Length: 1..16384 characters per description or comment</li>
+<li>Empty value: none</li>
+</ul>
+<p>A party may show the text formatted or as written. A party that
+formats the text shows raw HTML as text. It loads images and other
+remote content only when the reader asks for it.</p>
+<p>Examples</p>
+<ul>
+<li>The customer has had no link since last night.</li>
+<li><code>ping</code> to the gateway fails. See the <a href="https://status.sp.example/4711">status page</a>.</li>
+</ul>
+<h4 id="ticketstatus">TicketStatus</h4>
+<p>How far the work on a ticket has come. See <a href="../spec/tickets.html#status">ticket status</a>.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: one of <code>OPEN</code>, <code>IN_PROGRESS</code>,
+<code>CLOSED</code></li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="problemtype">ProblemType</h4>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: one of <code>NO_LINK</code>, <code>NO_ACCESS</code>,
+<code>QUALITY</code>, <code>OTHER</code></li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="party">Party</h4>
+<p>One of the two parties to a ticket: the writer of a history entry, or
+the party responsible for the ticket.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: <code>SP</code> or <code>CO</code></li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="ipaddress">IpAddress</h4>
+<p>Accept valid IPv6 spellings in requests, including uppercase and
+expanded forms. Do not include a zone identifier or prefix length.
+Compare addresses by family and value. Use canonical spelling in
+responses, ticket history and streams.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>IPv4: dotted decimal without leading zeros.</li>
+<li>IPv6: accept <a href="https://www.rfc-editor.org/rfc/rfc4291#section-2.2">RFC 4291
+section 2.2</a>. Emit <a href="https://www.rfc-editor.org/rfc/rfc5952">RFC 5952</a>. Use dotted
+decimal for the last 32 bits of IPv4-mapped addresses (for example
+<code>::ffff:192.0.2.1</code>), hexadecimal otherwise. Use lowercase
+hexadecimal without leading zeros. Compress the longest run of two or
+more zero groups with <code>::</code>, choosing the first run in a
+tie.</li>
+<li>Length: 2..45</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>192.0.2.17</li>
+<li>2001:db8::1</li>
+</ul>
+<h3 id="contact-details">Contact details</h3>
+<h4 id="emailaddress">EmailAddress</h4>
+<p>The mailbox of a person or of a function, such as a support desk.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: ASCII subset of <a href="https://www.rfc-editor.org/rfc/rfc5322#section-3.4.1">RFC
+5322</a>. A dot-atom local part (including plus tags), one
+<code>@</code> and at least two dot-separated domain labels. Each label
+contains 1..63 letters, digits or hyphens and starts and ends with a
+letter or digit. No display names, quoted strings, address literals or
+whitespace.</li>
+<li>Length: 5..254</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li><a href="mailto:support@sp.example">support@sp.example</a></li>
+</ul>
+<h3 id="post-quantum-keys">Post-quantum keys</h3>
+<h4 id="algorithmkeytype">AlgorithmKeyType</h4>
+<p>JSON string <code>AKP</code>, case sensitive. No empty value.</p>
+<h4 id="mldsaalgorithm">MlDsaAlgorithm</h4>
+<p>JSON string <code>ML-DSA-65</code>, case sensitive. No empty
+value.</p>
+<h4 id="mldsa65publicvalue">MlDsa65PublicValue</h4>
+<p>JSON string of exactly 2603 characters: canonical unpadded base64url
+of the 1952-byte ML-DSA-65 public key, not a certificate or DER wrapper.
+No empty value.</p>
+<h3 id="web-portal">Web portal</h3>
+<p>The <a href="../spec_sp/web_portal.html">signed handover</a> uses the
+following named types. None has an empty value.</p>
+<h4 id="portalissuer">PortalIssuer</h4>
+<p>Configured CO/network identifier.</p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="portalaudience">PortalAudience</h4>
+<p>Configured SP identifier.</p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="portalmodulus">PortalModulus</h4>
+<p>RSA modulus of at least 2048 bits. JSON string of at least 342
+characters encoding the minimal unsigned big-endian bytes in unpadded
+base64url. No leading zero byte, protocol maximum or empty value.</p>
+<h4 id="portalexponent">PortalExponent</h4>
+<p>RSA public exponent 65537. The only allowed JSON string is
+<code>AQAB</code> (case-sensitive), the unpadded base64url encoding of
+bytes <code>01 00 01</code>. No empty value. See the <a href="cryptography.html">cryptographic profile</a>.</p>
+<h4 id="portalkeytype">PortalKeyType</h4>
+<p>Single-value JSON string enumeration: <code>RSA</code>
+(case-sensitive). No empty value.</p>
+<h4 id="portalkeyuse">PortalKeyUse</h4>
+<p>Single-value JSON string enumeration: <code>sig</code>
+(case-sensitive). No empty value.</p>
+<h4 id="portalalgorithm">PortalAlgorithm</h4>
+<p>Single-value JSON string enumeration: <code>RS256</code>
+(case-sensitive). No empty value.</p>
+<h4 id="portalsigningalgorithm">PortalSigningAlgorithm</h4>
+<p>Case-sensitive JSON string: <code>ML-DSA-65</code> (preferred) or
+<code>RS256</code> (transition only). No empty value.</p>
+<h4 id="portalkeyid">PortalKeyId</h4>
+<p>Key identifier scoped to the issuer.</p>
+<p>Encoding: <a href="#identifiers">Identifier</a>.</p>
+<h4 id="portaltime">PortalTime</h4>
+<p>JWT NumericDate: <a href="#json-integer">JSON integer</a> seconds
+since the Unix epoch (UTC), 0..253402300799.</p>
+<h4 id="handoverid">HandoverId</h4>
+<p>128 random bits encoded as exactly 32 lowercase hexadecimal digits.
+Unique per issuer.</p>
+<h4 id="signedhandover">SignedHandover</h4>
+<p>Compact JWS string: three nonempty canonical unpadded base64url
+segments separated by periods. Length depends on the signed header,
+payload and signature; no other protocol limit.</p>
+<h3 id="urls">URLs</h3>
+<h4 id="checkouturl">CheckoutUrl</h4>
+<p>JSON string, 29..2048 ASCII characters, no empty value. Use
+<code>https://</code>, a lowercase DNS hostname and the versioned path
+ending in <code>/3/portal/checkout</code>. No credentials, port, query,
+fragment or IP literal. The hostname has 2 or more labels and at most
+253 characters including dots. Each label has 1..63 letters, digits or
+interior hyphens; the last label starts with a letter. No trailing dot.
+Each optional prefix segment starts with a slash followed by one or more
+ASCII letters, digits or <code>-._~</code>; neither <code>.</code> nor
+<code>..</code> is a segment. See <a href="../spec_sp/web_portal.html#network-access">network rules</a>.</p>
+<h4 id="url">Url</h4>
+<ul>
+<li>Representation: HTTP <code>Location</code> header value, not
+JSON</li>
+<li>Encoding: an absolute <code>https</code> URI as defined by <a href="https://www.rfc-editor.org/rfc/rfc3986">RFC 3986</a> with the same
+origin as the configured checkout endpoint. No userinfo, query or
+fragment.</li>
+<li>Length: 9..2048</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li><code>https://sp.example/checkout</code></li>
+</ul>
+<h3 id="responses">Responses</h3>
+<h4 id="reason">Reason</h4>
+<p>A machine-readable reason for an error or order outcome.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: one of the values listed for the <a href="errors.html">HTTP call</a> or <a href="order-outcomes.html">order
+outcome</a></li>
+<li>Empty value: none</li>
+</ul>
+<h4 id="cause">Cause</h4>
+<p>Human-readable detail about an HTTP error, failed order or CO
+cancellation. The SP never parses it or shows it to the end customer.
+See <a href="responses.html#cause">presence rules</a>.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: Text</li>
+<li>Length: 1..255</li>
+<li>Empty value: none</li>
+</ul>
+<h3 id="versioning-and-capabilities">Versioning and capabilities</h3>
+<h4 id="specificationversion">SpecificationVersion</h4>
+<p>The full specification version implemented for the authenticated SP
+at the major-version base, not the CO&#39;s software version. See <a href="../spec/capabilities.html">Capabilities</a>.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: <a href="https://semver.org/spec/v2.0.0.html">Semantic
+Versioning 2.0.0</a> with major version <code>3</code> and no leading
+<code>v</code></li>
+<li>Length: 5..128 ASCII characters</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li><code>3.0.0</code></li>
+<li>The <a href="../README.html#versioning-and-conformance">current
+draft version</a>, including its pre-release identifier</li>
+</ul>
+<h4 id="capability">Capability</h4>
+<p>A functional group enabled for the authenticated SP. Readers must
+tolerate unfamiliar values. See <a href="../README.html#capabilities">Capabilities</a>.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: one of the values below</li>
+<li>Empty value: none</li>
+</ul>
+<p><strong>Values</strong></p>
+<ul>
+<li><code>FEASIBILITY</code>: Accesses, availability and the wholesale
+service catalogue with prices</li>
+<li><code>ORDERS</code>: Orders, takeovers, subscriptions and the
+provisioning snapshot</li>
+<li><code>PORTAL_SALES</code>: Portal products, checkout configuration,
+signed handover and portal verification keys</li>
+<li><code>TICKETS</code>: Fault reporting, updates, comments and
+resolution</li>
+<li><code>DHCP_LOOKUP</code>: Access lookup from DHCP relay
+identifiers</li>
+</ul>
+<h3 id="time">Time</h3>
+<h4 id="timestamp">Timestamp</h4>
+<p>A point in time, qualified with its offset from UTC.</p>
+<ul>
+<li>Representation: JSON string</li>
+<li>Encoding: <a href="https://www.rfc-editor.org/rfc/rfc3339">RFC
+3339</a> with a mandatory offset (<code>Z</code> or
+<code>±hh:mm</code>). Use a real date and at most four fractional
+digits. Do not use leap seconds or append a time zone name.</li>
+<li>Length: 20..30</li>
+<li>Empty value: none</li>
+</ul>
+<p>Examples</p>
+<ul>
+<li>1985-04-12T23:20:50.52Z</li>
+<li>2014-03-01T00:00:00+01:00</li>
+<li>2014-03-01T00:00:00.1234+01:00</li>
+</ul>
+<p>Both parties compare timestamps by instant. A time window includes
+its start and excludes its end. Elapsed hours are a duration, not a
+difference between local clock readings. A day of elapsed time is 24
+hours.</p>
+<h2 id="composite-reference">Composite reference</h2>
+<p>These are JSON objects unless stated otherwise. A union selects one
+shape, not a combination of its members. No object in this reference has
+an empty value. Only OrderPatch and ReferencePatch accept
+<code>{}</code>, which changes nothing. Array bounds apply when the
+field is present; <code>n</code> means no protocol maximum. The <a href="#json-writes">write rules</a> apply to every nested request
+object. In a PATCH, omitted fields keep their previous values. The <a href="#empty-values-and-coalescing">response rules</a> apply to
+reads.</p>
+<h3 id="access-and-catalogue">Access and catalogue</h3>
+<h4 id="access">Access</h4>
+<p>One delivery location. For <code>MDU_APARTMENT</code>, the CO
+includes <code>mduApartmentNumber</code> or a non-empty
+<code>mduDistinguisher</code> (or both). An empty list offers no
+services.</p>
+<!-- onapi:members Access -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>legacyAccessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>streetName</code></td>
+<td><a href="#streetname">StreetName</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>streetNumber</code></td>
+<td><a href="#streetnumber">StreetNumber</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>streetLittera</code></td>
+<td><a href="#streetlittera">StreetLittera</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>postalCode</code></td>
+<td><a href="#postalcode">PostalCode</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td><a href="#city">City</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>premisesType</code></td>
+<td><a href="#premisestype">PremisesType</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mduApartmentNumber</code></td>
+<td><a href="#apartmentnumber">ApartmentNumber</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mduDistinguisher</code></td>
+<td><a href="#apartmentdistinguisher">ApartmentDistinguisher</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>outlet</code></td>
+<td><a href="#outlet">Outlet</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>population</code></td>
+<td><a href="#population">Population</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>services</code></td>
+<td><a href="#offering">Offering</a>[]</td>
+<td>Always set</td>
+<td>0..n items. Unique by serviceId.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="offering">Offering</h4>
+<p>One listed service and its <a href="#serviceavailability">availability</a> on this access. Omission of
+the offering itself means the service is not listed here.</p>
+<!-- onapi:members Offering -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>availability</code></td>
+<td><a href="#serviceavailability">ServiceAvailability</a></td>
+<td>Omitted when not applicable</td>
+<td>Omission means AVAILABLE without time bounds.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="capabilities">Capabilities</h4>
+<p>Both members are required. An empty object is invalid.
+<code>capabilities</code> is an unordered list of distinct <a href="#capability">Capability</a> values following the <a href="../README.html#capabilities">capability dependencies</a>:
+<code>FEASIBILITY</code> is always included, and
+<code>PORTAL_SALES</code> requires <code>ORDERS</code>.</p>
+<!-- onapi:members Capabilities -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td><a href="#specificationversion">SpecificationVersion</a></td>
+<td>Always set</td>
+<td>Full specification version, not the CO&#39;s software version.</td>
+</tr>
+<tr>
+<td><code>capabilities</code></td>
+<td><a href="#capability">Capability</a>[]</td>
+<td>Always set</td>
+<td>1..n items. Unordered, distinct values. Always include FEASIBILITY.
+PORTAL_SALES requires ORDERS.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="lookuprequest">LookupRequest</h4>
+<p>Supply at least one <a href="../spec/dhcplookup.html">DHCP relay
+identifier</a>. No other fields are allowed.</p>
+<!-- onapi:members LookupRequest -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ipv4CircuitId</code></td>
+<td><a href="#ipv4circuitid">Ipv4CircuitId</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ipv4RemoteId</code></td>
+<td><a href="#ipv4remoteid">Ipv4RemoteId</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ipv6InterfaceId</code></td>
+<td><a href="#ipv6interfaceid">Ipv6InterfaceId</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ipv6RemoteId</code></td>
+<td><a href="#ipv6remoteid">Ipv6RemoteId</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="lookup">Lookup</h4>
+<p>The single matching access and observation time from a <a href="../spec/dhcplookup.html">DHCP lookup</a>.</p>
+<!-- onapi:members Lookup -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lastSeenAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>When the CO last observed these identifiers for this access in its
+network.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="catalogueservice">CatalogueService</h4>
+<p>Wholesale offering for this SP. <a href="../spec/services.html#ordering-window">Ordering</a> starts before
+it ends when both bounds are present. Rates strictly increase by
+effective time, not necessarily by amount.</p>
+<!-- onapi:members CatalogueService -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td>Permanent ID in the catalogue the CO publishes for this SP. Never
+reassign it, even after removal.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><a href="#servicename">ServiceName</a></td>
+<td>Always set</td>
+<td>Wholesale display name. May change and may repeat across
+services.</td>
+</tr>
+<tr>
+<td><code>orderableFrom</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Inclusive start of ordering. Omit for no lower bound.</td>
+</tr>
+<tr>
+<td><code>orderableUntil</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Exclusive end of ordering. Omit for no upper bound.</td>
+</tr>
+<tr>
+<td><code>serviceType</code></td>
+<td><a href="#servicetype">ServiceType</a></td>
+<td>Always set</td>
+<td>Immutable. Exactly one type. Offers of the same type on an access
+are alternatives across all SPs.</td>
+</tr>
+<tr>
+<td><code>downstream</code></td>
+<td><a href="#servicespeed">ServiceSpeed</a></td>
+<td>Omitted when not applicable</td>
+<td>Immutable. Required for BROADBAND and IPTV, forbidden for
+TELEPHONY.</td>
+</tr>
+<tr>
+<td><code>upstream</code></td>
+<td><a href="#servicespeed">ServiceSpeed</a></td>
+<td>Omitted when not applicable</td>
+<td>Immutable. Required for BROADBAND, forbidden otherwise.</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><a href="#catalogueterms">CatalogueTerms</a></td>
+<td>Always set</td>
+<td>Current SP-specific wholesale terms excluding VAT. Keep this entry
+while orders or live subscriptions depend on it.</td>
+</tr>
+<tr>
+<td><code>rates</code></td>
+<td><a href="#pricechange">PriceChange</a>[]</td>
+<td>Always set</td>
+<td>1..n items. Ordinary wholesale rates, including the rate in force at
+the start of each protected month.</td>
+</tr>
+<tr>
+<td><code>retiredAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Permanent retirement. No new selections or products. Keep for
+reconciliation before purge.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="introductoryfee">IntroductoryFee</h4>
+<p>One phase of a wholesale schedule, in calendar months. The amount
+excludes VAT.</p>
+<!-- onapi:members IntroductoryFee -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>months</code></td>
+<td><a href="#introductorymonths">IntroductoryMonths</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td><a href="#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Final monthly amount charged during this phase, not a discount.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="productinput">ProductInput</h4>
+<p>Retail listing supplied by the SP. The referenced wholesale offering
+must exist. If both ordering bounds are present, the start must precede
+the end.</p>
+<!-- onapi:members ProductInput -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td>Wholesale offering in the CO&#39;s catalogue. Several products can refer
+to it.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><a href="#productname">ProductName</a></td>
+<td>Always set</td>
+<td>Retail display name chosen by the SP, independent of the wholesale
+name.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><a href="#productdescription">ProductDescription</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orderableFrom</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Inclusive start of ordering. Omit for no lower bound.</td>
+</tr>
+<tr>
+<td><code>orderableUntil</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Exclusive end of ordering. Omit for no upper bound.</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><a href="#retailprice">RetailPrice</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="product">Product</h4>
+<p>The immutable published listing, including its CO-assigned ID. The
+product and service ordering windows are independent; both must be open
+at purchase handover.</p>
+<!-- onapi:members Product -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>productId</code></td>
+<td><a href="#productid">ProductId</a></td>
+<td>Always set</td>
+<td>Permanent ID assigned by the CO on publication.</td>
+</tr>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td>Wholesale offering in the CO&#39;s catalogue. Several products can refer
+to it.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><a href="#productname">ProductName</a></td>
+<td>Always set</td>
+<td>Retail display name chosen by the SP, independent of the wholesale
+name.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><a href="#productdescription">ProductDescription</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orderableFrom</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Inclusive start of ordering. Omit for no lower bound.</td>
+</tr>
+<tr>
+<td><code>orderableUntil</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Exclusive end of ordering. Omit for no upper bound.</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><a href="#retailprice">RetailPrice</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="retailintroductoryfee">RetailIntroductoryFee</h4>
+<p>One phase of a retail schedule. The amount includes VAT.</p>
+<!-- onapi:members RetailIntroductoryFee -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>months</code></td>
+<td><a href="#introductorymonths">IntroductoryMonths</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td><a href="#retailamount">RetailAmount</a></td>
+<td>Always set</td>
+<td>Final monthly amount charged during this phase, not a discount.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h3 id="provisioning">Provisioning</h3>
+<h4 id="neworder">NewOrder</h4>
+<p>The SP selects the request shape by <code>operation</code>. Common <a href="../spec/orders.html#fields">order field rules</a> apply; the SP
+does not send members from another operation.</p>
+<!-- onapi:members NewOrder -->
+
+<p>Exactly one of: <a href="#activate">Activate</a>, <a href="#change">Change</a>, <a href="#lifecycle">Lifecycle</a>.</p>
+<!-- /onapi -->
+
+<h4 id="activate">Activate</h4>
+<p>Create delivery on the named access.</p>
+<!-- onapi:members Activate -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operation</code></td>
+<td><a href="#operation">Operation</a>: <code>ACTIVATE</code></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>activationPolicy</code></td>
+<td><a href="#activationpolicy">ActivationPolicy</a></td>
+<td>Always set</td>
+<td>Required on ACTIVATE. Only ALLOW_TAKEOVER permits displacement.</td>
+</tr>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>spReference</code></td>
+<td><a href="#spreference">SpReference</a></td>
+<td>Always set</td>
+<td>SP customer or service reference. On orders, ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>spSubscriptionId</code></td>
+<td><a href="#spsubscriptionid">SpSubscriptionId</a></td>
+<td>Always set</td>
+<td>SP subscription identifier. On orders, ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>notBefore</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="change">Change</h4>
+<p>Select a different offering of the same service type on a live
+subscription.</p>
+<!-- onapi:members Change -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operation</code></td>
+<td><a href="#operation">Operation</a>: <code>CHANGE</code></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>subscriptionId</code></td>
+<td><a href="#subscriptionid">SubscriptionId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notBefore</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="lifecycle">Lifecycle</h4>
+<p>Target a live subscription without selecting an offering. The
+operation determines the <a href="../spec/orders.html#operation">permitted change</a>.</p>
+<!-- onapi:members Lifecycle -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operation</code></td>
+<td><a href="#operation">Operation</a>: <code>DEACTIVATE</code>,
+<code>SUSPEND</code>, <code>RESUME</code></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>subscriptionId</code></td>
+<td><a href="#subscriptionid">SubscriptionId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notBefore</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="orderpatch">OrderPatch</h4>
+<p>Edit the pending order, subject to the <a href="../spec/orders.html#patch">operation and state restrictions</a>.
+Send <code>state: CANCELLED</code> alone to cancel. The SP does not send
+null to clear a value.</p>
+<!-- onapi:members OrderPatch -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td><a href="#orderstate">OrderState</a>: <code>CANCELLED</code></td>
+<td>Omitted when not applicable</td>
+<td>Cancellation only. Send alone, never together with an edit.</td>
+</tr>
+<tr>
+<td><code>notBefore</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>All operations. Supply a timestamp to reschedule.</td>
+</tr>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Omitted when not applicable</td>
+<td>ACTIVATE and CHANGE only. Must keep the same service type.</td>
+</tr>
+<tr>
+<td><code>spReference</code></td>
+<td><a href="#spreference">SpReference</a></td>
+<td>Omitted when not applicable</td>
+<td>SP customer or service reference. On orders, ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>spSubscriptionId</code></td>
+<td><a href="#spsubscriptionid">SpSubscriptionId</a></td>
+<td>Omitted when not applicable</td>
+<td>SP subscription identifier. On orders, ACTIVATE only.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="takeover">Takeover</h4>
+<p>The other SP&#39;s <a href="../spec/takeovers.html#scheduling-the-release">switch date</a>.
+Not empty. ACTIVATE has only <code>releaseNotBefore</code>. RELEASE has
+<code>activationOrderId</code>, <code>latestReleaseAt</code> and, if
+ACTIVATE had a date at the last paired revision,
+<code>activationNotBefore</code>. The two order IDs must differ.
+RELEASE.notBefore cannot exceed <code>latestReleaseAt</code>. Either
+provider&#39;s date can come first.</p>
+<!-- onapi:members Takeover -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>releaseNotBefore</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>ACTIVATE only. The paired RELEASE&#39;s notBefore.</td>
+</tr>
+<tr>
+<td><code>activationOrderId</code></td>
+<td><a href="#orderid">OrderId</a></td>
+<td>Omitted when not applicable</td>
+<td>RELEASE only. ID of the paired ACTIVATE, never the RELEASE ID.
+Changes on replacement.</td>
+</tr>
+<tr>
+<td><code>activationNotBefore</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>RELEASE only. Copy ACTIVATE’s notBefore if set. Freeze this view
+when RELEASE becomes final.</td>
+</tr>
+<tr>
+<td><code>latestReleaseAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>RELEASE only. Fixed at 1,080 elapsed hours after RELEASE
+creation.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="order">Order</h4>
+<p>The CO&#39;s record of intent and outcome. Only RELEASE and its ACTIVATE
+can include <code>takeover</code>. See <a href="../spec/subscriptions.html#ending-delivery">subscription end</a>
+and <a href="../spec/orders.html#replacing-a-pending-activation">replacement</a>
+for when ACTIVATE loses <code>takeover</code> and the <a href="../spec/orders.html#fields">order fields</a> for operation, policy
+and outcome rules.</p>
+<!-- onapi:members Order -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>price</code></td>
+<td><a href="#orderprice">OrderPrice</a></td>
+<td>Omitted when not applicable</td>
+<td>CO-set. Required for ACTIVATE and CHANGE only, in every state.</td>
+</tr>
+<tr>
+<td><code>orderId</code></td>
+<td><a href="#orderid">OrderId</a></td>
+<td>Always set</td>
+<td>Request: CO-set. Response: Required.</td>
+</tr>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td>POST: Required for ACTIVATE; derived from the subscription
+otherwise. PATCH: Forbidden. Response: Required.</td>
+</tr>
+<tr>
+<td><code>serviceId</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Omitted when not applicable</td>
+<td>ACTIVATE and CHANGE only. Required on POST and in responses,
+optional on PATCH.</td>
+</tr>
+<tr>
+<td><code>operation</code></td>
+<td><a href="#operation">Operation</a></td>
+<td>Always set</td>
+<td>Required on POST and in responses. Forbidden on PATCH.</td>
+</tr>
+<tr>
+<td><code>subscriptionId</code></td>
+<td><a href="#subscriptionid">SubscriptionId</a></td>
+<td>Omitted when not applicable</td>
+<td>POST: Required except for ACTIVATE. Forbidden on ACTIVATE and on all
+PATCH requests. Response: For ACTIVATE only at DONE_SUCCESS; required
+otherwise.</td>
+</tr>
+<tr>
+<td><code>notBefore</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Required for customer notice on DEACTIVATE. Otherwise optional on
+POST. Omit on PATCH to keep the current date. Response: Always on
+RELEASE, otherwise if set.</td>
+</tr>
+<tr>
+<td><code>spReference</code></td>
+<td><a href="#spreference">SpReference</a></td>
+<td>Omitted when not applicable</td>
+<td>SP customer or service reference. On orders, ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>spSubscriptionId</code></td>
+<td><a href="#spsubscriptionid">SpSubscriptionId</a></td>
+<td>Omitted when not applicable</td>
+<td>SP subscription identifier. On orders, ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>activationPolicy</code></td>
+<td><a href="#activationpolicy">ActivationPolicy</a></td>
+<td>Omitted when not applicable</td>
+<td>ACTIVATE only. Required on POST, immutable. Required in
+responses.</td>
+</tr>
+<tr>
+<td><code>takeover</code></td>
+<td><a href="#takeover">Takeover</a></td>
+<td>Omitted when not applicable</td>
+<td>CO-set. On RELEASE and its ACTIVATE. Omit on ACTIVATE after
+successful independent termination or displacement by another
+booking.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><a href="#orderstate">OrderState</a></td>
+<td>Always set</td>
+<td>PATCH: CANCELLED alone only. CO-set otherwise. Response:
+Required.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td><a href="#reason">Reason</a></td>
+<td>Omitted when not applicable</td>
+<td>Request: CO-set. Response: For DONE_FAILED or CO cancellation;
+omitted otherwise.</td>
+</tr>
+<tr>
+<td><code>cause</code></td>
+<td><a href="#cause">Cause</a></td>
+<td>Omitted when not applicable</td>
+<td>Request: CO-set. Response: Only with <code>reason</code>; required
+for MANUAL_REVIEW and DELIVERY_FAILED.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="orderprice">OrderPrice</h4>
+<p>The order locks the <a href="#catalogueterms">catalogue terms</a> and
+applicable monthly rate on acceptance or reselection. Include the
+activation fee on ACTIVATE, even when zero, and omit it on CHANGE. <a href="#introductoryfee">Introductory fees</a> specify calendar months;
+once delivery starts, the subscription records <a href="#agreedfee">exclusive end instants</a> instead.</p>
+<!-- onapi:members OrderPrice -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>monthlyFee</code></td>
+<td><a href="#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Ordinary monthly rate. On the order, the ceiling during the
+guarantee.</td>
+</tr>
+<tr>
+<td><code>priceGuaranteeMonths</code></td>
+<td><a href="#termmonths">TermMonths</a></td>
+<td>Always set</td>
+<td>Calendar months from service start. Zero means no protection.</td>
+</tr>
+<tr>
+<td><code>introductoryFees</code></td>
+<td><a href="#introductoryfee">IntroductoryFee</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>1..n items. Consecutive fixed monthly fees starting at service
+start. Omit for no introductory period.</td>
+</tr>
+<tr>
+<td><code>activationFee</code></td>
+<td><a href="#wholesaleamount">WholesaleAmount</a></td>
+<td>Omitted when not applicable</td>
+<td>Required on ACTIVATE, forbidden on CHANGE.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="subscription">Subscription</h4>
+<p>Actual delivery, not order intent. Only ENDED carries
+<code>endedAt</code>, no earlier than the last period start. Periods
+follow delivery order; equal starts retain commit order. A retained
+suffix need not start at <code>activatedAt</code>. Keep the original
+activation fee through every CHANGE. See <a href="charges.html#reconciliation">billing retention</a> and <a href="#livesubscription">LiveSubscription</a>.</p>
+<!-- onapi:members Subscription -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>activationFee</code></td>
+<td><a href="#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td>Immutable fee at activatedAt, charged once per subscriptionId. Never
+replaced by CHANGE.</td>
+</tr>
+<tr>
+<td><code>periods</code></td>
+<td><a href="#deliveryperiod">DeliveryPeriod</a>[]</td>
+<td>Always set</td>
+<td>1..n items. Delivery order, oldest first. Each start ends the
+preceding period. Keep each invoice month for 60 days after
+month-end.</td>
+</tr>
+<tr>
+<td><code>endedAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td>Actual exclusive end of delivery. Required only in the read-only
+ENDED state.</td>
+</tr>
+<tr>
+<td><code>subscriptionId</code></td>
+<td><a href="#subscriptionid">SubscriptionId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><a href="#operationalstate">OperationalState</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>activatedAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>spReference</code></td>
+<td><a href="#spreference">SpReference</a></td>
+<td>Always set</td>
+<td>SP customer or service reference. On orders, ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>spSubscriptionId</code></td>
+<td><a href="#spsubscriptionid">SpSubscriptionId</a></td>
+<td>Always set</td>
+<td>SP subscription identifier. On orders, ACTIVATE only.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="agreedfee">AgreedFee</h4>
+<p>One fixed monthly amount in a <a href="#deliveryperiod">delivery
+period</a>. Exclusive ends strictly increase, starting after the period
+start.</p>
+<!-- onapi:members AgreedFee -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>until</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>Exclusive end of this fixed monthly rate. The next phase starts at
+this instant.</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td><a href="#wholesaleamount">WholesaleAmount</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="referencepatch">ReferencePatch</h4>
+<p>Set either or both SP references on a live subscription. Omission
+preserves a reference. An empty object changes nothing. The SP cannot
+remove a value.</p>
+<!-- onapi:members ReferencePatch -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spReference</code></td>
+<td><a href="#spreference">SpReference</a></td>
+<td>Omitted when not applicable</td>
+<td>SP customer or service reference. On orders, ACTIVATE only.</td>
+</tr>
+<tr>
+<td><code>spSubscriptionId</code></td>
+<td><a href="#spsubscriptionid">SpSubscriptionId</a></td>
+<td>Omitted when not applicable</td>
+<td>SP subscription identifier. On orders, ACTIVATE only.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h3 id="ticket-records-and-writes">Ticket records and writes</h3>
+<h4 id="subject">Subject</h4>
+<p>One affected access in a ticket write, snapshot or history entry.
+Subscriptions belong to the SP on that access. See <a href="../spec/tickets.html#pasting-addresses">ticket address
+formats</a>.</p>
+<!-- onapi:members Subject -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td>The affected access</td>
+</tr>
+<tr>
+<td><code>spReference</code></td>
+<td><a href="#spreference">SpReference</a></td>
+<td>Omitted when not applicable</td>
+<td>The SP&#39;s reference for the customer on this access, as on its
+orders</td>
+</tr>
+<tr>
+<td><code>subscriptionIds</code></td>
+<td><a href="#subscriptionid">SubscriptionId</a>[]</td>
+<td>Always set</td>
+<td>0..n items. Affected subscriptions on this access. Empty for a fault
+on the access itself.</td>
+</tr>
+<tr>
+<td><code>macAddresses</code></td>
+<td><a href="#macaddress">MacAddress</a>[]</td>
+<td>Always set</td>
+<td>0..n items. Customer devices seen on this access. Empty if
+unknown.</td>
+</tr>
+<tr>
+<td><code>ipAddresses</code></td>
+<td><a href="#ipaddress">IpAddress</a>[]</td>
+<td>Always set</td>
+<td>0..n items. Customer addresses on this access. Empty if
+unknown.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="newticket">NewTicket</h4>
+<p>Open a ticket. The CO sets the initial status to OPEN and takes
+responsibility.</p>
+<!-- onapi:members NewTicket -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spTicketId</code></td>
+<td><a href="#spticketid">SpTicketId</a></td>
+<td>Omitted when not applicable</td>
+<td>The SP&#39;s own case number. Only the SP sets it.</td>
+</tr>
+<tr>
+<td><code>heading</code></td>
+<td><a href="#ticketheading">TicketHeading</a></td>
+<td>Always set</td>
+<td>One-line summary</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><a href="#tickettext">TicketText</a></td>
+<td>Always set</td>
+<td>What is wrong and what has been tried, as Markdown</td>
+</tr>
+<tr>
+<td><code>problemType</code></td>
+<td><a href="#problemtype">ProblemType</a></td>
+<td>Always set</td>
+<td>Kind of fault</td>
+</tr>
+<tr>
+<td><code>subjects</code></td>
+<td><a href="#subject">Subject</a>[]</td>
+<td>Always set</td>
+<td>1..n items. The affected accesses, each once.</td>
+</tr>
+<tr>
+<td><code>createdBy</code></td>
+<td><a href="#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The individual who wrote, for auditing.</td>
+</tr>
+<tr>
+<td><code>replyTo</code></td>
+<td><a href="#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The function mailbox that handles the ticket.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="newcomment">NewComment</h4>
+<p>Append a comment without changing the ticket fields.</p>
+<!-- onapi:members NewComment -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createdBy</code></td>
+<td><a href="#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The individual who wrote, for auditing.</td>
+</tr>
+<tr>
+<td><code>replyTo</code></td>
+<td><a href="#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The function mailbox that handles the ticket.</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><a href="#tickettext">TicketText</a></td>
+<td>Always set</td>
+<td>Comment, as Markdown</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="ticketpatch">TicketPatch</h4>
+<p>Change fields, add a message or both. Supplying subjects replaces the
+entire list. See <a href="../spec/tickets.html#status">who may change
+status and responsibility</a>. A write that changes nothing creates no
+entry.</p>
+<!-- onapi:members TicketPatch -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spTicketId</code></td>
+<td><a href="#spticketid">SpTicketId</a></td>
+<td>Omitted when not applicable</td>
+<td>The SP&#39;s own case number. Only the SP sets it.</td>
+</tr>
+<tr>
+<td><code>heading</code></td>
+<td><a href="#ticketheading">TicketHeading</a></td>
+<td>Omitted when not applicable</td>
+<td>One-line summary</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><a href="#tickettext">TicketText</a></td>
+<td>Omitted when not applicable</td>
+<td>What is wrong and what has been tried, as Markdown</td>
+</tr>
+<tr>
+<td><code>problemType</code></td>
+<td><a href="#problemtype">ProblemType</a></td>
+<td>Omitted when not applicable</td>
+<td>Kind of fault</td>
+</tr>
+<tr>
+<td><code>subjects</code></td>
+<td><a href="#subject">Subject</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>1..n items. The affected accesses, each once.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><a href="#ticketstatus">TicketStatus</a></td>
+<td>Omitted when not applicable</td>
+<td>New status; only moves forward.</td>
+</tr>
+<tr>
+<td><code>responsible</code></td>
+<td><a href="#party">Party</a></td>
+<td>Omitted when not applicable</td>
+<td>Hand the ticket over, or take it back</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><a href="#tickettext">TicketText</a></td>
+<td>Omitted when not applicable</td>
+<td>Comment recorded with the change, as Markdown</td>
+</tr>
+<tr>
+<td><code>createdBy</code></td>
+<td><a href="#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The individual who wrote, for auditing.</td>
+</tr>
+<tr>
+<td><code>replyTo</code></td>
+<td><a href="#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The function mailbox that handles the ticket.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="ticketchange">TicketChange</h4>
+<p>At least one field with its new value. The opening entry contains all
+initial mutable fields, including the SP reference if set. Later entries
+include only fields that changed.</p>
+<!-- onapi:members TicketChange -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spTicketId</code></td>
+<td><a href="#spticketid">SpTicketId</a></td>
+<td>Omitted when not applicable</td>
+<td>The SP&#39;s own case number. Only the SP sets it.</td>
+</tr>
+<tr>
+<td><code>heading</code></td>
+<td><a href="#ticketheading">TicketHeading</a></td>
+<td>Omitted when not applicable</td>
+<td>One-line summary</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><a href="#tickettext">TicketText</a></td>
+<td>Omitted when not applicable</td>
+<td>What is wrong and what has been tried, as Markdown</td>
+</tr>
+<tr>
+<td><code>problemType</code></td>
+<td><a href="#problemtype">ProblemType</a></td>
+<td>Omitted when not applicable</td>
+<td>Kind of fault</td>
+</tr>
+<tr>
+<td><code>subjects</code></td>
+<td><a href="#subject">Subject</a>[]</td>
+<td>Omitted when not applicable</td>
+<td>1..n items. The affected accesses, each once.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><a href="#ticketstatus">TicketStatus</a></td>
+<td>Omitted when not applicable</td>
+<td>New status</td>
+</tr>
+<tr>
+<td><code>responsible</code></td>
+<td><a href="#party">Party</a></td>
+<td>Omitted when not applicable</td>
+<td>New responsible party</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="historyentry">HistoryEntry</h4>
+<p>One recorded write. At least one of <code>message</code> and
+<code>changed</code> must be present.</p>
+<!-- onapi:members HistoryEntry -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createdAt</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Always set</td>
+<td>When the CO recorded the write</td>
+</tr>
+<tr>
+<td><code>party</code></td>
+<td><a href="#party">Party</a></td>
+<td>Always set</td>
+<td>Which party wrote</td>
+</tr>
+<tr>
+<td><code>createdBy</code></td>
+<td><a href="#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The individual who wrote, for auditing.</td>
+</tr>
+<tr>
+<td><code>replyTo</code></td>
+<td><a href="#emailaddress">EmailAddress</a></td>
+<td>Always set</td>
+<td>The function mailbox that handles the ticket.</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><a href="#tickettext">TicketText</a></td>
+<td>Omitted when not applicable</td>
+<td>Comment, as Markdown</td>
+</tr>
+<tr>
+<td><code>changed</code></td>
+<td><a href="#ticketchange">TicketChange</a></td>
+<td>Omitted when not applicable</td>
+<td>Fields set by this write, with their new values. The first entry
+holds every initial mutable field.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="ticket">Ticket</h4>
+<p>The current snapshot and complete history. Apply each
+<code>changed</code> in array order, replacing each supplied value, to
+recover the current mutable fields. The first entry identifies the
+opener.</p>
+<!-- onapi:members Ticket -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ticketId</code></td>
+<td><a href="#ticketid">TicketId</a></td>
+<td>Always set</td>
+<td>CO-assigned ticket ID</td>
+</tr>
+<tr>
+<td><code>spTicketId</code></td>
+<td><a href="#spticketid">SpTicketId</a></td>
+<td>Omitted when not applicable</td>
+<td>The SP&#39;s own case number. Only the SP sets it.</td>
+</tr>
+<tr>
+<td><code>heading</code></td>
+<td><a href="#ticketheading">TicketHeading</a></td>
+<td>Always set</td>
+<td>One-line summary</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><a href="#tickettext">TicketText</a></td>
+<td>Always set</td>
+<td>What is wrong and what has been tried, as Markdown</td>
+</tr>
+<tr>
+<td><code>problemType</code></td>
+<td><a href="#problemtype">ProblemType</a></td>
+<td>Always set</td>
+<td>Kind of fault</td>
+</tr>
+<tr>
+<td><code>subjects</code></td>
+<td><a href="#subject">Subject</a>[]</td>
+<td>Always set</td>
+<td>1..n items. The affected accesses, each once.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><a href="#ticketstatus">TicketStatus</a></td>
+<td>Always set</td>
+<td>How far the work has come.</td>
+</tr>
+<tr>
+<td><code>responsible</code></td>
+<td><a href="#party">Party</a></td>
+<td>Always set</td>
+<td>The party that must act next</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td><a href="#historyentry">HistoryEntry</a>[]</td>
+<td>Always set</td>
+<td>1..n items. Every write in order, oldest first. The first entry
+opens the ticket.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h3 id="portal-transport-and-claims">Portal transport and claims</h3>
+<h4 id="portalconfiguration">PortalConfiguration</h4>
+<p>One <a href="../spec_sp/web_portal.html#checkout-configuration">checkout
+setting</a> per SP. No extra members. Exactly one member:
+<code>checkoutUrl</code> or <code>disabled: true</code>. An empty object
+is invalid.</p>
+<!-- onapi:members PortalConfiguration -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>checkoutUrl</code></td>
+<td><a href="#checkouturl">CheckoutUrl</a></td>
+<td>Omitted when not applicable</td>
+<td>Self-contained checkout for all this SP&#39;s handovers.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>true</code></td>
+<td>Omitted when not applicable</td>
+<td>Send true alone to disable all new handovers.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="testhandover">TestHandover</h4>
+<p><a href="../spec_sp/web_portal.html#interactive-test">Interactive
+test</a> claims only. No other members. Use the same issuer, audience,
+five-minute lifetime and replay checks as for a purchase.</p>
+<!-- onapi:members TestHandover -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iss</code></td>
+<td><a href="#portalissuer">PortalIssuer</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td><a href="#portalaudience">PortalAudience</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>iat</code></td>
+<td><a href="#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td><a href="#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jti</code></td>
+<td><a href="#handoverid">HandoverId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td><code>true</code></td>
+<td>Always set</td>
+<td>Interactive connectivity test only. Never start a purchase.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="portalform">PortalForm</h4>
+<p>A form-encoded body, not a JSON object. The signed payload is <a href="#purchasehandover">PurchaseHandover</a>, <a href="#accesshandover">AccessHandover</a> or <a href="#testhandover">TestHandover</a>. Apply <a href="../spec_sp/web_portal.html#verification">verification</a> before
+trusting the claims.</p>
+<!-- onapi:members PortalForm -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>handover</code></td>
+<td><a href="#signedhandover">SignedHandover</a></td>
+<td>Always set</td>
+<td>Compact signed JWT. Claims are exactly one of PurchaseHandover,
+AccessHandover or TestHandover.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="portalprotectedheader">PortalProtectedHeader</h4>
+<p>The first segment of a <a href="#signedhandover">signed handover</a>
+encodes this JSON object. No other members are allowed. The token type
+is case-sensitive.</p>
+<!-- onapi:members PortalProtectedHeader -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alg</code></td>
+<td><a href="#portalsigningalgorithm">PortalSigningAlgorithm</a></td>
+<td>Always set</td>
+<td>Match the issuer&#39;s key and checkout policy. RS256 is for transition
+only.</td>
+</tr>
+<tr>
+<td><code>typ</code></td>
+<td><code>onapi-handover+jwt</code></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kid</code></td>
+<td><a href="#portalkeyid">PortalKeyId</a></td>
+<td>Always set</td>
+<td>Select the verification key within this issuer&#39;s key set.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="purchasehandover">PurchaseHandover</h4>
+<p>Signed purchase claims. Use the complete selected product, without a
+device MAC. Check the configured issuer, audience, token lifetime and
+replay protection.</p>
+<!-- onapi:members PurchaseHandover -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iss</code></td>
+<td><a href="#portalissuer">PortalIssuer</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td><a href="#portalaudience">PortalAudience</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>iat</code></td>
+<td><a href="#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td><a href="#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jti</code></td>
+<td><a href="#handoverid">HandoverId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>product</code></td>
+<td><a href="#product">Product</a></td>
+<td>Always set</td>
+<td>Exact retail listing selected by the customer.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="accesshandover">AccessHandover</h4>
+<p>Signed access-only claims. Include the device MAC, never a product.
+The same issuer, audience, lifetime and replay checks apply.</p>
+<!-- onapi:members AccessHandover -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iss</code></td>
+<td><a href="#portalissuer">PortalIssuer</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td><a href="#portalaudience">PortalAudience</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>iat</code></td>
+<td><a href="#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td><a href="#portaltime">PortalTime</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jti</code></td>
+<td><a href="#handoverid">HandoverId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>accessId</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mac</code></td>
+<td><a href="#macaddress">MacAddress</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="portalkeyset">PortalKeySet</h4>
+<p>Public verification keys for one issuer. Key IDs must be unique
+within the set. An empty array means no trusted keys. See <a href="../spec/portal_keys.html#rotation">rotation</a>.</p>
+<!-- onapi:members PortalKeySet -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keys</code></td>
+<td><a href="#portalpublickey">PortalPublicKey</a>[]</td>
+<td>Always set</td>
+<td>0..n items. All currently trusted portal verification keys for one
+issuer, independent of SP.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="portalpublickey">PortalPublicKey</h4>
+<p>Select the exact key shape by key type and algorithm. No private
+material or algorithm fallback.</p>
+<!-- onapi:members PortalPublicKey -->
+
+<p>Exactly one of: <a href="#mldsaportalkey">MlDsaPortalKey</a>, <a href="#rsaportalkey">RsaPortalKey</a>.</p>
+<!-- /onapi -->
+
+<h4 id="mldsaportalkey">MlDsaPortalKey</h4>
+<p>ML-DSA-65 verification key.</p>
+<!-- onapi:members MlDsaPortalKey -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kid</code></td>
+<td><a href="#portalkeyid">PortalKeyId</a></td>
+<td>Always set</td>
+<td>Unique within this issuer. Never reuse for another key.</td>
+</tr>
+<tr>
+<td><code>use</code></td>
+<td><a href="#portalkeyuse">PortalKeyUse</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kty</code></td>
+<td><a href="#algorithmkeytype">AlgorithmKeyType</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>alg</code></td>
+<td><a href="#mldsaalgorithm">MlDsaAlgorithm</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pub</code></td>
+<td><a href="#mldsa65publicvalue">MlDsa65PublicValue</a></td>
+<td>Always set</td>
+<td>Raw 1952-byte ML-DSA-65 public key in unpadded base64url.</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="rsaportalkey">RsaPortalKey</h4>
+<p>Transitional RS256 verification key. Use only under the <a href="cryptography.html">agreed profile</a>.</p>
+<!-- onapi:members RsaPortalKey -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kid</code></td>
+<td><a href="#portalkeyid">PortalKeyId</a></td>
+<td>Always set</td>
+<td>Unique within this issuer. Never reuse for another key.</td>
+</tr>
+<tr>
+<td><code>kty</code></td>
+<td><a href="#portalkeytype">PortalKeyType</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>use</code></td>
+<td><a href="#portalkeyuse">PortalKeyUse</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>alg</code></td>
+<td><a href="#portalalgorithm">PortalAlgorithm</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td><a href="#portalmodulus">PortalModulus</a></td>
+<td>Always set</td>
+<td>RSA modulus, at least 2048 bits.</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td><a href="#portalexponent">PortalExponent</a></td>
+<td>Always set</td>
+<td>RSA public exponent 65537 (AQAB).</td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h3 id="http-error-bodies">HTTP error bodies</h3>
+<p>Each status restricts <a href="#reason">which reasons apply</a>. A
+more specific lookup type replaces the ordinary error type for that
+status.</p>
+<h4 id="error400">Error400</h4>
+<p>Invalid request. The CO includes <code>cause</code> for
+VALIDATION_ERROR.</p>
+<!-- onapi:members Error400 -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reason</code></td>
+<td><a href="#t-badrequestreason">BadRequestReason</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cause</code></td>
+<td><a href="#cause">Cause</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="error404">Error404</h4>
+<p>Distinguish an <a href="responses.html#404-not-found">authoritative
+negative answer</a> from an unknown route.</p>
+<!-- onapi:members Error404 -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reason</code></td>
+<td><a href="#t-notfoundreason">NotFoundReason</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cause</code></td>
+<td><a href="#cause">Cause</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="error409">Error409</h4>
+<p>Conflict. The CO includes <code>cause</code> for MANUAL_REVIEW and
+TAKEOVER_BLOCKED. The CO includes <code>notBefore</code> for TOO_EARLY
+and omits it otherwise.</p>
+<!-- onapi:members Error409 -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reason</code></td>
+<td><a href="#t-conflictreason">ConflictReason</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cause</code></td>
+<td><a href="#cause">Cause</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notBefore</code></td>
+<td><a href="#timestamp">Timestamp</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="error410">Error410</h4>
+<p>Retired stream position. The SP rebuilds the affected stream without
+<code>after</code>.</p>
+<!-- onapi:members Error410 -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reason</code></td>
+<td><a href="#reason">Reason</a>: <code>POSITION_EXPIRED</code></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cause</code></td>
+<td><a href="#cause">Cause</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="error422">Error422</h4>
+<p>An idempotency key already binds different content.</p>
+<!-- onapi:members Error422 -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reason</code></td>
+<td><a href="#reason">Reason</a>:
+<code>IDEMPOTENCY_KEY_REUSED</code></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cause</code></td>
+<td><a href="#cause">Cause</a></td>
+<td>Omitted when not applicable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="problem">Problem</h4>
+<p>For <a href="responses.html">errors</a> where the HTTP status itself
+gives the reason.</p>
+<!-- onapi:members Problem -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cause</code></td>
+<td><a href="#cause">Cause</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h3 id="stream-records">Stream records</h3>
+<p>The <a href="streams.html">streams</a> share the following shapes. An
+item has only <code>position</code> (<a href="#streamposition">StreamPosition</a>), <code>etag</code> (<a href="#revisiontag">RevisionTag</a>) and <code>value</code> (the
+resource below), all required. A tombstone, where supported, has only
+<code>position</code> and <code>removed</code>. Every page finishes with
+one <a href="#end">End</a> line.</p>
+<!-- onapi:stream-shapes -->
+
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Item value</th>
+<th>Tombstone</th>
+<th>Removed key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="t-accessline"></a>AccessLine</td>
+<td><a href="#access">Access</a></td>
+<td><a href="#accessremoval">AccessRemoval</a></td>
+<td><a href="#accessid">AccessId</a></td>
+</tr>
+<tr>
+<td><a id="t-orderline"></a>OrderLine</td>
+<td><a href="#order">Order</a></td>
+<td>None</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a id="t-subscriptionline"></a>SubscriptionLine</td>
+<td><a href="#subscription">Subscription</a></td>
+<td><a href="#subscriptionremoval">SubscriptionRemoval</a></td>
+<td><a href="#subscriptionid">SubscriptionId</a></td>
+</tr>
+<tr>
+<td><a id="t-ticketline"></a>TicketLine</td>
+<td><a href="#ticket">Ticket</a></td>
+<td>None</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a id="t-serviceline"></a>ServiceLine</td>
+<td><a href="#catalogueservice">CatalogueService</a></td>
+<td><a href="#serviceremoval">ServiceRemoval</a></td>
+<td><a href="#serviceid">ServiceId</a></td>
+</tr>
+<tr>
+<td><a id="t-productline"></a>ProductLine</td>
+<td><a href="#product">Product</a></td>
+<td><a href="#productremoval">ProductRemoval</a></td>
+<td><a href="#productid">ProductId</a></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="accessremoval">AccessRemoval</h4>
+<p>The access leaves this SP&#39;s view.</p>
+<!-- onapi:members AccessRemoval -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>position</code></td>
+<td><a href="#streamposition">StreamPosition</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed</code></td>
+<td><a href="#accessid">AccessId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="serviceremoval">ServiceRemoval</h4>
+<p>The wholesale offering leaves the catalogue after retention.</p>
+<!-- onapi:members ServiceRemoval -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>position</code></td>
+<td><a href="#streamposition">StreamPosition</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed</code></td>
+<td><a href="#serviceid">ServiceId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="productremoval">ProductRemoval</h4>
+<p>The retail product is withdrawn.</p>
+<!-- onapi:members ProductRemoval -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>position</code></td>
+<td><a href="#streamposition">StreamPosition</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed</code></td>
+<td><a href="#productid">ProductId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="subscriptionremoval">SubscriptionRemoval</h4>
+<p>The CO purges a retained subscription. A tombstone does not establish
+when delivery ended.</p>
+<!-- onapi:members SubscriptionRemoval -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>position</code></td>
+<td><a href="#streamposition">StreamPosition</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed</code></td>
+<td><a href="#subscriptionid">SubscriptionId</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+
+<h4 id="end">End</h4>
+<p>The page checkpoint. An empty page has
+<code>upToDate: true</code>.</p>
+<!-- onapi:members End -->
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Presence</th>
+<th>Constraints and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>position</code></td>
+<td><a href="#streamposition">StreamPosition</a></td>
+<td>Always set</td>
+<td>From the last item (or the request position on an empty page)
+through the read boundary. Never skip unread retained items. Save this
+position even on empty pages.</td>
+</tr>
+<tr>
+<td><code>upToDate</code></td>
+<td><a href="#streamuptodate">StreamUpToDate</a></td>
+<td>Always set</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- /onapi -->
+</body>
+</html>
